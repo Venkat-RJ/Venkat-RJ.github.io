@@ -11,7 +11,7 @@
   <title>Venkateshwar Reddy Jambula</title>
   <link rel="icon" href="./favicon.ico?v=20260930-photo" sizes="16x16 32x32 48x48 64x64">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20260930-photo">
-  <link rel="stylesheet" href="./style.css?v=20261126-panda3d">
+  <link rel="stylesheet" href="./style.css?v=20261130-mobile-grid">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -47,103 +47,183 @@
         <img class="portrait" src="./assets/venkat.jpg" alt="Venkateshwar Reddy Jambula" width="148" height="148">
         <div class="bio">
           <p>I’m an independent AI researcher and systems engineer. My work has taken me from real-time control software to industrial optimization, language models, and agent systems. Today I’m investigating <a href="#work">autonomous scientific discovery</a>: AI systems that can question a problem’s formulation, try different methods, design experiments, and revise their approach when the evidence changes. I’m exploring this through <a href="./recursivecal/">RecursiveCal</a>, <a href="https://github.com/Venkat-RJ/dexters-laboratory-v1">Dexter’s Laboratory</a>, <a href="https://rekursiv.ai/blog/supply-chain/">FrontierOR</a>, and other experiments.</p>
+          <details class="bio-details responsive-details" open>
+            <summary>More about my background</summary>
+            <div class="bio-detail-content">
           <p>At <a href="#bosch">Bosch</a>, I developed production engine-control software in embedded C for Infineon TriCore and RTOS platforms, including a HINO software-sharing implementation. At <a href="#caterpillar">Caterpillar</a>, I worked on software releases, integration, and hardware-in-the-loop validation for C175 and 3500 power-generation systems. At <a href="#continental">Continental</a>, I applied Bayesian optimization to power-liftgate calibration, reducing a roughly three-week engineering process to about 1.5 hours. I also worked on reinforcement learning for fuel and emissions optimization, supplier selection, industrial data systems, and forecasting.</p>
           <p>At <a href="#samsung">Samsung Research</a>, I worked on Bixby anomaly detection, request relevance, and NLP systems connecting user feedback with production telemetry. I led root-cause analysis work combining language models, log parsing, and anomaly detection, and co-invented a <a href="#patent">published patent application</a> in this area. At <a href="#sigmoid">Sigmoid</a>, I developed contextual reasoning, query planning, SQL generation, and evaluation for <a href="https://www.sigmoid.com/blogs/unlocking-data-intelligence-with-gen-ai-powered-sql-queries/">Data Companion</a>, alongside multi-agent reasoning over retrieval and dynamic knowledge graphs.</p>
           <p>As founder of <a href="#pranaalpha">PranaAlpha Labs</a>, I built PortoAI, a multi-agent investment research system used by real users, and Lokaah, AI-native search and knowledge infrastructure based on entity resolution, typed relationships, and provenance. The difficulties of building and operating these systems inform my current research into how agents use evidence, coordinate work, and change direction. I’m also interested in physical AI and robotics, drawing on my earlier work in embedded and control systems.</p>
+
+            </div>
+          </details>
         </div>
       </section>
 
       <section id="work" class="section" aria-labelledby="work-title">
         <span id="current"></span>
         <h2 id="work-title">Things I've Built &amp; Explored</h2>
-        <p class="work-intro">I have a habit of getting curious about a problem and ending up building something to understand it. Sometimes it becomes a product, sometimes a research experiment, and sometimes I just want to see if an idea actually works. Here are a few of those adventures.</p>
+        <p class="work-intro">Some things I’ve built, researched and contributed to.</p>
         <ul class="work-grid">
           <li class="work-item">
             <span class="work-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 9h24M26 9v13L13 47c-2 4 1 8 6 8h26c5 0 8-4 6-8L38 22V9"/><path d="M20 42c6 4 11-1 17 2 5 2 9 1 12 0"/><path d="m24 49 3-2m13 3 3-2"/></svg></span>
             <div class="work-card-body">
-            <h3><a href="https://github.com/Venkat-RJ/dexters-laboratory-v1">Dexter's Laboratory</a><span class="entry-type">Research environment</span></h3>
-            <p>A customizable workspace for investigating scientific and engineering problems, from problem formulation and literature to experiments and evidence.</p>
+              <h3><a href="https://github.com/Venkat-RJ/dexters-laboratory-v1">Dexter's Laboratory</a><span class="entry-type">Research environment</span></h3>
+              <p class="work-summary">A workspace for scientific questions, experiments and evidence.</p>
+              <details class="project-details responsive-details" open>
+                <summary><span class="details-closed">Details &amp; links</span><span class="details-open">Close details</span><span class="sr-only"> for Dexter&#x27;s Laboratory</span></summary>
+                <div class="project-detail-content">
+                  <p class="project-category">Research environment</p>
+                  <p>A customizable workspace for investigating scientific and engineering problems, from problem formulation and literature to experiments and evidence.</p>
             <div class="evidence"><a href="https://github.com/Venkat-RJ/dexters-laboratory-v1">Repository</a></div>
+                </div>
+              </details>
             </div>
           </li>
           <li class="work-item" id="recursivecal-project">
             <span class="work-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 50h46M14 43h35l4-18-18-8-20 9-1 17Z"/><path d="M21 31h25M33 18l-5 25M43 19l8 27"/><circle cx="25" cy="43" r="3"/><circle cx="50" cy="45" r="3"/></svg></span>
             <div class="work-card-body">
-              <h3><a href="./recursivecal/">RecursiveCal</a><span class="entry-type">Physical AI research experiment</span></h3>
-              <p>Can an agent learn which diagnostic experiment to run before recalibrating a system it doesn't fully understand? A synthetic actuator benchmark and an interactive CAD-based tailgate test cell. Still early research, not validated on hardware.</p>
+              <h3><a href="./recursivecal/">Recursive<wbr>Cal</a><span class="entry-type">Physical AI research experiment</span></h3>
+              <p class="work-summary">Early research on diagnostic experiments. Synthetic, not hardware validated.</p>
+              <details class="project-details responsive-details" open>
+                <summary><span class="details-closed">Details &amp; links</span><span class="details-open">Close details</span><span class="sr-only"> for RecursiveCal</span></summary>
+                <div class="project-detail-content">
+                  <p class="project-category">Physical AI research experiment</p>
+                  <p>Can an agent learn which diagnostic experiment to run before recalibrating a system it doesn't fully understand? A synthetic actuator benchmark and an interactive CAD-based tailgate test cell. Still early research, not validated on hardware.</p>
               <div class="evidence"><a href="./recursivecal/">Interactive simulation</a> <span aria-hidden="true">·</span> <a href="https://github.com/Venkat-RJ/RecursiveCal">Source code</a></div>
+                </div>
+              </details>
             </div>
           </li>
           <li class="work-item">
             <span class="work-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="7" y="22" width="17" height="18" rx="1"/><rect x="40" y="8" width="17" height="18" rx="1"/><rect x="40" y="42" width="17" height="15" rx="1"/><path d="M24 30h9V17h7M33 30v20h7M30 27l3 3 3-3"/></svg></span>
             <div class="work-card-body">
-            <h3><a href="https://rekursiv.ai/blog/supply-chain/">FrontierOR</a><span class="entry-type">Algorithm discovery</span></h3>
-            <p>Using an AI scientist to develop a factory scheduling solver, then validating the frozen program against a specialist baseline on new problems.</p>
+              <h3><a href="https://rekursiv.ai/blog/supply-chain/">FrontierOR</a><span class="entry-type">Algorithm discovery</span></h3>
+              <p class="work-summary">AI-generated factory scheduling, checked against a specialist baseline.</p>
+              <details class="project-details responsive-details" open>
+                <summary><span class="details-closed">Details &amp; links</span><span class="details-open">Close details</span><span class="sr-only"> for FrontierOR</span></summary>
+                <div class="project-detail-content">
+                  <p class="project-category">Algorithm discovery</p>
+                  <p>Using an AI scientist to develop a factory scheduling solver, then validating the frozen program against a specialist baseline on new problems.</p>
             <div class="evidence"><a href="https://rekursiv.ai/blog/supply-chain/">Research article</a> <span aria-hidden="true">·</span> <a href="https://github.com/Venkat-RJ/openresearch">Experiment archive</a></div>
+                </div>
+              </details>
             </div>
           </li>
           <li class="work-item">
             <span class="work-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 24 25-11 27 11-27 12L6 24Zm0 11 25 12 27-12M6 45l25 12 27-12"/><path d="M15 19 39 8l18 8"/></svg></span>
             <div class="work-card-body">
-            <h3><a href="#pranaalpha">Lokaah</a><span class="entry-type">Knowledge systems</span></h3>
-            <p>AI-native search and knowledge infrastructure with entity resolution, typed relationships, knowledge graphs, and provenance.</p>
+              <h3><a href="#pranaalpha">Lokaah</a><span class="entry-type">Knowledge systems</span></h3>
+              <p class="work-summary">Search and knowledge infrastructure for AI agents.</p>
+              <details class="project-details responsive-details" open>
+                <summary><span class="details-closed">Details &amp; links</span><span class="details-open">Close details</span><span class="sr-only"> for Lokaah</span></summary>
+                <div class="project-detail-content">
+                  <p class="project-category">Knowledge systems</p>
+                  <p>AI-native search and knowledge infrastructure with entity resolution, typed relationships, knowledge graphs, and provenance.</p>
             <div class="evidence"><a href="#pranaalpha">Founder work</a></div>
+                </div>
+              </details>
             </div>
           </li>
           <li class="work-item">
             <span class="work-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 51V34h10v17M27 51V24h10v27M42 51V11h10v40M8 54h49"/><path d="m14 30 7-7 8 5 9-17"/></svg></span>
             <div class="work-card-body">
-            <h3><a href="#pranaalpha">PortoAI</a><span class="entry-type">AI product</span></h3>
-            <p>A multi-agent investment research platform with specialist agents, persistent context, portfolio analysis, and approval-gated broker actions.</p>
+              <h3><a href="#pranaalpha">PortoAI</a><span class="entry-type">AI product</span></h3>
+              <p class="work-summary">A multi-agent investment research platform. Now closed.</p>
+              <details class="project-details responsive-details" open>
+                <summary><span class="details-closed">Details &amp; links</span><span class="details-open">Close details</span><span class="sr-only"> for PortoAI</span></summary>
+                <div class="project-detail-content">
+                  <p class="project-category">AI product</p>
+                  <p>A multi-agent investment research platform with specialist agents, persistent context, portfolio analysis, and approval-gated broker actions.</p>
             <div class="evidence"><a href="#pranaalpha">Founder work</a> <span aria-hidden="true">·</span> <a href="https://x.com/PortoAIHq">Project history</a></div>
+                </div>
+              </details>
             </div>
           </li>
           <li class="work-item">
             <span class="work-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="13" cy="43" r="7"/><circle cx="31" cy="14" r="7"/><circle cx="51" cy="43" r="7"/><path d="m18 36 9-16m9 0 11 17"/><path d="M12 53 29 59 50 53" opacity=".6"/></svg></span>
             <div class="work-card-body">
-            <h3><a href="https://github.com/Venkat-RJ/facet-benchmark">FACET</a><span class="entry-type">Research experiment</span></h3>
-            <p>Probing whether explanations of multi-factor LLM decisions change consistently when their underlying evidence changes.</p>
+              <h3><a href="https://github.com/Venkat-RJ/facet-benchmark">FACET</a><span class="entry-type">Research experiment</span></h3>
+              <p class="work-summary">Exploratory research into how LLMs explain their decisions.</p>
+              <details class="project-details responsive-details" open>
+                <summary><span class="details-closed">Details &amp; links</span><span class="details-open">Close details</span><span class="sr-only"> for FACET</span></summary>
+                <div class="project-detail-content">
+                  <p class="project-category">Research experiment</p>
+                  <p>Probing whether explanations of multi-factor LLM decisions change consistently when their underlying evidence changes.</p>
             <div class="evidence"><a href="https://github.com/Venkat-RJ/facet-benchmark">Code and data</a> <span aria-hidden="true">·</span> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6564479">Working paper</a></div>
+                </div>
+              </details>
             </div>
           </li>
           <li class="work-item">
             <span class="work-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 17 24-11 28 11-28 12L6 17Zm0 17 24-11 28 11-28 12L6 34Zm0 13 24-11 28 11-28 12L6 47Z"/></svg></span>
             <div class="work-card-body">
-            <h3><a href="https://github.com/Venkat-RJ/coherencebench">CoherenceBench</a><span class="entry-type">Research experiment</span></h3>
-            <p>An exploratory evaluation of whether an agent maintains coherent decisions across changing conditions in a long sequence.</p>
+              <h3><a href="https://github.com/Venkat-RJ/coherencebench">Coherence<wbr>Bench</a><span class="entry-type">Research experiment</span></h3>
+              <p class="work-summary">Exploratory tests of agent decisions as conditions change.</p>
+              <details class="project-details responsive-details" open>
+                <summary><span class="details-closed">Details &amp; links</span><span class="details-open">Close details</span><span class="sr-only"> for CoherenceBench</span></summary>
+                <div class="project-detail-content">
+                  <p class="project-category">Research experiment</p>
+                  <p>An exploratory evaluation of whether an agent maintains coherent decisions across changing conditions in a long sequence.</p>
             <div class="evidence"><a href="https://github.com/Venkat-RJ/coherencebench">Repository</a></div>
+                </div>
+              </details>
             </div>
           </li>
           <li class="work-item">
             <span class="work-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m23 18-14 14 14 14m18-28 14 14-14 14M37 11 27 53"/><path d="M7 54h13m24 0h13"/></svg></span>
             <div class="work-card-body">
-            <h3><a href="https://github.com/cajal-technologies/talos">Talos</a><span class="entry-type">Open-source engineering</span></h3>
-            <p>Contributions to WebAssembly interpreter correctness in Lean, including local initialization, table validation, and typed selection.</p>
+              <h3><a href="https://github.com/cajal-technologies/talos">Talos</a><span class="entry-type">Open-source engineering</span></h3>
+              <p class="work-summary">Contributions to WebAssembly correctness in Lean.</p>
+              <details class="project-details responsive-details" open>
+                <summary><span class="details-closed">Details &amp; links</span><span class="details-open">Close details</span><span class="sr-only"> for Talos</span></summary>
+                <div class="project-detail-content">
+                  <p class="project-category">Open-source engineering</p>
+                  <p>Contributions to WebAssembly interpreter correctness in Lean, including local initialization, table validation, and typed selection.</p>
             <div class="evidence"><a href="https://github.com/cajal-technologies/talos/pulls?q=is%3Apr+is%3Amerged+author%3AVenkat-RJ">Merged changes</a> <span aria-hidden="true">·</span> <a href="https://github.com/cajal-technologies/talos/pull/250">Local initialization</a></div>
+                </div>
+              </details>
             </div>
           </li>
           <li class="work-item">
             <span class="work-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M32 4 56 17v30L32 60 8 47V17L32 4Z"/><path d="M8 17 32 30l24-13M32 30v30M20 11l24 14"/><path d="m18 45 9-8 7 4 12-13"/></svg></span>
             <div class="work-card-body">
-            <h3><a href="https://github.com/rekursiv-ai">Rekursiv</a><span class="entry-type">Open-source engineering</span></h3>
-            <p>Work across Sagent and Trackinizer, from a merged CLI contribution to proposed improvements in agent messaging and graph usability.</p>
+              <h3><a href="https://github.com/rekursiv-ai">Rekursiv</a><span class="entry-type">Open-source engineering</span></h3>
+              <p class="work-summary">Open-source contributions and proposals for Sagent and Trackinizer.</p>
+              <details class="project-details responsive-details" open>
+                <summary><span class="details-closed">Details &amp; links</span><span class="details-open">Close details</span><span class="sr-only"> for Rekursiv</span></summary>
+                <div class="project-detail-content">
+                  <p class="project-category">Open-source engineering</p>
+                  <p>Work across Sagent and Trackinizer, from a merged CLI contribution to proposed improvements in agent messaging and graph usability.</p>
             <div class="evidence"><a href="https://github.com/rekursiv-ai/sagent/pull/629">Merged Sagent PR</a> <span aria-hidden="true">·</span> <a href="https://github.com/rekursiv-ai/trackinizer/pull/607">Trackinizer proposal</a></div>
+                </div>
+              </details>
             </div>
           </li>
           <li class="work-item">
             <span class="work-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M32 5 54 14v17c0 15-10 24-22 28C20 55 10 46 10 31V14L32 5Z"/><path d="m20 32 9 9 16-18"/><path d="m26 12 6-2 6 2" opacity=".5"/></svg></span>
             <div class="work-card-body">
-            <h3><a href="https://github.com/Venkat-RJ/hermes-tallyseal">Hermes / TallySeal</a><span class="entry-type">Open-source engineering</span></h3>
-            <p>A plugin that checks grouped CSV reports against pinned source data and seals validated output, listed in the upstream community catalog.</p>
+              <h3><a href="https://github.com/Venkat-RJ/hermes-tallyseal">Hermes / TallySeal</a><span class="entry-type">Open-source engineering</span></h3>
+              <p class="work-summary">A plugin for checking and sealing data reports.</p>
+              <details class="project-details responsive-details" open>
+                <summary><span class="details-closed">Details &amp; links</span><span class="details-open">Close details</span><span class="sr-only"> for Hermes / TallySeal</span></summary>
+                <div class="project-detail-content">
+                  <p class="project-category">Open-source engineering</p>
+                  <p>A plugin that checks grouped CSV reports against pinned source data and seals validated output, listed in the upstream community catalog.</p>
             <div class="evidence"><a href="https://github.com/Venkat-RJ/hermes-tallyseal">Plugin</a> <span aria-hidden="true">·</span> <a href="https://github.com/NousResearch/hermes-agent/pull/153588">Merged catalog PR</a></div>
+                </div>
+              </details>
             </div>
           </li>
           <li class="work-item" id="earlier-work">
             <span class="work-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="7" y="11" width="50" height="42" rx="3"/><circle cx="45" cy="23" r="5"/><path d="m9 47 15-15 11 10 8-7 13 13"/><path d="M15 17h12" opacity=".55"/></svg></span>
             <div class="work-card-body">
-            <div class="publication">
-                      <h3><a href="https://medium.com/@nikhil.kasukurthi/neo-ecacd1faee9">Neo: skin-cancer detection prototype</a><span class="entry-type">Research prototype</span></h3>
-                      <p class="meta">Practo Sandbox 2017 · Team second prize</p>
+              <h3><a href="https://medium.com/@nikhil.kasukurthi/neo-ecacd1faee9">Neo: skin-cancer detection prototype</a><span class="entry-type">Research prototype</span></h3>
+              <p class="work-summary">A team skin-cancer detection prototype. Practo Sandbox 2017.</p>
+              <details class="project-details responsive-details" open>
+                <summary><span class="details-closed">Details &amp; links</span><span class="details-open">Close details</span><span class="sr-only"> for Neo: skin-cancer detection prototype</span></summary>
+                <div class="project-detail-content">
+                  <p class="project-category">Research prototype</p>
+                  <p class="meta">Practo Sandbox 2017 · Team second prize</p>
                       <p>I worked on deep learning for a team prototype built during the 30-hour hackathon. We evaluated pretrained image models, selected ResNet50, and served predictions through a Tornado Python server for the Android app. Teammate Nikhil Kasukurthi’s account documents the project and each person’s contribution.</p>
                       <details class="evidence-detail">
                         <summary>View team photograph</summary>
@@ -154,7 +234,8 @@
                         <figcaption>Practo Sandbox 2017. From left: Venkat Reddy, Aravind Raj, Ram Kishore, and Nikhil Kasukurthi. Photo from <a href="https://medium.com/@nikhil.kasukurthi/neo-ecacd1faee9">Nikhil’s project write-up</a>.</figcaption>
                       </figure>
                       </details>
-                    </div>
+                </div>
+              </details>
             </div>
           </li>
         </ul>
@@ -168,12 +249,17 @@
             <div class="position-content">
               <h3>PranaAlpha Labs</h3>
               <p class="role">Founder & CEO</p>
-              <p>As a solo technical founder, I developed agent systems and studied their behavior in use, while owning product discovery, architecture, implementation, evaluation, and operations. The company was DPIIT-recognized and selected for incubation by <a href="https://www.iiml.ac.in/centres-excellence/enterprise-incubation-centre">IIM Lucknow’s Enterprise Incubation Centre</a>. PranaAlpha is no longer active.</p>
+              <details class="career-details responsive-details" open>
+                <summary><span class="details-closed">View work</span><span class="details-open">Close details</span><span class="sr-only"> at PranaAlpha Labs</span></summary>
+                <div class="career-detail-content">
+                  <p>As a solo technical founder, I developed agent systems and studied their behavior in use, while owning product discovery, architecture, implementation, evaluation, and operations. The company was DPIIT-recognized and selected for incubation by <a href="https://www.iiml.ac.in/centres-excellence/enterprise-incubation-centre">IIM Lucknow’s Enterprise Incubation Centre</a>. PranaAlpha is no longer active.</p>
               <ul>
                 <li><strong>PortoAI.</strong> Built and operated a portfolio-aware AI system with real users and approximately 14 specialist agents. It combined research, portfolio analysis, risk, planning, persistent context, tool calling, and approval-gated broker actions. It operated through August 2026 and is now closed. <a href="https://x.com/PortoAIHq">PortoAI on X</a>.</li>
                 <li><strong>Lokaah.</strong> Built AI-native search and knowledge infrastructure for agents, resolving entities and relationships across fragmented public information. The system combined OCR, schema reconciliation, entity resolution, typed knowledge graphs, and source provenance. A local US graph reached 145,000+ entities and 2.1 million+ relationships.</li>
               </ul>
               <p><strong>Agent reliability.</strong> Built and evaluated autonomous research-to-execution workflows with researcher, market-regime, risk, and trader agents. I instrumented failures in memory, thesis consistency, strategy drift, and coordination, then used those observations to guide architecture and evaluation improvements.</p>
+                </div>
+              </details>
             </div>
           </article>
           <article id="sigmoid" class="position">
@@ -181,7 +267,10 @@
             <div class="position-content">
               <h3>Sigmoid</h3>
               <p class="role">Principal Data Scientist</p>
-              <p>Established Sigmoid’s first GenAI Center of Excellence and set technical direction across LLMs, retrieval, and agent architectures. My work combined applied research, hands-on system development, and productization. I also helped upskill more than 50 engineers in these areas.</p>
+              <details class="career-details responsive-details" open>
+                <summary><span class="details-closed">View work</span><span class="details-open">Close details</span><span class="sr-only"> at Sigmoid</span></summary>
+                <div class="career-detail-content">
+                  <p>Established Sigmoid’s first GenAI Center of Excellence and set technical direction across LLMs, retrieval, and agent architectures. My work combined applied research, hands-on system development, and productization. I also helped upskill more than 50 engineers in these areas.</p>
               <ul>
                 <li><strong>Data Companion.</strong> Developed contextual reasoning, query planning, SQL generation, and evaluation for an enterprise Text2SQL system. Co-developed with AWS using Claude 3.5 Sonnet, Bedrock, and Snowflake, it achieved approximately 90% query accuracy. I helped productize it into a multi-database accelerator that generated approximately $1M in revenue. <a href="https://www.sigmoid.com/blogs/unlocking-data-intelligence-with-gen-ai-powered-sql-queries/">Technical article</a>.</li>
                 <li><strong>Multi-agent formulation research.</strong> Built a system for Barry Callebaut combining retrieval, dynamic knowledge graphs, and specialist LLMs to reason over ingredients, manufacturing knowledge, and product constraints.</li>
@@ -198,6 +287,8 @@
                   <figcaption>Original relevance and logic evaluation figure from the <a href="https://www.sigmoid.com/blogs/unlocking-data-intelligence-with-gen-ai-powered-sql-queries/">Sigmoid article I co-authored with Rahul Kushwaha</a>, October 2024.</figcaption>
                 </figure>
               </details>
+                </div>
+              </details>
             </div>
           </article>
           <article id="independent" class="position">
@@ -205,7 +296,12 @@
             <div class="position-content">
               <h3>Independent systematic trading systems</h3>
               <p class="role">Founder</p>
-              <p>Built an end-to-end platform using proprietary capital, with market-data connectivity, broker integrations, dynamic strategy deployment, order execution, and risk controls. It supported four proprietary strategies. This was my first experience owning an automated research-to-decision-to-execution system end to end.</p>
+              <details class="career-details responsive-details" open>
+                <summary><span class="details-closed">View work</span><span class="details-open">Close details</span><span class="sr-only"> at Independent systematic trading systems</span></summary>
+                <div class="career-detail-content">
+                  <p>Built an end-to-end platform using proprietary capital, with market-data connectivity, broker integrations, dynamic strategy deployment, order execution, and risk controls. It supported four proprietary strategies. This was my first experience owning an automated research-to-decision-to-execution system end to end.</p>
+                </div>
+              </details>
             </div>
           </article>
           <article id="samsung" class="position">
@@ -213,7 +309,10 @@
             <div class="position-content">
               <h3>Samsung Research India</h3>
               <p class="role">Chief Data Scientist</p>
-              <p>Led data scientists and PhD researchers on applied research for Bixby and voice AI, spanning anomaly detection, request relevance, language models, and root-cause analysis. Alongside model and system development, I led an internal GPT/LLM council evaluating emerging architectures and their potential product applications.</p>
+              <details class="career-details responsive-details" open>
+                <summary><span class="details-closed">View work</span><span class="details-open">Close details</span><span class="sr-only"> at Samsung Research India</span></summary>
+                <div class="career-detail-content">
+                  <p>Led data scientists and PhD researchers on applied research for Bixby and voice AI, spanning anomaly detection, request relevance, language models, and root-cause analysis. Alongside model and system development, I led an internal GPT/LLM council evaluating emerging architectures and their potential product applications.</p>
               <ul>
                 <li><strong>Deep learning and language models.</strong> Developed transformer-based models for detecting sensitive information in user text. Combined BERT embeddings, BART summarization, and zero-shot classification in NLP pipelines that connected customer feedback with production telemetry.</li>
                 <li><strong>Root-cause analysis.</strong> Led development of a system for tracing reported device issues to events in server logs. The approach combined language models, Drain log parsing, and anomaly detection to correlate feedback with telemetry and produce incident summaries for developers. Co-inventor on <a href="#patent">patent application 202341080390 A</a>, published in May 2025.</li>
@@ -221,6 +320,8 @@
                 <li><strong>Request relevance.</strong> Built out-of-domain detection pipelines using HDBSCAN, one-shot classification, and one-class SVMs to identify unsupported and anomalous requests.</li>
               </ul>
               <p>Collaborated with researchers at <a href="https://www.msrit.edu/">MS Ramaiah Institute of Technology</a> and <a href="https://vit.ac.in/">Vellore Institute of Technology (VIT)</a> on multivariate anomaly detection, root-cause analysis, and out-of-domain detection.</p>
+                </div>
+              </details>
             </div>
           </article>
           <article id="continental" class="position">
@@ -228,13 +329,18 @@
             <div class="position-content">
               <h3><a href="https://www.continental.com/en/">Continental</a></h3>
               <p class="role">Lead Data Scientist</p>
-              <p>Built and led a data-science team of approximately 12, establishing capability in reinforcement learning, evolutionary algorithms, Bayesian optimization, and operations research. Our work addressed problems in automotive engineering, manufacturing, supply chain, and forecasting. I combined technical leadership with hands-on development of optimization and machine-learning systems.</p>
+              <details class="career-details responsive-details" open>
+                <summary><span class="details-closed">View work</span><span class="details-open">Close details</span><span class="sr-only"> at Continental</span></summary>
+                <div class="career-detail-content">
+                  <p>Built and led a data-science team of approximately 12, establishing capability in reinforcement learning, evolutionary algorithms, Bayesian optimization, and operations research. Our work addressed problems in automotive engineering, manufacturing, supply chain, and forecasting. I combined technical leadership with hands-on development of optimization and machine-learning systems.</p>
               <ul>
                 <li><strong><a href="https://arxiv.org/abs/1807.02811" title="Background: A Tutorial on Bayesian Optimization">Bayesian optimization</a>.</strong> Applied Bayesian optimization to power-liftgate AntiPinch calibration, reducing a roughly three-week engineering workflow to approximately 1.5 hours.</li>
                 <li><strong>Reinforcement learning.</strong> Investigated reinforcement learning for fuel-consumption and emissions optimization, prototyping <a href="https://www.nature.com/articles/nature14236" title="Background: the Deep Q-Network paper">DQN</a> and <a href="https://proceedings.neurips.cc/paper_files/paper/1999/hash/464d828b85b0bed98e80ade0a5c43b0f-Abstract.html" title="Background: policy-gradient methods">policy-gradient</a> agents.</li>
                 <li><strong>Supply-chain optimization.</strong> Developed supplier selection using risk, geographic, and operational data. Served as the AI point of contact for supply-chain initiatives and presented technical approaches to the CTO organization.</li>
                 <li><strong>Industrial data and forecasting.</strong> Designed material entity resolution with <a href="https://spark.apache.org/docs/latest/api/python/index.html">PySpark</a>, AWS EMR, Redshift, S3, <a href="https://docs.dask.org/en/stable/">Dask</a>, and expert validation. Built demand-forecasting and inventory-analysis models, and researched remaining useful life for automotive hoses.</li>
               </ul>
+                </div>
+              </details>
             </div>
           </article>
           <article id="caterpillar" class="position">
@@ -242,8 +348,13 @@
             <div class="position-content">
               <h3>Caterpillar</h3>
               <p class="role">Senior Embedded Systems Engineer</p>
-              <p>Owned production embedded software for C175 and 3500 power-generation systems, including implementation, integration, release validation, field investigation, and production support. Validated flash releases with dSPACE Hardware-in-the-Loop systems and automated 18 C175 test cases with Python and AutomationDesk.</p>
+              <details class="career-details responsive-details" open>
+                <summary><span class="details-closed">View work</span><span class="details-open">Close details</span><span class="sr-only"> at Caterpillar</span></summary>
+                <div class="career-detail-content">
+                  <p>Owned production embedded software for C175 and 3500 power-generation systems, including implementation, integration, release validation, field investigation, and production support. Validated flash releases with dSPACE Hardware-in-the-Loop systems and automated 18 C175 test cases with Python and AutomationDesk.</p>
               <p>I began working with optimization and ML here: genetic algorithms for injector-misfire optimization, CNN-based PCB inspection, NLP chatbot prototypes for HR, and telematics-data correction.</p>
+                </div>
+              </details>
             </div>
           </article>
           <article id="bosch" class="position">
@@ -251,8 +362,13 @@
             <div class="position-content">
               <h3>Bosch</h3>
               <p class="role">Senior Software Engineer · Bengaluru & Yokohama</p>
-              <p>Developed and shipped real-time embedded C for engine-control systems on Infineon TriCore microcontrollers and RTOS platforms. Worked across requirements, implementation, integration, diagnostics, verification, HIL validation, and production release.</p>
+              <details class="career-details responsive-details" open>
+                <summary><span class="details-closed">View work</span><span class="details-open">Close details</span><span class="sr-only"> at Bosch</span></summary>
+                <div class="career-detail-content">
+                  <p>Developed and shipped real-time embedded C for engine-control systems on Infineon TriCore microcontrollers and RTOS platforms. Worked across requirements, implementation, integration, diagnostics, verification, HIL validation, and production release.</p>
               <p>Developed a major HINO software-sharing implementation from scratch and worked on Kubota programs. Multiple engineering deputations in Yokohama involved direct collaboration with Bosch Japan system designers and Japanese OEM teams. I also coordinated delivery across international software-sharing teams and led knowledge transfer.</p>
+                </div>
+              </details>
             </div>
           </article>
         </div>
@@ -321,6 +437,7 @@
     </main>
     <footer><span>Venkateshwar Reddy Jambula · Bengaluru, India</span><a href="#about">Back to top</a></footer>
   </div>
-  <script type="module" src="./timeline-panda.mjs?v=20261126-3d"></script>
+  <script src="./responsive.js?v=20261130-mobile-grid" defer></script>
 </body>
 </html>
+

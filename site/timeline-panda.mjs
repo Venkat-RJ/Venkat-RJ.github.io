@@ -179,6 +179,7 @@ import { createPanda3D } from './panda-3d.mjs?v=20261126-3d';
   }
 
   function build() {
+    if (mobile.matches) { stop(); return; }
     const bounds = history.getBoundingClientRect();
     const first = history.querySelector('.position-content').getBoundingClientRect();
     const nextWidth = Math.round(bounds.width);
@@ -319,7 +320,7 @@ import { createPanda3D } from './panda-3d.mjs?v=20261126-3d';
 
   function frame(time) {
     raf = 0;
-    if (reduced.matches || document.hidden || !visible) return;
+    if (mobile.matches || reduced.matches || document.hidden || !visible) return;
     const elapsed = Math.min(1000, lastTime ? time - lastTime : 16.7);
     const dt = Math.min(80, elapsed);
     lastTime = time;
@@ -335,7 +336,7 @@ import { createPanda3D } from './panda-3d.mjs?v=20261126-3d';
   }
 
   function schedule() {
-    if (!raf && visible && !reduced.matches && !document.hidden) raf = requestAnimationFrame(frame);
+    if (!raf && !mobile.matches && visible && !reduced.matches && !document.hidden) raf = requestAnimationFrame(frame);
   }
   function stop() {
     cancelAnimationFrame(raf);
@@ -343,6 +344,7 @@ import { createPanda3D } from './panda-3d.mjs?v=20261126-3d';
     lastTime = 0;
   }
   function onScroll() {
+    if (mobile.matches) return;
     updateTarget();
     schedule();
   }
@@ -371,3 +373,4 @@ import { createPanda3D } from './panda-3d.mjs?v=20261126-3d';
   });
   build();
 })();
+
