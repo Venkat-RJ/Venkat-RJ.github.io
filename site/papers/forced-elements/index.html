@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forced Elements in Matroid Intersection | Venkateshwar Reddy Jambula</title>
+  <meta name="description" content="Which elements must appear in every maximal set that is independent in two matroids? Explicit constructions give coNP-completeness and an exponential oracle lower bound. Paper, diagrams, and checking code.">
+  <meta name="author" content="Venkateshwar Reddy Jambula">
+  <meta name="citation_title" content="Forced Elements in Matroid Intersection">
+  <meta name="citation_author" content="Jambula, Venkateshwar Reddy">
+  <meta name="citation_author_institution" content="Independent researcher">
+  <meta name="citation_publication_date" content="2026/12/01">
+  <meta name="citation_online_date" content="2026/12/01">
+  <meta name="citation_doi" content="10.5281/zenodo.24710370">
+  <meta name="citation_pdf_url" content="https://venkat-rj.github.io/papers/forced-elements/Forced_Elements_in_Matroid_Intersection.pdf">
+  <meta name="citation_abstract_html_url" content="https://venkat-rj.github.io/papers/forced-elements/">
+  <meta name="citation_language" content="en">
+  <meta name="citation_keywords" content="matroid intersection; transversal matroids; maximal independent sets; oracle complexity">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Forced Elements in Matroid Intersection">
+  <meta property="og:description" content="Keep adding elements while two matroids allow it. When no more fit, must a particular element be present? Two constructions explain the difficulty of answering that question.">
+  <meta property="og:url" content="https://venkat-rj.github.io/papers/forced-elements/">
+  <meta property="og:image" content="https://venkat-rj.github.io/papers/forced-elements/hidden_circuit_construction.png">
+  <meta property="og:image:alt" content="Two queries to the same transversal matroid: a hidden dependent triple and a matchable triple that uses an extra slot.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@venkatGoku">
+  <link rel="canonical" href="https://venkat-rj.github.io/papers/forced-elements/">
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="stylesheet" href="../../style.css?v=20261130-mobile-grid">
+  <link rel="stylesheet" href="./paper.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Forced Elements in Matroid Intersection",
+    "author": {
+      "@type": "Person",
+      "name": "Venkateshwar Reddy Jambula",
+      "url": "https://venkat-rj.github.io/",
+      "sameAs": "https://orcid.org/0009-0007-6740-2150"
+    },
+    "datePublished": "2026-12-01",
+    "dateModified": "2026-12-01",
+    "url": "https://venkat-rj.github.io/papers/forced-elements/",
+    "sameAs": "https://doi.org/10.5281/zenodo.24710370",
+    "identifier": "10.5281/zenodo.24710370",
+    "inLanguage": "en",
+    "creativeWorkStatus": "Preprint",
+    "encoding": {
+      "@type": "MediaObject",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://venkat-rj.github.io/papers/forced-elements/Forced_Elements_in_Matroid_Intersection.pdf"
+    }
+  }
+  </script>
+</head>
+<body class="paper-page">
+  <a class="skip" href="#main">Skip to paper</a>
+  <div class="page">
+    <header class="site-header">
+      <a class="home-link" href="../../">Venkat Reddy</a>
+      <nav aria-label="Paper navigation">
+        <a href="../../#writing">All writing</a>
+        <a href="./Forced_Elements_in_Matroid_Intersection.pdf">Paper PDF</a>
+        <a href="#reproduce">Proof &amp; code</a>
+      </nav>
+    </header>
+    <main id="main">
+      <article>
+        <header class="paper-header">
+          <p class="paper-kicker">Mathematics · Matroid intersection</p>
+          <h1>Forced Elements in Matroid Intersection</h1>
+          <p class="paper-author">Venkateshwar Reddy Jambula</p>
+          <p class="paper-affiliation">Independent researcher · <a href="https://orcid.org/0009-0007-6740-2150">ORCID</a></p>
+          <div class="paper-links" aria-label="Paper resources">
+            <a href="./Forced_Elements_in_Matroid_Intersection.pdf">Read the paper</a>
+            <a href="./Forced_Elements_in_Matroid_Intersection_Source.zip" download>Download source &amp; code</a>
+            <a href="https://doi.org/10.5281/zenodo.24710370">Zenodo preprint</a>
+            <a href="./citation.bib" download>BibTeX</a>
+          </div>
+        </header>
+
+        <section class="paper-abstract" aria-labelledby="abstract-title">
+          <h2 id="abstract-title">Abstract</h2>
+          <p>Which elements belong to every inclusion-maximal set that is independent in two matroids? This note gives explicit constructions for the two input models in a question of Jansen. For transversal matroids supplied by bipartite presentations, the decision problem is coNP-complete even when the second matroid is a two-block partition matroid. A one-slot extension derives this classification from classical hardness of transversal-matroid girth. For independence oracles, an explicit family yields a fixed positive instance on <i>m</i> + 1 elements that requires at least <span class="math-inline"><i>C</i>(<i>m</i>, <i>k</i>)</span> distinct queries to the first matroid, for 1 ≤ <i>k</i> &lt; <i>m</i>, where <span class="math-inline"><i>C</i>(<i>m</i>, <i>k</i>)</span> is the binomial coefficient. The second matroid is fixed and may be given explicitly. The construction applies the classical method of removing one basis from a uniform matroid; an explicit transversal presentation makes the distinguished element cease to be forced. The same family gives an expected lower bound of <span class="math-inline">(1 − 2δ)<i>C</i>(<i>m</i>, <i>k</i>)</span> for randomized algorithms with error at most δ &lt; 1/2.</p>
+        </section>
+
+        <section class="section" aria-labelledby="idea-title">
+          <h2 id="idea-title">When is an element unavoidable?</h2>
+          <p>Start with an empty set. Add elements while two sets of independence rules allow it. Stop when no more elements fit. Does a particular element have to be there, whichever choices you make?</p>
+          <p>This is about a <em>maximal</em> set: a set that cannot grow by adding another element. It need not be the largest possible set. That distinction changes the problem. <a href="https://mathoverflow.net/questions/129961">Bart Jansen asked in 2013</a> whether an element’s presence in every maximal common independent set could be decided efficiently.</p>
+          <p>The note addresses both ways of supplying the matroids. When a transversal matroid is given as a bipartite graph, forced membership is coNP-complete. When the algorithm can only ask whether particular sets are independent, one carefully hidden set can force exponentially many queries.</p>
+        </section>
+
+        <section class="section" aria-labelledby="construction-title">
+          <h2 id="construction-title">Two constructions</h2>
+          <p>In a transversal matroid, elements are independent when they can be matched to distinct slots. The first construction adds one slot and a distinguished element <i>e</i>. A previously dependent circuit can use the extra slot and become independent. Adding <i>e</i> reserves that slot, restoring the dependence. This turns classical hardness of finding a short circuit into hardness of deciding whether <i>e</i> is forced.</p>
+          <figure class="paper-figure">
+            <a href="./girth_slot_construction.svg" aria-label="Open the extra-slot construction at full size"><img src="./girth_slot_construction.svg" width="373" height="146" alt="The same bipartite graph in two panels. On the left, three circuit elements use two old slots and the extra slot. On the right, the distinguished element e occupies the extra slot, leaving only two slots for those three elements." loading="lazy" decoding="async"></a>
+            <figcaption>The extra slot repairs a circuit. Selecting <i>e</i> takes that slot away. Heavy blue edges show a matching; filled vertices mark selected elements.</figcaption>
+          </figure>
+          <p>The second construction makes one set <i>H</i> dependent while preserving every other independence answer. An algorithm that never asks about <i>H</i> cannot detect the change. There are <span class="math-inline"><i>C</i>(<i>m</i>, <i>k</i>)</span> possible hidden sets, and each can change whether <i>e</i> is forced.</p>
+          <figure class="paper-figure">
+            <a href="./hidden_circuit_construction.svg" aria-label="Open the hidden-set construction at full size"><img src="./hidden_circuit_construction.svg" width="349" height="175" alt="Two selected triples in the same bipartite graph. The hidden triple a, b, e can reach only two slots and has rank two. Replacing b with c permits a matching to three slots and gives rank three." loading="lazy" decoding="async"></a>
+            <figcaption>The exceptional triple cannot be matched. A triple containing an element outside it can use the extra slot. The paper extends this example to a family of <span class="math-inline"><i>C</i>(<i>m</i>, <i>k</i>)</span> possible exceptions.</figcaption>
+          </figure>
+          <p>At <i>m</i> = 2<i>n</i> and <i>k</i> = <i>n</i>, the number of possible exceptions grows like <span class="math-inline">4<sup><i>n</i></sup>/√(π<i>n</i>)</span>, on a ground set of 2<i>n</i> + 1 elements. Allowing a fixed error probability below one half still requires inspecting a constant fraction of them in expectation.</p>
+        </section>
+
+        <section id="reproduce" class="section" aria-labelledby="reproduce-title">
+          <h2 id="reproduce-title">Proofs and checking code</h2>
+          <p>The six-page paper contains the reductions, oracle lower bound, and randomized corollary. The source archive includes the LaTeX and TikZ files, plus a Python program that checks the constructions by computing matchings and enumerating maximal common independent sets in small cases.</p>
+          <ul class="resource-list">
+            <li><a href="./Forced_Elements_in_Matroid_Intersection.pdf">Manuscript PDF</a> <span>The complete note, with two figures and references.</span></li>
+            <li><a href="./Forced_Elements_in_Matroid_Intersection_Source.zip" download>LaTeX, figures, and checking code</a> <span>Includes the recorded outputs and instructions for reproducing the finite checks.</span></li>
+            <li><a href="https://github.com/lefttosolve2/open-math-agents/pull/156694">Related Open Math Agents submission</a> <span>A separate Lean development with a direct reduction from three-dimensional matching and a 2<sup><i>n</i></sup> oracle bound.</span></li>
+            <li><a href="https://github.com/Venkat-RJ/open-math-agents/blob/56d1e4800c5adb72445bfae983d550f4387676eb/proofs/mo-129961.lean">Pinned Lean artifact</a> <span>Groundfrontdev’s <a href="https://github.com/lefttosolve2/open-math-agents/pull/156694#issuecomment-7286526753">public verification report</a> records a rebuild of this earlier theorem. The binomial and randomized bounds in the present note are supplied as mathematical proofs.</span></li>
+          </ul>
+          <p>After extracting the archive, run this command from the folder containing <code>README.md</code>:</p>
+          <pre><code>python3 verify_constructions.py</code></pre>
+        </section>
+
+        <section class="section" aria-labelledby="context-title">
+          <h2 id="context-title">Context and credit</h2>
+          <p>Bart Jansen posed the forced-membership question and gave its circuit reformulation. The complexity proof builds on classical hardness of transversal-matroid girth, and the oracle proof applies the classical construction that removes one basis from a uniform matroid. This note gives explicit reductions and transversal presentations for the forced-element problem, with a two-block partition matroid as the second constraint.</p>
+          <p>GPT Astra (OpenAI) assisted with mathematical exploration, proof development, literature searches, and manuscript preparation. The paper credits the earlier results and the public verification report.</p>
+          <p class="paper-citation">Jambula, Venkateshwar Reddy. <cite>Forced Elements in Matroid Intersection.</cite> Preprint, 2026. <a href="https://doi.org/10.5281/zenodo.24710370">doi:10.5281/zenodo.24710370</a>. <a href="./citation.bib" download>Download BibTeX</a>.</p>
+        </section>
+      </article>
+    </main>
+    <footer><span>Venkateshwar Reddy Jambula</span><a href="../../#writing">Back to writing</a></footer>
+  </div>
+</body>
+</html>
