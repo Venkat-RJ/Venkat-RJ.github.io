@@ -414,19 +414,23 @@
       "slug": "split-prime-unit-images",
       "title": "A Maximal Quaternion Order with Diagonal Unit Images at Arbitrarily Large Split Primes",
       "category": "Algebra",
+      "kind": "Preprint",
       "summary": "A classical maximal quaternion order has diagonal global-unit images at arbitrarily large split primes.",
-      "abstract": "Using the classical discriminant-eleven order described by Voight, we give a concrete negative answer to the proposed large-prime escape from Borel subgroups. This maximal order in (−1, −11)_(ℚ) has basis 1, (1 + j)/2, i, ((1 + j)/2)i and unit group {±1, ±i}. For every prime p > 11 with p ≡ 1 (mod 4), its reduction is the full matrix algebra M₂(𝔽_(p)), while the image of its global unit group is diagonal of order four. An elementary norm-and-trace argument proves maximality, and explicit matrices give the reduction map and its kernel. The construction does not classify unit images from Brauer invariants alone.",
       "scope": "The note uses Voight’s discriminant-eleven order and cyclic unit group of order four. It gives explicit reduction maps for primes p>11 with p≡1 mod 4, with self-contained proofs of the reduction application.",
-      "formal_scope": "The archived Lean source covers the displayed order, norm and trace, units, maximality, matrix reduction, kernel and diagonal global-unit image. The exact image size four and explicit local split terminology are written consequences. The classical order and unit group are credited to prior work. No new Lean kernel build is claimed for this release.",
       "pages": 4,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24730050",
         "date": "2026-12-01",
-        "pdf_url": "/papers/split-prime-unit-images/paper.pdf",
+        "record_url": "https://zenodo.org/records/24730050",
+        "pdf_url": "https://zenodo.org/records/24730050/files/split-prime-unit-images.pdf?download=1",
         "pdf_sha256": "9f914c7387bca5b1b16927dffb5f12028440885d566bb9a5c08056c1bc3d51f7",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24730050/files/split-prime-unit-images-source.zip?download=1"
+      },
+      "abstract": "Using the classical discriminant-eleven order described by Voight, we give a concrete negative answer to the proposed large-prime escape from Borel subgroups. This maximal order in (−1, −11)_(ℚ) has basis 1, (1 + j)/2, i, ((1 + j)/2)i and unit group {±1, ±i}. For every prime p > 11 with p ≡ 1 (mod 4), its reduction is the full matrix algebra M₂(𝔽_(p)), while the image of its global unit group is diagonal of order four. An elementary norm-and-trace argument proves maximality, and explicit matrices give the reduction map and its kernel. The construction does not classify unit images from Brauer invariants alone.",
+      "formal_scope": "The archived Lean source covers the displayed order, norm and trace, units, maximality, matrix reduction, kernel and diagonal global-unit image. The exact image size four and explicit local split terminology are written consequences. The classical order and unit group are credited to prior work. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "lattice-connectivity",
