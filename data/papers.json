@@ -230,76 +230,92 @@
       "slug": "exponential-divisibility",
       "title": "Divisor Tests and a Square Factor in (n-1)^n+n",
       "category": "Number theory",
+      "kind": "Preprint",
       "summary": "Divisor tests and a square factor for the expression (n−1)^n+n, with an explicit composite-modulus counterexample.",
-      "abstract": "For F(n) = (n − 1)^(n) + n, every divisor d of 2n − 1 divides F(n) precisely when (−2)^(n − 1) ≡ 1 (mod d). This gives the exact residue-class test when 2n − 1 is prime and a counterexample to the proposed converse at n = 281. A separate binomial argument proves the square-divisibility observation 3(3k² + 3k + 1)² ∣ F(3k + 2) for every k ≥ 0. The note proves these statements completely, credits the observations in the original question, and isolates the residual cases in the still-unresolved general compositeness question.",
       "scope": "The paper proves the stated modular criterion and square-factor identity. The universal compositeness assertion remains conditional on two residual families.",
-      "formal_scope": "The archived Lean source covers the exact divisor criterion, prime-case criterion, composite-modulus counterexample and square factor. The final main endpoint retains residual hypotheses H1 and H2. Neither the manuscript nor this release settles the unrestricted compositeness question. No new Lean kernel build is claimed for this release.",
       "pages": 4,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24729103",
         "date": "2026-12-01",
-        "pdf_url": "/papers/exponential-divisibility/paper.pdf",
+        "record_url": "https://zenodo.org/records/24729103",
+        "pdf_url": "https://zenodo.org/records/24729103/files/exponential-divisibility.pdf?download=1",
         "pdf_sha256": "339e083eb2893addf6214f1887e47e45bbd4db24afe6899bde99424abf34ae0b",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24729103/files/exponential-divisibility-source.zip?download=1"
+      },
+      "abstract": "For F(n) = (n − 1)^(n) + n, every divisor d of 2n − 1 divides F(n) precisely when (−2)^(n − 1) ≡ 1 (mod d). This gives the exact residue-class test when 2n − 1 is prime and a counterexample to the proposed converse at n = 281. A separate binomial argument proves the square-divisibility observation 3(3k² + 3k + 1)² ∣ F(3k + 2) for every k ≥ 0. The note proves these statements completely, credits the observations in the original question, and isolates the residual cases in the still-unresolved general compositeness question.",
+      "formal_scope": "The archived Lean source covers the exact divisor criterion, prime-case criterion, composite-modulus counterexample and square factor. The final main endpoint retains residual hypotheses H1 and H2. Neither the manuscript nor this release settles the unrestricted compositeness question. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "oeis/a400690",
       "slug": "a400690",
       "title": "A bound of 188 for later prime-cluster spans",
       "category": "Number theory",
-      "summary": "An unconditional upper bound of 188 for later prime-cluster spans in A400690.",
-      "abstract": "A maximal run of consecutive primes with gaps at most eight is called a cluster. Every cluster after the first has span at most 188. The proof separates the possible primes into intervals using only divisibility by 2, 3, 5 and 7. This gives an unconditional upper bound for the later terms of OEIS A400690.",
-      "scope": "The note establishes an upper bound. Attainment and the separate question about a span greater than 111 remain open in the stated analysis.",
-      "formal_scope": "The archived Lean source supplies the interval theorem for later clusters and the resulting span bound 188. The separate reduction for a later span greater than 111 still ranges over unbounded candidate blocks; it is not an existence proof from a finite search. No new Lean kernel build is claimed for this release.",
-      "pages": 2,
       "kind": "Technical note",
+      "summary": "An unconditional upper bound of 188 for later prime-cluster spans in A400690.",
+      "scope": "The note establishes an upper bound. Attainment and the separate question about a span greater than 111 remain open in the stated analysis.",
+      "pages": 2,
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24729382",
         "date": "2026-12-01",
-        "pdf_url": "/papers/a400690/paper.pdf",
+        "record_url": "https://zenodo.org/records/24729382",
+        "pdf_url": "https://zenodo.org/records/24729382/files/oeis-a400690.pdf?download=1",
         "pdf_sha256": "dbe26e54c43d56f620d02d84acb6c7df27c12a7e0547757a8778ac7e98690d72",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24729382/files/oeis-a400690-source.zip?download=1"
+      },
+      "abstract": "A maximal run of consecutive primes with gaps at most eight is called a cluster. Every cluster after the first has span at most 188. The proof separates the possible primes into intervals using only divisibility by 2, 3, 5 and 7. This gives an unconditional upper bound for the later terms of OEIS A400690.",
+      "formal_scope": "The archived Lean source supplies the interval theorem for later clusters and the resulting span bound 188. The separate reduction for a later span greater than 111 still ranges over unbounded candidate blocks; it is not an existence proof from a finite search. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "divisibility-ideal-antichains",
       "slug": "divisibility-ideal-antichains",
       "title": "Chain certificates for antichains of divisibility ideals",
       "category": "Combinatorics",
+      "kind": "Preprint",
       "summary": "Exact chain certificates prove the Sperner property for divisibility ideals for every n from 0 through 32.",
-      "abstract": "For the divisibility order on {1, …, n}, consider its order ideals ordered by inclusion. An adjacent-rank matching criterion gives a complete chain partition through a largest rank and hence proves the Sperner property whenever the required matchings exist. This note gives the criterion and its proof, an exact enumeration procedure, and independently replayable chain certificates for every 0 ≤ n ≤ 32. The largest verified case has 2, 360, 641 ideals and width 266, 728, attained at rank 19. The saved certificates close the evidential gap in an earlier archived matching report at the same range. The unrestricted Sperner question remains open.",
       "scope": "The finite result uses a matching-to-chain criterion and serialized certificates that can be reloaded and checked. The all-n conjecture remains open.",
-      "formal_scope": "The retained Lean source proves the implication from injective upward and downward rank maps to the antichain bound. The general endpoint assumes H1 and H2; those hypotheses are not proved for all n. The certificates through n=32 are external exact computations, not fresh Lean kernel computations. No new Lean kernel build is claimed for this release.",
       "pages": 3,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24729459",
         "date": "2026-12-01",
-        "pdf_url": "/papers/divisibility-ideal-antichains/paper.pdf",
+        "record_url": "https://zenodo.org/records/24729459",
+        "pdf_url": "https://zenodo.org/records/24729459/files/divisibility-ideal-antichains.pdf?download=1",
         "pdf_sha256": "f86356356046059d964c9784f79a9540965fb0d45625a8cfc112e1a031f0d796",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24729459/files/divisibility-ideal-antichains-source.zip?download=1"
+      },
+      "abstract": "For the divisibility order on {1, …, n}, consider its order ideals ordered by inclusion. An adjacent-rank matching criterion gives a complete chain partition through a largest rank and hence proves the Sperner property whenever the required matchings exist. This note gives the criterion and its proof, an exact enumeration procedure, and independently replayable chain certificates for every 0 ≤ n ≤ 32. The largest verified case has 2, 360, 641 ideals and width 266, 728, attained at rank 19. The saved certificates close the evidential gap in an earlier archived matching report at the same range. The unrestricted Sperner question remains open.",
+      "formal_scope": "The retained Lean source proves the implication from injective upward and downward rank maps to the antichain bound. The general endpoint assumes H1 and H2; those hypotheses are not proved for all n. The certificates through n=32 are external exact computations, not fresh Lean kernel computations. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "oeis/a359493",
       "slug": "a359493",
       "title": "Divisor triangles of squares and abundant-cube counterexamples",
       "category": "Number theory",
-      "summary": "A theorem for square inputs and an infinite family of abundant-cube counterexamples to the divisor-triangle condition.",
-      "abstract": "Start with the positive divisors of an integer in increasing order and repeatedly take adjacent quotients until one number remains. Every positive square gives the final value 1. A short proof follows from the symmetry of paired divisors. Consequently, every integer (6m)⁶, m ≥ 1, belongs to both OEIS A359493 and the abundant cubes A124581. This gives an infinite family containing the previously known counterexample 46656.",
-      "scope": "The note separates the all-square result from the abundant-cube construction and explicitly credits the earlier individual counterexample.",
-      "formal_scope": "The archived general Lean development supports the all-positive-squares result and the abundant-cube family; the separate earlier witness at 46656 is retained with attribution. The public proof link establishes an associated source location, not a fresh kernel build or byte identity with a different public revision. No new Lean kernel build is claimed for this release.",
-      "pages": 2,
       "kind": "Technical note",
+      "summary": "A theorem for square inputs and an infinite family of abundant-cube counterexamples to the divisor-triangle condition.",
+      "scope": "The note separates the all-square result from the abundant-cube construction and explicitly credits the earlier individual counterexample.",
+      "pages": 2,
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24729796",
         "date": "2026-12-01",
-        "pdf_url": "/papers/a359493/paper.pdf",
+        "record_url": "https://zenodo.org/records/24729796",
+        "pdf_url": "https://zenodo.org/records/24729796/files/oeis-a359493.pdf?download=1",
         "pdf_sha256": "1c99f1c5e469a173c3345667c3c63df12ae446b2fe39e08b819ca2f1f921ecce",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24729796/files/oeis-a359493-source.zip?download=1"
+      },
+      "abstract": "Start with the positive divisors of an integer in increasing order and repeatedly take adjacent quotients until one number remains. Every positive square gives the final value 1. A short proof follows from the symmetry of paired divisors. Consequently, every integer (6m)⁶, m ≥ 1, belongs to both OEIS A359493 and the abundant cubes A124581. This gives an infinite family containing the previously known counterexample 46656.",
+      "formal_scope": "The archived general Lean development supports the all-positive-squares result and the abundant-cube family; the separate earlier witness at 46656 is retained with attribution. The public proof link establishes an associated source location, not a fresh kernel build or byte identity with a different public revision. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "carmichael-divisor-bounds",
