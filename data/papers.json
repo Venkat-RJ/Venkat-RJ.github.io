@@ -138,76 +138,92 @@
       "slug": "degree-four-networks",
       "title": "Minimum Edges in Diameter-Two Networks of Degree at Most Four",
       "category": "Combinatorics",
+      "kind": "Preprint",
       "summary": "Minimum edge counts for networks of diameter exactly two and maximum degree at most four, at every order from 3 through 15.",
-      "abstract": "For each order from three through fifteen, the minimum number of edges in a simple graph of diameter exactly two and maximum degree at most four is determined by elementary counting arguments and explicit witnesses. The values are 2, 3, 4, 7, 9, 11, 14, 15, 18, 21, 24, 28, 30. The exceptional lower bounds at orders eight, nine, twelve and thirteen follow from equality in a two-step neighborhood count. A finite adjacency-code search is also described for arbitrary order and degree cap, with a proof of termination and optimality. The accompanying source contains a formal version of the finder and the complete thirteen-entry table. This is a verified extremal note, with no claim of historical priority for the table.",
       "scope": "The paper gives complete lower-bound arguments and explicit graph witnesses for all thirteen orders. It also proves correctness of a finite general finder without an efficiency claim.",
-      "formal_scope": "The archived Lean source contains witness declarations, extremal arguments, a finite correct finder and the thirteen-entry table for orders 3 through 15. The release does not claim a new exhaustive graph census or historical priority for the table. No new Lean kernel build is claimed for this release.",
       "pages": 5,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24728447",
         "date": "2026-12-01",
-        "pdf_url": "/papers/degree-four-networks/paper.pdf",
+        "record_url": "https://zenodo.org/records/24728447",
+        "pdf_url": "https://zenodo.org/records/24728447/files/degree-four-networks.pdf?download=1",
         "pdf_sha256": "59f0df56cde9f88c7a166228b1a2636c93cd0cd0b56d7a0bd6188429fe4de0d5",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24728447/files/degree-four-networks-source.zip?download=1"
+      },
+      "abstract": "For each order from three through fifteen, the minimum number of edges in a simple graph of diameter exactly two and maximum degree at most four is determined by elementary counting arguments and explicit witnesses. The values are 2, 3, 4, 7, 9, 11, 14, 15, 18, 21, 24, 28, 30. The exceptional lower bounds at orders eight, nine, twelve and thirteen follow from equality in a two-step neighborhood count. A finite adjacency-code search is also described for arbitrary order and degree cap, with a proof of termination and optimality. The accompanying source contains a formal version of the finder and the complete thirteen-entry table. This is a verified extremal note, with no claim of historical priority for the table.",
+      "formal_scope": "The archived Lean source contains witness declarations, extremal arguments, a finite correct finder and the thirteen-entry table for orders 3 through 15. The release does not claim a new exhaustive graph census or historical priority for the table. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "checkerboard-codes",
       "slug": "checkerboard-codes",
       "title": "Doubled Checkerboard Packings and Binary Distance-Four Codes",
       "category": "Combinatorics",
+      "kind": "Preprint",
       "summary": "The doubled-checkerboard packing construction has exactly twice the corresponding binary distance-four code size.",
-      "abstract": "For integer sphere centers with period lattice 2D_(n), the maximum number of center cosets is exactly 2A(n, 4), where A(n, 4) is the largest size of a binary code of minimum Hamming distance four. Every maximum packing consists of both lifts of every word in an optimal binary code. Consequently every optimal center set is already periodic under 2ℤ^(n), and replacing that period lattice by 2D_(n) produces no density improvement in any positive dimension. The proof identifies the two-point fibers of the parity projection and shows that every pair of lifts conflicts precisely when its distinct parity words have Hamming distance one, two or three. The factor of two is an index correction, not a density gain.",
       "scope": "Every maximum is a full parity lift. After accounting for fundamental volume, the construction gives the same center sets and density as the ordinary binary-code construction.",
-      "formal_scope": "The archived Lean source covers parity lifts, the packing/code criterion, the maximum-cardinality classification and periodicity of all maxima. The lattice-index conversion to density is written explicitly in the manuscript. No broader sphere-packing optimality claim is made. No new Lean kernel build is claimed for this release.",
       "pages": 4,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24728590",
         "date": "2026-12-01",
-        "pdf_url": "/papers/checkerboard-codes/paper.pdf",
+        "record_url": "https://zenodo.org/records/24728590",
+        "pdf_url": "https://zenodo.org/records/24728590/files/checkerboard-codes.pdf?download=1",
         "pdf_sha256": "be630fec8937ff82bc21800501149e908ed5654abd948441729032b772fa29ec",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24728590/files/checkerboard-codes-source.zip?download=1"
+      },
+      "abstract": "For integer sphere centers with period lattice 2D_(n), the maximum number of center cosets is exactly 2A(n, 4), where A(n, 4) is the largest size of a binary code of minimum Hamming distance four. Every maximum packing consists of both lifts of every word in an optimal binary code. Consequently every optimal center set is already periodic under 2ℤ^(n), and replacing that period lattice by 2D_(n) produces no density improvement in any positive dimension. The proof identifies the two-point fibers of the parity projection and shows that every pair of lifts conflicts precisely when its distinct parity words have Hamming distance one, two or three. The factor of two is an index correction, not a density gain.",
+      "formal_scope": "The archived Lean source covers parity lifts, the packing/code criterion, the maximum-cardinality classification and periodicity of all maxima. The lattice-index conversion to density is written explicitly in the manuscript. No broader sphere-packing optimality claim is made. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "layered-cuts",
       "slug": "layered-cuts",
       "title": "Optimal Cuts in Noncrossing Layered Drawings",
       "category": "Algorithms",
+      "kind": "Preprint",
       "summary": "A greedy path-capacity recurrence gives the exact worst-case number of endpoint cuts in a noncrossing layered drawing.",
-      "abstract": "Consider straight directed edges between consecutive horizontal layers, with no crossing interiors within a strip. Vertices are marked or unmarked, and a cut removes every edge with one chosen tail or every edge with one chosen head. The objective is to remove all edges from marked to unmarked vertices. For layer sizes n₁, …, n_(k), the largest possible minimum number of cut operations is Σ_{i=1}^{k−1} x_i, where x₀ = 0 and x_(i) = min (n_(i) − x_(i − 1), n_(i + 1)). A constructive drawing attains the bound. For a fixed drawing, a direct ordered-edge algorithm returns an optimum cut set and a matching certificate of the same size. The precise revised cut operation and the distinction between operations and recorded states are stated explicitly.",
       "scope": "The operation is the specified outgoing-or-incoming endpoint cut. An ordered-strip algorithm returns both an optimal cut set and a matching lower-bound certificate.",
-      "formal_scope": "The archived Lean source covers the extremal capacity recurrence, fixed-drawing optimal cut sets, matching certificates and execution of the revised endpoint-cut operation. The general alternating-path explanation and linear scan refinement are written results. The theorem uses outgoing-or-incoming endpoint cuts, not the earlier geometric-cut interpretation. No new Lean kernel build is claimed for this release.",
       "pages": 4,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24728666",
         "date": "2026-12-01",
-        "pdf_url": "/papers/layered-cuts/paper.pdf",
+        "record_url": "https://zenodo.org/records/24728666",
+        "pdf_url": "https://zenodo.org/records/24728666/files/layered-cuts.pdf?download=1",
         "pdf_sha256": "1e2a32e6ee236f53febf2a084b1dac8ff8c6fcc9440d2509092228c6c1a51361",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24728666/files/layered-cuts-source.zip?download=1"
+      },
+      "abstract": "Consider straight directed edges between consecutive horizontal layers, with no crossing interiors within a strip. Vertices are marked or unmarked, and a cut removes every edge with one chosen tail or every edge with one chosen head. The objective is to remove all edges from marked to unmarked vertices. For layer sizes n₁, …, n_(k), the largest possible minimum number of cut operations is Σ_{i=1}^{k−1} x_i, where x₀ = 0 and x_(i) = min (n_(i) − x_(i − 1), n_(i + 1)). A constructive drawing attains the bound. For a fixed drawing, a direct ordered-edge algorithm returns an optimum cut set and a matching certificate of the same size. The precise revised cut operation and the distinction between operations and recorded states are stated explicitly.",
+      "formal_scope": "The archived Lean source covers the extremal capacity recurrence, fixed-drawing optimal cut sets, matching certificates and execution of the revised endpoint-cut operation. The general alternating-path explanation and linear scan refinement are written results. The theorem uses outgoing-or-incoming endpoint cuts, not the earlier geometric-cut interpretation. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "permutation-algebras",
       "slug": "permutation-algebras",
       "title": "Permutation Relations and the Socle of a Quantum Complete Intersection",
       "category": "Algebra",
+      "kind": "Preprint",
       "summary": "A classification of finite-dimensional locality and simple left socle for a restricted family of quantum complete-intersection presentations.",
-      "abstract": "A presentation with nilpotent generators, scalar swaps on selected pairs, and permutation relations in distinct letters is considered over an arbitrary field. For the displayed swap model, the quotient is finite dimensional and local with simple left socle precisely when every pair has a swap and every higher relation agrees with the swap coefficients. The proof separates three mechanisms: a missing pair gives an infinite graded quotient, compatible swaps give an explicit monomial basis, and incompatible higher relations create several maximal surviving monomials. The standard radical and socle terminology is derived from the elementary predicates used in the associated Lean source. A separate eight-dimensional Frobenius algebra explains why identity-permutation relations in degree two cannot be silently added to the hypotheses.",
       "scope": "The hypotheses require generator powers of exponent at least two, nonzero scalar swaps, and higher permutation relations on distinct letters of length at least three. The classification retains these restrictions and includes a boundary example.",
-      "formal_scope": "The archived Lean classification uses nilpotentWords and a one-dimensional sparseSocle, with an explicit quotient basis and maximal surviving exponents; the manuscript supplies the standard radical/socle interpretation. The classification assumes generator powers of exponent at least two, nonzero scalar swaps, and higher relations in distinct letters of degree at least three. It does not cover arbitrary permutation presentations. No new Lean kernel build is claimed for this release.",
       "pages": 5,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24728884",
         "date": "2026-12-01",
-        "pdf_url": "/papers/permutation-algebras/paper.pdf",
+        "record_url": "https://zenodo.org/records/24728884",
+        "pdf_url": "https://zenodo.org/records/24728884/files/permutation-algebras.pdf?download=1",
         "pdf_sha256": "8a7f7a84b7bdd7330b5813b496eeb45c28b63c2ada6914d0b8ec9dc317c000da",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24728884/files/permutation-algebras-source.zip?download=1"
+      },
+      "abstract": "A presentation with nilpotent generators, scalar swaps on selected pairs, and permutation relations in distinct letters is considered over an arbitrary field. For the displayed swap model, the quotient is finite dimensional and local with simple left socle precisely when every pair has a swap and every higher relation agrees with the swap coefficients. The proof separates three mechanisms: a missing pair gives an infinite graded quotient, compatible swaps give an explicit monomial basis, and incompatible higher relations create several maximal surviving monomials. The standard radical and socle terminology is derived from the elementary predicates used in the associated Lean source. A separate eight-dimensional Frobenius algebra explains why identity-permutation relations in degree two cannot be silently added to the hypotheses.",
+      "formal_scope": "The archived Lean classification uses nilpotentWords and a one-dimensional sparseSocle, with an explicit quotient basis and maximal surviving exponents; the manuscript supplies the standard radical/socle interpretation. The classification assumes generator powers of exponent at least two, nonzero scalar swaps, and higher relations in distinct letters of degree at least three. It does not cover arbitrary permutation presentations. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "exponential-divisibility",
