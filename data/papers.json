@@ -322,76 +322,92 @@
       "slug": "carmichael-divisor-bounds",
       "title": "Explicit Lower Bounds for a Carmichael Divisor-Sum Condition",
       "category": "Number theory",
+      "kind": "Preprint",
       "summary": "A Carmichael number satisfying n+1 dividing σ(n) must have at least 847 distinct prime factors and exceed 10^3087.",
-      "abstract": "Let n be a Carmichael number satisfying n + 1 ∣ σ(n). Then every prime divisor of n is congruent to 3 modulo 4, the number of its prime divisors is odd, and 3 ∤ n. Exact product certificates then imply that n has at least 847 distinct prime factors and n > 10³⁰⁸⁷. The finite certificates are supplied as complete integer lists and products and are checked by an independent prime sieve. These restrictions do not settle whether any such Carmichael number exists.",
       "scope": "These are necessary conditions, supported by exact finite product certificates. The note makes no existence or nonexistence conclusion for such a number.",
-      "formal_scope": "The archived Lean source covers the Korselt reduction, divisor-product restrictions, exclusion of 3 and explicit lower bounds, with exact product certificates retained. The universal nonexistence endpoint main retains H2. The note proves necessary conditions, including at least 847 prime factors and n>10^3087, without proving nonexistence. No new Lean kernel build is claimed for this release.",
       "pages": 4,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24729851",
         "date": "2026-12-01",
-        "pdf_url": "/papers/carmichael-divisor-bounds/paper.pdf",
+        "record_url": "https://zenodo.org/records/24729851",
+        "pdf_url": "https://zenodo.org/records/24729851/files/carmichael-divisor-bounds.pdf?download=1",
         "pdf_sha256": "84c11b1b356bed8cbf228bbc02619011794141bda124761141085632341dde34",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24729851/files/carmichael-divisor-bounds-source.zip?download=1"
+      },
+      "abstract": "Let n be a Carmichael number satisfying n + 1 ∣ σ(n). Then every prime divisor of n is congruent to 3 modulo 4, the number of its prime divisors is odd, and 3 ∤ n. Exact product certificates then imply that n has at least 847 distinct prime factors and n > 10³⁰⁸⁷. The finite certificates are supplied as complete integer lists and products and are checked by an independent prime sieve. These restrictions do not settle whether any such Carmichael number exists.",
+      "formal_scope": "The archived Lean source covers the Korselt reduction, divisor-product restrictions, exclusion of 3 and explicit lower bounds, with exact product certificates retained. The universal nonexistence endpoint main retains H2. The note proves necessary conditions, including at least 847 prime factors and n>10^3087, without proving nonexistence. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "oeis/a128380",
       "slug": "a128380",
       "title": "Finite certificates for Ramanujan coefficient zeros",
       "category": "Number theory",
-      "summary": "Exact finite certificates for the Ramanujan coefficient-zero question, covering indices from 1 through 16,384 and every positive convolution power.",
-      "abstract": "Adamson conjectured that the 24th binomial convolution of Ramanujan’s tau sequence is the only positive convolution power containing a zero. Exact modular certificates verify this assertion through coefficient index 16384, for every positive power. In this range the only zero is at power 24 and index 2. The verification uses 19 primes, together with a periodicity lemma that turns each finite residue check into a statement about all powers. The conjecture at unbounded indices remains open.",
-      "scope": "The index range is finite even though the power parameter is unbounded. The result depends on the supplied modular certificates and does not settle the unrestricted zero problem.",
-      "formal_scope": "The archived Lean source covers coefficient periodicity, exclusion, the exceptional second coefficient and a positivity bound. The exact certificate through coefficient index 16384 is an external computation covering all positive convolution powers. The final general source theorem retains hypotheses over all indices; the unbounded-index conjecture remains open. No new Lean kernel build is claimed for this release.",
-      "pages": 3,
       "kind": "Technical note",
+      "summary": "Exact finite certificates for the Ramanujan coefficient-zero question, covering indices from 1 through 16,384 and every positive convolution power.",
+      "scope": "The index range is finite even though the power parameter is unbounded. The result depends on the supplied modular certificates and does not settle the unrestricted zero problem.",
+      "pages": 3,
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24729893",
         "date": "2026-12-01",
-        "pdf_url": "/papers/a128380/paper.pdf",
+        "record_url": "https://zenodo.org/records/24729893",
+        "pdf_url": "https://zenodo.org/records/24729893/files/oeis-a128380.pdf?download=1",
         "pdf_sha256": "6ea6eae3778b65a4677997082797ba29a435b5bb7772b04ed80b8d632839142c",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24729893/files/oeis-a128380-source.zip?download=1"
+      },
+      "abstract": "Adamson conjectured that the 24th binomial convolution of Ramanujan’s tau sequence is the only positive convolution power containing a zero. Exact modular certificates verify this assertion through coefficient index 16384, for every positive power. In this range the only zero is at power 24 and index 2. The verification uses 19 primes, together with a periodicity lemma that turns each finite residue check into a statement about all powers. The conjecture at unbounded indices remains open.",
+      "formal_scope": "The archived Lean source covers coefficient periodicity, exclusion, the exceptional second coefficient and a positivity bound. The exact certificate through coefficient index 16384 is an external computation covering all positive convolution powers. The final general source theorem retains hypotheses over all indices; the unbounded-index conjecture remains open. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "restricted-swaps",
       "slug": "restricted-swaps",
       "title": "Sorting by Nonadjacent Swaps with a Fixed Half-Length Budget",
       "category": "Algorithms",
+      "kind": "Preprint",
       "summary": "Sorting positive integers by nonadjacent swaps remains NP-complete with an at-most half-length swap budget.",
-      "abstract": "Given a word of 2N positive integers, with repetitions allowed, deciding whether it can be sorted in at most N swaps of nonadjacent positions is NP-complete. A reduction from colored token swapping on a clique first separates all original positions and then adds four-position blocks whose exact cost is three swaps. The number of blocks makes the allowed budget exactly half the output length. A cycle argument proves that neither repeated separator colors nor moves mixing different blocks can reduce the required cost. The output has length at most six times the original word length. The accompanying Lean development proves answer preservation and the explicit length bound; the NP-completeness interpretation uses an external source-hardness theorem and ordinary polynomial-time analysis.",
       "scope": "The reduction allows repeated values and uses the specified nonadjacent-swap operation. The ordinary complexity proof states the external colored-token-swapping hardness input.",
-      "formal_scope": "The archived Lean source covers the answer-preserving half-budget reduction, certificate legality, padding arguments and explicit output-length bound. The clique token-swapping hardness theorem is external. NP-completeness in a machine model follows from the written polynomial-time and certificate arguments, not a Lean complexity endpoint. No new Lean kernel build is claimed for this release.",
       "pages": 4,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24729955",
         "date": "2026-12-01",
-        "pdf_url": "/papers/restricted-swaps/paper.pdf",
+        "record_url": "https://zenodo.org/records/24729955",
+        "pdf_url": "https://zenodo.org/records/24729955/files/restricted-swaps.pdf?download=1",
         "pdf_sha256": "04eea109c11024199b14feb018a38bc0e95ffdd1ca5ed69891278b09e78d84c6",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24729955/files/restricted-swaps-source.zip?download=1"
+      },
+      "abstract": "Given a word of 2N positive integers, with repetitions allowed, deciding whether it can be sorted in at most N swaps of nonadjacent positions is NP-complete. A reduction from colored token swapping on a clique first separates all original positions and then adds four-position blocks whose exact cost is three swaps. The number of blocks makes the allowed budget exactly half the output length. A cycle argument proves that neither repeated separator colors nor moves mixing different blocks can reduce the required cost. The output has length at most six times the original word length. The accompanying Lean development proves answer preservation and the explicit length bound; the NP-completeness interpretation uses an external source-hardness theorem and ordinary polynomial-time analysis.",
+      "formal_scope": "The archived Lean source covers the answer-preserving half-budget reduction, certificate legality, padding arguments and explicit output-length bound. The clique token-swapping hardness theorem is external. NP-completeness in a machine model follows from the written polynomial-time and certificate arguments, not a Lean complexity endpoint. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "triangular-aperiodic-tiles",
       "slug": "triangular-aperiodic-tiles",
       "title": "Twelve signed equilateral triangles from an aperiodic hexagon",
       "category": "Geometry",
+      "kind": "Preprint",
       "summary": "Twelve freely rotatable signed equilateral-triangle types encode a published aperiodic hexagon construction.",
-      "abstract": "A set of twelve equilateral triangular prototiles with signed integer edge labels is described. Rotations are permitted and shared edge labels must sum to zero. The triangles tile the plane, while no valid edge-to-edge tiling has a nonzero translation period. The construction subdivides the two chiralities of the Walton–Whittaker decorated hexagon and uses radial labels to force unique reconstruction. A finite enumeration checks all six-sector rings. The nonperiodicity theorem depends on the published hexagon theorem; the accompanying Lean development formalizes the transfer under explicit tileability and aperiodicity assumptions for that hexagon. No minimality claim is made.",
       "scope": "Existence and nonperiodicity transfer from the Walton–Whittaker hexagon theorem. The signed-edge model and external assumptions are explicit; the paper makes no minimality claim.",
-      "formal_scope": "The retained Lean source verifies the twelve-value construction and transfer from decorated hexagons to triangular tiles. The final implication assumes TileableHexagons and AperiodicHexagons. The published Walton–Whittaker theorem supplies those inputs in ordinary mathematics. No minimality or non-edge-to-edge claim is made. No new Lean kernel build is claimed for this release.",
       "pages": 4,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24730004",
         "date": "2026-12-01",
-        "pdf_url": "/papers/triangular-aperiodic-tiles/paper.pdf",
+        "record_url": "https://zenodo.org/records/24730004",
+        "pdf_url": "https://zenodo.org/records/24730004/files/triangular-aperiodic-tiles.pdf?download=1",
         "pdf_sha256": "0aa89d09738a1c48bf32cec00c411e204bb5f0bc4762328437c62dd46be75ff0",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24730004/files/triangular-aperiodic-tiles-source.zip?download=1"
+      },
+      "abstract": "A set of twelve equilateral triangular prototiles with signed integer edge labels is described. Rotations are permitted and shared edge labels must sum to zero. The triangles tile the plane, while no valid edge-to-edge tiling has a nonzero translation period. The construction subdivides the two chiralities of the Walton–Whittaker decorated hexagon and uses radial labels to force unique reconstruction. A finite enumeration checks all six-sector rings. The nonperiodicity theorem depends on the published hexagon theorem; the accompanying Lean development formalizes the transfer under explicit tileability and aperiodicity assumptions for that hexagon. No minimality claim is made.",
+      "formal_scope": "The retained Lean source verifies the twelve-value construction and transfer from decorated hexagons to triangular tiles. The final implication assumes TileableHexagons and AperiodicHexagons. The published Walton–Whittaker theorem supplies those inputs in ordinary mathematics. No minimality or non-edge-to-edge claim is made. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "split-prime-unit-images",
