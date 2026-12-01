@@ -46,38 +46,46 @@
       "slug": "heisenberg-distances",
       "title": "A Triangular Distance Law for Finite Heisenberg Groups",
       "category": "Algebra",
+      "kind": "Preprint",
       "summary": "The scaled distance of a uniformly chosen element in a finite Heisenberg group approaches a triangular law, with explicit limiting moments and standardization.",
-      "abstract": "Choose a uniformly random element of the finite Heisenberg group over ℤ/nℤ, and measure its word distance from the identity using the two standard generators and their inverses. After division by n, this distance converges to the sum of two independent uniform variables on [0, 1/2]. The limiting density is triangular, with mean 1/2 and variance 1/24. Centering by the finite-group mean and dividing by its standard deviation therefore gives a compactly supported triangular law. The proof uses a simple geometric fact: for almost every pair of horizontal coordinates, reordering a shortest horizontal word reaches every central coordinate. This gives a direct probability proof of the distance law associated with the earlier torus limit for finite Heisenberg groups. A companion Lean development formalizes the convergence argument and its standardized form.",
       "scope": "The note gives a direct probability proof for the stated fixed generators. It credits the earlier torus-limit geometry of Benjamini, Finucane and Tessera and proves the comparison between the two generator conventions.",
-      "formal_scope": "The archived Lean source covers horizontal saturation, uniform sampling, convergence to the folded-coordinate law, moment convergence, standardization and the non-Gaussian conclusion. The explicit density, rational limiting moment values and comparison with the three-generator metric are ordinary mathematical arguments. No new Lean kernel build is claimed for this release.",
       "pages": 6,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24726200",
         "date": "2026-12-01",
-        "pdf_url": "/papers/heisenberg-distances/paper.pdf",
+        "record_url": "https://zenodo.org/records/24726200",
+        "pdf_url": "https://zenodo.org/records/24726200/files/heisenberg-distances.pdf?download=1",
         "pdf_sha256": "cde0d6bc3e5421a6dbae37c52a638bc7c19272e43b2ab017be5c80add6323320",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24726200/files/heisenberg-distances-source.zip?download=1"
+      },
+      "abstract": "Choose a uniformly random element of the finite Heisenberg group over ℤ/nℤ, and measure its word distance from the identity using the two standard generators and their inverses. After division by n, this distance converges to the sum of two independent uniform variables on [0, 1/2]. The limiting density is triangular, with mean 1/2 and variance 1/24. Centering by the finite-group mean and dividing by its standard deviation therefore gives a compactly supported triangular law. The proof uses a simple geometric fact: for almost every pair of horizontal coordinates, reordering a shortest horizontal word reaches every central coordinate. This gives a direct probability proof of the distance law associated with the earlier torus limit for finite Heisenberg groups. A companion Lean development formalizes the convergence argument and its standardized form.",
+      "formal_scope": "The archived Lean source covers horizontal saturation, uniform sampling, convergence to the folded-coordinate law, moment convergence, standardization and the non-Gaussian conclusion. The explicit density, rational limiting moment values and comparison with the three-generator metric are ordinary mathematical arguments. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "balanced-grids",
       "slug": "balanced-grids",
       "title": "Balanced independent sets in rectangular and toroidal grids",
       "category": "Combinatorics",
+      "kind": "Preprint",
       "summary": "Exact formulas for balanced independent sets in rectangular and toroidal grids, with constructions attaining the bounds.",
-      "abstract": "An independent set in a checkerboard-colored grid is balanced if it contains equally many vertices of each color. For a grid with side lengths 2m and 2n, where 1 ≤ m ≤ n, the largest balanced independent set has 2mn − 2⌈m/2⌉ vertices with ordinary boundaries and 2mn − 2m vertices with periodic boundaries. Explicit constructions attain both values. The rectangular upper bound follows by grouping vertices into 2 × 2 blocks and assigning each full block of a minority color to a distinct pair of deficient blocks. The toroidal bound follows from a full alternating row and column, followed by a neighborhood estimate in the square lattice. The formulas include side lengths of two. A Lean proof and exact finite checks accompany the arguments.",
       "scope": "The results account for parity and short sides in the stated grid models. The paper provides elementary proofs of the formulas and does not assert historical priority.",
-      "formal_scope": "The archived Lean development states both balanced-independent-set maxima as greatest attainable cardinalities, with upper bounds, constructions and transposition. Independent finite grid checks supplement the all-size proofs; they are not a new Lean build. No new Lean kernel build is claimed for this release.",
       "pages": 6,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24727398",
         "date": "2026-12-01",
-        "pdf_url": "/papers/balanced-grids/paper.pdf",
+        "record_url": "https://zenodo.org/records/24727398",
+        "pdf_url": "https://zenodo.org/records/24727398/files/balanced-grids.pdf?download=1",
         "pdf_sha256": "2c677e997eef892ff7483586fa21b11ca805bbc97c9f0d377d7626cfc16fa15e",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24727398/files/balanced-grids-source.zip?download=1"
+      },
+      "abstract": "An independent set in a checkerboard-colored grid is balanced if it contains equally many vertices of each color. For a grid with side lengths 2m and 2n, where 1 ≤ m ≤ n, the largest balanced independent set has 2mn − 2⌈m/2⌉ vertices with ordinary boundaries and 2mn − 2m vertices with periodic boundaries. Explicit constructions attain both values. The rectangular upper bound follows by grouping vertices into 2 × 2 blocks and assigning each full block of a minority color to a distinct pair of deficient blocks. The toroidal bound follows from a full alternating row and column, followed by a neighborhood estimate in the square lattice. The formulas include side lengths of two. A Lean proof and exact finite checks accompany the arguments.",
+      "formal_scope": "The archived Lean development states both balanced-independent-set maxima as greatest attainable cardinalities, with upper bounds, constructions and transposition. Independent finite grid checks supplement the all-size proofs; they are not a new Lean build. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "golden-thompson-gap",
