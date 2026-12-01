@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optimal Cuts in Noncrossing Layered Drawings | Venkateshwar Reddy Jambula</title>
+  <meta name="description" content="A greedy path-capacity recurrence gives the exact worst-case number of endpoint cuts in a noncrossing layered drawing.">
+  <meta name="author" content="Venkateshwar Reddy Jambula">
+  <meta property="og:title" content="Optimal Cuts in Noncrossing Layered Drawings">
+  <meta property="og:description" content="A greedy path-capacity recurrence gives the exact worst-case number of endpoint cuts in a noncrossing layered drawing.">
+  <meta property="og:url" content="https://venkat-rj.github.io/papers/layered-cuts/">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://venkat-rj.github.io/papers/layered-cuts/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css?v=20261130-mobile-grid">
+  <link rel="stylesheet" href="/papers/papers.css">
+  <meta name="citation_title" content="Optimal Cuts in Noncrossing Layered Drawings">
+  <meta name="citation_author" content="Jambula, Venkateshwar Reddy">
+  <meta name="citation_publication_date" content="2026/12/01">
+
+  <meta name="citation_pdf_url" content="https://venkat-rj.github.io/papers/layered-cuts/paper.pdf">
+  <meta name="citation_abstract_html_url" content="https://venkat-rj.github.io/papers/layered-cuts/">
+  <meta property="og:type" content="article">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Optimal Cuts in Noncrossing Layered Drawings",
+  "author": {
+    "@type": "Person",
+    "name": "Venkateshwar Reddy Jambula",
+    "url": "https://venkat-rj.github.io/",
+    "sameAs": "https://orcid.org/0009-0007-6740-2150"
+  },
+  "datePublished": "2026-12-01",
+  "url": "https://venkat-rj.github.io/papers/layered-cuts/",
+  "inLanguage": "en",
+  "creativeWorkStatus": "Manuscript",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://venkat-rj.github.io/papers/layered-cuts/paper.pdf"
+  }
+}</script>
+</head>
+<body class="paper-page">
+  <a class="skip" href="#main">Skip to paper</a>
+  <div class="page">
+    <header class="site-header"><a class="home-link" href="/">Venkat Reddy</a><nav aria-label="Paper navigation"><a href="../">All papers</a><a href="/#writing">All writing</a><a href="https://venkat-rj.github.io/papers/layered-cuts/paper.pdf">PDF</a></nav></header>
+    <main id="main"><article>
+      <header class="paper-header"><p class="paper-kicker">Algorithms · Manuscript</p><h1>Optimal Cuts in Noncrossing Layered Drawings</h1><p class="paper-author">Venkateshwar Reddy Jambula</p><p class="paper-affiliation">Independent researcher · <a href="https://orcid.org/0009-0007-6740-2150">ORCID</a></p><p class="paper-version"><time datetime="2026-12-01">1 December 2026</time> · 4 pages</p><p class="paper-status">DOI registration pending.</p><div class="paper-links" aria-label="Paper resources"><a href="https://venkat-rj.github.io/papers/layered-cuts/paper.pdf">Read the PDF</a><a href="./citation.bib" download>BibTeX</a></div></header>
+      <section class="paper-abstract" aria-labelledby="result-title"><h2 id="result-title">The result</h2><p>Consider straight directed edges between consecutive horizontal layers, with no crossing interiors within a strip. Vertices are marked or unmarked, and a cut removes every edge with one chosen tail or every edge with one chosen head. The objective is to remove all edges from marked to unmarked vertices. For layer sizes n₁, …, n_(k), the largest possible minimum number of cut operations is Σ_{i=1}^{k−1} x_i, where x₀ = 0 and x_(i) = min (n_(i) − x_(i − 1), n_(i + 1)). A constructive drawing attains the bound. For a fixed drawing, a direct ordered-edge algorithm returns an optimum cut set and a matching certificate of the same size. The precise revised cut operation and the distinction between operations and recorded states are stated explicitly.</p></section>
+      <section class="section" aria-labelledby="scope-title"><h2 id="scope-title">Scope and proof</h2><p>The operation is the specified outgoing-or-incoming endpoint cut. An ordered-strip algorithm returns both an optimal cut set and a matching lower-bound certificate.</p><p>The manuscript gives the precise statements, proofs, references and verification scope.</p></section>
+      <section class="section" aria-labelledby="formal-title"><h2 id="formal-title">Formalization and computation</h2><p>The archived Lean source covers the extremal capacity recurrence, fixed-drawing optimal cut sets, matching certificates and execution of the revised endpoint-cut operation. The general alternating-path explanation and linear scan refinement are written results. The theorem uses outgoing-or-incoming endpoint cuts, not the earlier geometric-cut interpretation. No new Lean kernel build is claimed for this release.</p></section>
+      <section class="section" aria-labelledby="citation-title"><h2 id="citation-title">Citation</h2><p class="paper-citation">Jambula, Venkateshwar Reddy. <cite>Optimal Cuts in Noncrossing Layered Drawings.</cite> Manuscript, 2026. DOI registration pending. <a href="./citation.bib" download>Download BibTeX</a>.</p><p class="paper-license">Original manuscript and author-owned exposition: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></section>
+    </article></main>
+    <footer><span>Venkateshwar Reddy Jambula</span><a href="https://orcid.org/0009-0007-6740-2150">ORCID</a><a href="/#writing">All writing</a></footer>
+  </div>
+</body>
+</html>

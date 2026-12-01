@@ -1,0 +1,596 @@
+{
+  "schema_version": 2,
+  "papers": [
+    {
+      "id": "forced-elements",
+      "slug": "forced-elements",
+      "title": "Forced Elements in Matroid Intersection",
+      "category": "Combinatorics",
+      "kind": "Preprint",
+      "summary": "Which elements must appear in every maximal set that is independent in two matroids? Explicit constructions give coNP-completeness and an exponential oracle lower bound.",
+      "scope": "The paper distinguishes explicit transversal presentations from independence oracles and retains the difference between maximal and maximum common independent sets.",
+      "pages": 6,
+      "preserve_existing_page": true,
+      "publication": {
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24710370",
+        "date": "2026-12-01",
+        "record_url": "https://zenodo.org/records/24710370",
+        "pdf_url": "/papers/forced-elements/Forced_Elements_in_Matroid_Intersection.pdf",
+        "source_url": "/papers/forced-elements/Forced_Elements_in_Matroid_Intersection_Source.zip"
+      }
+    },
+    {
+      "id": "a235146",
+      "slug": "a235146",
+      "title": "A Counterexample to Karttunen’s Binary-Reversal Conjecture",
+      "category": "Number theory",
+      "kind": "Preprint",
+      "summary": "The first eight records grow when their binary digits are reversed. The ninth gets smaller. The paper proves the record and gives a counterexample to the conjectured inequality.",
+      "scope": "The page provides the revised manuscript, the explicit counterexample and supporting source. Its Zenodo link identifies the earlier published release, as explained on the detailed page.",
+      "pages": 6,
+      "preserve_existing_page": true,
+      "publication": {
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24686755",
+        "date": "2026-11-30",
+        "record_url": "https://zenodo.org/records/24686755",
+        "pdf_url": "/papers/a235146/A235146_manuscript.pdf",
+        "source_url": "/papers/a235146/A235146_source.zip"
+      }
+    },
+    {
+      "id": "heisenberg-distances",
+      "slug": "heisenberg-distances",
+      "title": "A Triangular Distance Law for Finite Heisenberg Groups",
+      "category": "Algebra",
+      "summary": "The scaled distance of a uniformly chosen element in a finite Heisenberg group approaches a triangular law, with explicit limiting moments and standardization.",
+      "abstract": "Choose a uniformly random element of the finite Heisenberg group over ℤ/nℤ, and measure its word distance from the identity using the two standard generators and their inverses. After division by n, this distance converges to the sum of two independent uniform variables on [0, 1/2]. The limiting density is triangular, with mean 1/2 and variance 1/24. Centering by the finite-group mean and dividing by its standard deviation therefore gives a compactly supported triangular law. The proof uses a simple geometric fact: for almost every pair of horizontal coordinates, reordering a shortest horizontal word reaches every central coordinate. This gives a direct probability proof of the distance law associated with the earlier torus limit for finite Heisenberg groups. A companion Lean development formalizes the convergence argument and its standardized form.",
+      "scope": "The note gives a direct probability proof for the stated fixed generators. It credits the earlier torus-limit geometry of Benjamini, Finucane and Tessera and proves the comparison between the two generator conventions.",
+      "formal_scope": "The archived Lean source covers horizontal saturation, uniform sampling, convergence to the folded-coordinate law, moment convergence, standardization and the non-Gaussian conclusion. The explicit density, rational limiting moment values and comparison with the three-generator metric are ordinary mathematical arguments. No new Lean kernel build is claimed for this release.",
+      "pages": 6,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/heisenberg-distances/paper.pdf",
+        "pdf_sha256": "cde0d6bc3e5421a6dbae37c52a638bc7c19272e43b2ab017be5c80add6323320",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "balanced-grids",
+      "slug": "balanced-grids",
+      "title": "Balanced independent sets in rectangular and toroidal grids",
+      "category": "Combinatorics",
+      "summary": "Exact formulas for balanced independent sets in rectangular and toroidal grids, with constructions attaining the bounds.",
+      "abstract": "An independent set in a checkerboard-colored grid is balanced if it contains equally many vertices of each color. For a grid with side lengths 2m and 2n, where 1 ≤ m ≤ n, the largest balanced independent set has 2mn − 2⌈m/2⌉ vertices with ordinary boundaries and 2mn − 2m vertices with periodic boundaries. Explicit constructions attain both values. The rectangular upper bound follows by grouping vertices into 2 × 2 blocks and assigning each full block of a minority color to a distinct pair of deficient blocks. The toroidal bound follows from a full alternating row and column, followed by a neighborhood estimate in the square lattice. The formulas include side lengths of two. A Lean proof and exact finite checks accompany the arguments.",
+      "scope": "The results account for parity and short sides in the stated grid models. The paper provides elementary proofs of the formulas and does not assert historical priority.",
+      "formal_scope": "The archived Lean development states both balanced-independent-set maxima as greatest attainable cardinalities, with upper bounds, constructions and transposition. Independent finite grid checks supplement the all-size proofs; they are not a new Lean build. No new Lean kernel build is claimed for this release.",
+      "pages": 6,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/balanced-grids/paper.pdf",
+        "pdf_sha256": "2c677e997eef892ff7483586fa21b11ca805bbc97c9f0d377d7626cfc16fa15e",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "golden-thompson-gap",
+      "slug": "golden-thompson-gap",
+      "title": "The Golden–Thompson Gap at a Fixed Commutator",
+      "category": "Analysis",
+      "summary": "At every attainable Hermitian commutator in a fixed positive dimension, the logarithmic Golden–Thompson gap has infimum zero.",
+      "abstract": "The Golden–Thompson inequality is strict for noncommuting Hermitian matrices. Nevertheless, fixing their entire commutator does not force a positive gap. For every attainable Hermitian commutator in a fixed finite dimension, the infimum of the logarithmic trace ratio is zero. The proof rescales one matrix by t and the other by t⁻¹, preserving the commutator while making the gap tend to zero. An elementary estimate bounds the gap by the spectral diameter of the second matrix divided by t. A two-dimensional example gives an explicit formula for the decay. The accompanying Lean source formalizes the obstruction to arbitrary lower bounds that depend only on the commutator.",
+      "scope": "The note proves a spectral-diameter estimate and the fixed-commutator conclusion. It credits YCor’s earlier reciprocal-rescaling mechanism and distinguishes the logarithmic trace gap from the earlier exponential norm-error question.",
+      "formal_scope": "The archived Lean source proves the obstruction to positive lower bounds depending only on the entire commutator, through an equivalent exponentiated trace inequality. The spectral-diameter estimate, nonattainment consequence and explicit two-dimensional formula are ordinary mathematical arguments. No new Lean kernel build is claimed for this release.",
+      "pages": 4,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/golden-thompson-gap/paper.pdf",
+        "pdf_sha256": "e6f1a3527177dbf471492e28e71110d4e382599b920bda7a44c7ca1cb1aa68d0",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "hypergraph-cycle-bases",
+      "slug": "hypergraph-cycle-bases",
+      "title": "Binary Codes in Simple 3-Uniform Hypergraphs",
+      "category": "Combinatorics",
+      "summary": "An explicit simple 3-uniform hypergraph encodes a binary parity-check code with a uniform relationship between the two weights.",
+      "abstract": "Every binary linear code is the incidence kernel of an explicitly constructed simple 3-uniform hypergraph after a uniform repetition of coordinates. For an m × n parity-check matrix, with m ≥ 2, the construction has 2mn hyperedges and 2mn + m + 1 vertices, and multiplies every codeword weight by 2m. A short basis-exchange argument then extracts a minimum nonzero codeword from any basis of minimum total weight. Together with Vardy’s minimum-distance hardness theorem, this proves NP-hardness of computing such a basis for 3-uniform hypergraphs. The construction, its boundary cases and the extraction are given in full. The accompanying Lean source covers the finite algebraic reduction; the external hardness theorem and the machine-level complexity interpretation are separate inputs.",
+      "scope": "A minimum-total-weight kernel basis exposes a minimum nonzero codeword, giving optimization and search hardness using Vardy’s theorem. The statement concerns these optimization problems, with the external coding-theory input identified.",
+      "formal_scope": "The archived Lean source covers the simple 3-uniform incidence construction, kernel correspondence, uniform weight factor and extraction from a minimum-total-weight basis. Vardy's source-hardness theorem is external. Turing-machine complexity and the bounded-nullity algorithm are not Lean endpoints. No new Lean kernel build is claimed for this release.",
+      "pages": 4,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/hypergraph-cycle-bases/paper.pdf",
+        "pdf_sha256": "d910f218521329f846017b7e8764c063f26d1328ff8233be2badb40c0183c50a",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "degree-four-networks",
+      "slug": "degree-four-networks",
+      "title": "Minimum Edges in Diameter-Two Networks of Degree at Most Four",
+      "category": "Combinatorics",
+      "summary": "Minimum edge counts for networks of diameter exactly two and maximum degree at most four, at every order from 3 through 15.",
+      "abstract": "For each order from three through fifteen, the minimum number of edges in a simple graph of diameter exactly two and maximum degree at most four is determined by elementary counting arguments and explicit witnesses. The values are 2, 3, 4, 7, 9, 11, 14, 15, 18, 21, 24, 28, 30. The exceptional lower bounds at orders eight, nine, twelve and thirteen follow from equality in a two-step neighborhood count. A finite adjacency-code search is also described for arbitrary order and degree cap, with a proof of termination and optimality. The accompanying source contains a formal version of the finder and the complete thirteen-entry table. This is a verified extremal note, with no claim of historical priority for the table.",
+      "scope": "The paper gives complete lower-bound arguments and explicit graph witnesses for all thirteen orders. It also proves correctness of a finite general finder without an efficiency claim.",
+      "formal_scope": "The archived Lean source contains witness declarations, extremal arguments, a finite correct finder and the thirteen-entry table for orders 3 through 15. The release does not claim a new exhaustive graph census or historical priority for the table. No new Lean kernel build is claimed for this release.",
+      "pages": 5,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/degree-four-networks/paper.pdf",
+        "pdf_sha256": "59f0df56cde9f88c7a166228b1a2636c93cd0cd0b56d7a0bd6188429fe4de0d5",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "checkerboard-codes",
+      "slug": "checkerboard-codes",
+      "title": "Doubled Checkerboard Packings and Binary Distance-Four Codes",
+      "category": "Combinatorics",
+      "summary": "The doubled-checkerboard packing construction has exactly twice the corresponding binary distance-four code size.",
+      "abstract": "For integer sphere centers with period lattice 2D_(n), the maximum number of center cosets is exactly 2A(n, 4), where A(n, 4) is the largest size of a binary code of minimum Hamming distance four. Every maximum packing consists of both lifts of every word in an optimal binary code. Consequently every optimal center set is already periodic under 2ℤ^(n), and replacing that period lattice by 2D_(n) produces no density improvement in any positive dimension. The proof identifies the two-point fibers of the parity projection and shows that every pair of lifts conflicts precisely when its distinct parity words have Hamming distance one, two or three. The factor of two is an index correction, not a density gain.",
+      "scope": "Every maximum is a full parity lift. After accounting for fundamental volume, the construction gives the same center sets and density as the ordinary binary-code construction.",
+      "formal_scope": "The archived Lean source covers parity lifts, the packing/code criterion, the maximum-cardinality classification and periodicity of all maxima. The lattice-index conversion to density is written explicitly in the manuscript. No broader sphere-packing optimality claim is made. No new Lean kernel build is claimed for this release.",
+      "pages": 4,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/checkerboard-codes/paper.pdf",
+        "pdf_sha256": "be630fec8937ff82bc21800501149e908ed5654abd948441729032b772fa29ec",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "layered-cuts",
+      "slug": "layered-cuts",
+      "title": "Optimal Cuts in Noncrossing Layered Drawings",
+      "category": "Algorithms",
+      "summary": "A greedy path-capacity recurrence gives the exact worst-case number of endpoint cuts in a noncrossing layered drawing.",
+      "abstract": "Consider straight directed edges between consecutive horizontal layers, with no crossing interiors within a strip. Vertices are marked or unmarked, and a cut removes every edge with one chosen tail or every edge with one chosen head. The objective is to remove all edges from marked to unmarked vertices. For layer sizes n₁, …, n_(k), the largest possible minimum number of cut operations is Σ_{i=1}^{k−1} x_i, where x₀ = 0 and x_(i) = min (n_(i) − x_(i − 1), n_(i + 1)). A constructive drawing attains the bound. For a fixed drawing, a direct ordered-edge algorithm returns an optimum cut set and a matching certificate of the same size. The precise revised cut operation and the distinction between operations and recorded states are stated explicitly.",
+      "scope": "The operation is the specified outgoing-or-incoming endpoint cut. An ordered-strip algorithm returns both an optimal cut set and a matching lower-bound certificate.",
+      "formal_scope": "The archived Lean source covers the extremal capacity recurrence, fixed-drawing optimal cut sets, matching certificates and execution of the revised endpoint-cut operation. The general alternating-path explanation and linear scan refinement are written results. The theorem uses outgoing-or-incoming endpoint cuts, not the earlier geometric-cut interpretation. No new Lean kernel build is claimed for this release.",
+      "pages": 4,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/layered-cuts/paper.pdf",
+        "pdf_sha256": "1e2a32e6ee236f53febf2a084b1dac8ff8c6fcc9440d2509092228c6c1a51361",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "permutation-algebras",
+      "slug": "permutation-algebras",
+      "title": "Permutation Relations and the Socle of a Quantum Complete Intersection",
+      "category": "Algebra",
+      "summary": "A classification of finite-dimensional locality and simple left socle for a restricted family of quantum complete-intersection presentations.",
+      "abstract": "A presentation with nilpotent generators, scalar swaps on selected pairs, and permutation relations in distinct letters is considered over an arbitrary field. For the displayed swap model, the quotient is finite dimensional and local with simple left socle precisely when every pair has a swap and every higher relation agrees with the swap coefficients. The proof separates three mechanisms: a missing pair gives an infinite graded quotient, compatible swaps give an explicit monomial basis, and incompatible higher relations create several maximal surviving monomials. The standard radical and socle terminology is derived from the elementary predicates used in the associated Lean source. A separate eight-dimensional Frobenius algebra explains why identity-permutation relations in degree two cannot be silently added to the hypotheses.",
+      "scope": "The hypotheses require generator powers of exponent at least two, nonzero scalar swaps, and higher permutation relations on distinct letters of length at least three. The classification retains these restrictions and includes a boundary example.",
+      "formal_scope": "The archived Lean classification uses nilpotentWords and a one-dimensional sparseSocle, with an explicit quotient basis and maximal surviving exponents; the manuscript supplies the standard radical/socle interpretation. The classification assumes generator powers of exponent at least two, nonzero scalar swaps, and higher relations in distinct letters of degree at least three. It does not cover arbitrary permutation presentations. No new Lean kernel build is claimed for this release.",
+      "pages": 5,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/permutation-algebras/paper.pdf",
+        "pdf_sha256": "8a7f7a84b7bdd7330b5813b496eeb45c28b63c2ada6914d0b8ec9dc317c000da",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "exponential-divisibility",
+      "slug": "exponential-divisibility",
+      "title": "Divisor Tests and a Square Factor in (n-1)^n+n",
+      "category": "Number theory",
+      "summary": "Divisor tests and a square factor for the expression (n−1)^n+n, with an explicit composite-modulus counterexample.",
+      "abstract": "For F(n) = (n − 1)^(n) + n, every divisor d of 2n − 1 divides F(n) precisely when (−2)^(n − 1) ≡ 1 (mod d). This gives the exact residue-class test when 2n − 1 is prime and a counterexample to the proposed converse at n = 281. A separate binomial argument proves the square-divisibility observation 3(3k² + 3k + 1)² ∣ F(3k + 2) for every k ≥ 0. The note proves these statements completely, credits the observations in the original question, and isolates the residual cases in the still-unresolved general compositeness question.",
+      "scope": "The paper proves the stated modular criterion and square-factor identity. The universal compositeness assertion remains conditional on two residual families.",
+      "formal_scope": "The archived Lean source covers the exact divisor criterion, prime-case criterion, composite-modulus counterexample and square factor. The final main endpoint retains residual hypotheses H1 and H2. Neither the manuscript nor this release settles the unrestricted compositeness question. No new Lean kernel build is claimed for this release.",
+      "pages": 4,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/exponential-divisibility/paper.pdf",
+        "pdf_sha256": "339e083eb2893addf6214f1887e47e45bbd4db24afe6899bde99424abf34ae0b",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "oeis/a400690",
+      "slug": "a400690",
+      "title": "A bound of 188 for later prime-cluster spans",
+      "category": "Number theory",
+      "summary": "An unconditional upper bound of 188 for later prime-cluster spans in A400690.",
+      "abstract": "A maximal run of consecutive primes with gaps at most eight is called a cluster. Every cluster after the first has span at most 188. The proof separates the possible primes into intervals using only divisibility by 2, 3, 5 and 7. This gives an unconditional upper bound for the later terms of OEIS A400690.",
+      "scope": "The note establishes an upper bound. Attainment and the separate question about a span greater than 111 remain open in the stated analysis.",
+      "formal_scope": "The archived Lean source supplies the interval theorem for later clusters and the resulting span bound 188. The separate reduction for a later span greater than 111 still ranges over unbounded candidate blocks; it is not an existence proof from a finite search. No new Lean kernel build is claimed for this release.",
+      "pages": 2,
+      "kind": "Technical note",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/a400690/paper.pdf",
+        "pdf_sha256": "dbe26e54c43d56f620d02d84acb6c7df27c12a7e0547757a8778ac7e98690d72",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "divisibility-ideal-antichains",
+      "slug": "divisibility-ideal-antichains",
+      "title": "Chain certificates for antichains of divisibility ideals",
+      "category": "Combinatorics",
+      "summary": "Exact chain certificates prove the Sperner property for divisibility ideals for every n from 0 through 32.",
+      "abstract": "For the divisibility order on {1, …, n}, consider its order ideals ordered by inclusion. An adjacent-rank matching criterion gives a complete chain partition through a largest rank and hence proves the Sperner property whenever the required matchings exist. This note gives the criterion and its proof, an exact enumeration procedure, and independently replayable chain certificates for every 0 ≤ n ≤ 32. The largest verified case has 2, 360, 641 ideals and width 266, 728, attained at rank 19. The saved certificates close the evidential gap in an earlier archived matching report at the same range. The unrestricted Sperner question remains open.",
+      "scope": "The finite result uses a matching-to-chain criterion and serialized certificates that can be reloaded and checked. The all-n conjecture remains open.",
+      "formal_scope": "The retained Lean source proves the implication from injective upward and downward rank maps to the antichain bound. The general endpoint assumes H1 and H2; those hypotheses are not proved for all n. The certificates through n=32 are external exact computations, not fresh Lean kernel computations. No new Lean kernel build is claimed for this release.",
+      "pages": 3,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/divisibility-ideal-antichains/paper.pdf",
+        "pdf_sha256": "f86356356046059d964c9784f79a9540965fb0d45625a8cfc112e1a031f0d796",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "oeis/a359493",
+      "slug": "a359493",
+      "title": "Divisor triangles of squares and abundant-cube counterexamples",
+      "category": "Number theory",
+      "summary": "A theorem for square inputs and an infinite family of abundant-cube counterexamples to the divisor-triangle condition.",
+      "abstract": "Start with the positive divisors of an integer in increasing order and repeatedly take adjacent quotients until one number remains. Every positive square gives the final value 1. A short proof follows from the symmetry of paired divisors. Consequently, every integer (6m)⁶, m ≥ 1, belongs to both OEIS A359493 and the abundant cubes A124581. This gives an infinite family containing the previously known counterexample 46656.",
+      "scope": "The note separates the all-square result from the abundant-cube construction and explicitly credits the earlier individual counterexample.",
+      "formal_scope": "The archived general Lean development supports the all-positive-squares result and the abundant-cube family; the separate earlier witness at 46656 is retained with attribution. The public proof link establishes an associated source location, not a fresh kernel build or byte identity with a different public revision. No new Lean kernel build is claimed for this release.",
+      "pages": 2,
+      "kind": "Technical note",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/a359493/paper.pdf",
+        "pdf_sha256": "1c99f1c5e469a173c3345667c3c63df12ae446b2fe39e08b819ca2f1f921ecce",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "carmichael-divisor-bounds",
+      "slug": "carmichael-divisor-bounds",
+      "title": "Explicit Lower Bounds for a Carmichael Divisor-Sum Condition",
+      "category": "Number theory",
+      "summary": "A Carmichael number satisfying n+1 dividing σ(n) must have at least 847 distinct prime factors and exceed 10^3087.",
+      "abstract": "Let n be a Carmichael number satisfying n + 1 ∣ σ(n). Then every prime divisor of n is congruent to 3 modulo 4, the number of its prime divisors is odd, and 3 ∤ n. Exact product certificates then imply that n has at least 847 distinct prime factors and n > 10³⁰⁸⁷. The finite certificates are supplied as complete integer lists and products and are checked by an independent prime sieve. These restrictions do not settle whether any such Carmichael number exists.",
+      "scope": "These are necessary conditions, supported by exact finite product certificates. The note makes no existence or nonexistence conclusion for such a number.",
+      "formal_scope": "The archived Lean source covers the Korselt reduction, divisor-product restrictions, exclusion of 3 and explicit lower bounds, with exact product certificates retained. The universal nonexistence endpoint main retains H2. The note proves necessary conditions, including at least 847 prime factors and n>10^3087, without proving nonexistence. No new Lean kernel build is claimed for this release.",
+      "pages": 4,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/carmichael-divisor-bounds/paper.pdf",
+        "pdf_sha256": "84c11b1b356bed8cbf228bbc02619011794141bda124761141085632341dde34",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "oeis/a128380",
+      "slug": "a128380",
+      "title": "Finite certificates for Ramanujan coefficient zeros",
+      "category": "Number theory",
+      "summary": "Exact finite certificates for the Ramanujan coefficient-zero question, covering indices from 1 through 16,384 and every positive convolution power.",
+      "abstract": "Adamson conjectured that the 24th binomial convolution of Ramanujan’s tau sequence is the only positive convolution power containing a zero. Exact modular certificates verify this assertion through coefficient index 16384, for every positive power. In this range the only zero is at power 24 and index 2. The verification uses 19 primes, together with a periodicity lemma that turns each finite residue check into a statement about all powers. The conjecture at unbounded indices remains open.",
+      "scope": "The index range is finite even though the power parameter is unbounded. The result depends on the supplied modular certificates and does not settle the unrestricted zero problem.",
+      "formal_scope": "The archived Lean source covers coefficient periodicity, exclusion, the exceptional second coefficient and a positivity bound. The exact certificate through coefficient index 16384 is an external computation covering all positive convolution powers. The final general source theorem retains hypotheses over all indices; the unbounded-index conjecture remains open. No new Lean kernel build is claimed for this release.",
+      "pages": 3,
+      "kind": "Technical note",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/a128380/paper.pdf",
+        "pdf_sha256": "6ea6eae3778b65a4677997082797ba29a435b5bb7772b04ed80b8d632839142c",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "restricted-swaps",
+      "slug": "restricted-swaps",
+      "title": "Sorting by Nonadjacent Swaps with a Fixed Half-Length Budget",
+      "category": "Algorithms",
+      "summary": "Sorting positive integers by nonadjacent swaps remains NP-complete with an at-most half-length swap budget.",
+      "abstract": "Given a word of 2N positive integers, with repetitions allowed, deciding whether it can be sorted in at most N swaps of nonadjacent positions is NP-complete. A reduction from colored token swapping on a clique first separates all original positions and then adds four-position blocks whose exact cost is three swaps. The number of blocks makes the allowed budget exactly half the output length. A cycle argument proves that neither repeated separator colors nor moves mixing different blocks can reduce the required cost. The output has length at most six times the original word length. The accompanying Lean development proves answer preservation and the explicit length bound; the NP-completeness interpretation uses an external source-hardness theorem and ordinary polynomial-time analysis.",
+      "scope": "The reduction allows repeated values and uses the specified nonadjacent-swap operation. The ordinary complexity proof states the external colored-token-swapping hardness input.",
+      "formal_scope": "The archived Lean source covers the answer-preserving half-budget reduction, certificate legality, padding arguments and explicit output-length bound. The clique token-swapping hardness theorem is external. NP-completeness in a machine model follows from the written polynomial-time and certificate arguments, not a Lean complexity endpoint. No new Lean kernel build is claimed for this release.",
+      "pages": 4,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/restricted-swaps/paper.pdf",
+        "pdf_sha256": "04eea109c11024199b14feb018a38bc0e95ffdd1ca5ed69891278b09e78d84c6",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "triangular-aperiodic-tiles",
+      "slug": "triangular-aperiodic-tiles",
+      "title": "Twelve signed equilateral triangles from an aperiodic hexagon",
+      "category": "Geometry",
+      "summary": "Twelve freely rotatable signed equilateral-triangle types encode a published aperiodic hexagon construction.",
+      "abstract": "A set of twelve equilateral triangular prototiles with signed integer edge labels is described. Rotations are permitted and shared edge labels must sum to zero. The triangles tile the plane, while no valid edge-to-edge tiling has a nonzero translation period. The construction subdivides the two chiralities of the Walton–Whittaker decorated hexagon and uses radial labels to force unique reconstruction. A finite enumeration checks all six-sector rings. The nonperiodicity theorem depends on the published hexagon theorem; the accompanying Lean development formalizes the transfer under explicit tileability and aperiodicity assumptions for that hexagon. No minimality claim is made.",
+      "scope": "Existence and nonperiodicity transfer from the Walton–Whittaker hexagon theorem. The signed-edge model and external assumptions are explicit; the paper makes no minimality claim.",
+      "formal_scope": "The retained Lean source verifies the twelve-value construction and transfer from decorated hexagons to triangular tiles. The final implication assumes TileableHexagons and AperiodicHexagons. The published Walton–Whittaker theorem supplies those inputs in ordinary mathematics. No minimality or non-edge-to-edge claim is made. No new Lean kernel build is claimed for this release.",
+      "pages": 4,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/triangular-aperiodic-tiles/paper.pdf",
+        "pdf_sha256": "0aa89d09738a1c48bf32cec00c411e204bb5f0bc4762328437c62dd46be75ff0",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "split-prime-unit-images",
+      "slug": "split-prime-unit-images",
+      "title": "A Maximal Quaternion Order with Diagonal Unit Images at Arbitrarily Large Split Primes",
+      "category": "Algebra",
+      "summary": "A classical maximal quaternion order has diagonal global-unit images at arbitrarily large split primes.",
+      "abstract": "Using the classical discriminant-eleven order described by Voight, we give a concrete negative answer to the proposed large-prime escape from Borel subgroups. This maximal order in (−1, −11)_(ℚ) has basis 1, (1 + j)/2, i, ((1 + j)/2)i and unit group {±1, ±i}. For every prime p > 11 with p ≡ 1 (mod 4), its reduction is the full matrix algebra M₂(𝔽_(p)), while the image of its global unit group is diagonal of order four. An elementary norm-and-trace argument proves maximality, and explicit matrices give the reduction map and its kernel. The construction does not classify unit images from Brauer invariants alone.",
+      "scope": "The note uses Voight’s discriminant-eleven order and cyclic unit group of order four. It gives explicit reduction maps for primes p>11 with p≡1 mod 4, with self-contained proofs of the reduction application.",
+      "formal_scope": "The archived Lean source covers the displayed order, norm and trace, units, maximality, matrix reduction, kernel and diagonal global-unit image. The exact image size four and explicit local split terminology are written consequences. The classical order and unit group are credited to prior work. No new Lean kernel build is claimed for this release.",
+      "pages": 4,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/split-prime-unit-images/paper.pdf",
+        "pdf_sha256": "9f914c7387bca5b1b16927dffb5f12028440885d566bb9a5c08056c1bc3d51f7",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "lattice-connectivity",
+      "slug": "lattice-connectivity",
+      "title": "Coordinate Connectivity of Lattice Points in Rational Polytopes",
+      "category": "Algorithms",
+      "summary": "Coordinate-unit connectivity of lattice points in a bounded rational polytope is decidable, polynomial-time in the plane, and PSPACE-complete in variable dimension.",
+      "abstract": "For a bounded rational polytope, integer lattice points are joined when they differ by one unit in a single coordinate. An explicit rational-feasibility cutoff gives a terminating algorithm for deciding connectivity of this finite graph. In dimension two, connectivity has a row-overlap criterion that can be tested by a polynomial number of integer programs in at most two variables, yielding a polynomial-time algorithm through Lenstra’s theorem. When dimension is part of the input, connectivity is PSPACE-complete: a 3-CNF formula defines a bounded unit-cube polytope with exactly its satisfying-assignment graph, and a polynomial-space reachability procedure supplies the upper bound. The general cutoff correctness is represented in the archived Lean source. The complexity classification is proved here in ordinary mathematics using explicitly cited external theorems.",
+      "scope": "The paper gives a box-cutoff algorithm and a direct planar row-overlap test. It compares its component relation with Kimura–Suzuki’s reconfiguration model and distinguishes written complexity arguments from the archived cutoff formalization.",
+      "formal_scope": "The archived Lean source proves the rational-elimination bridge, existence and correctness of a finite cutoff, graph transfer and a terminating connectivity procedure. The planar polynomial-time result and variable-dimension PSPACE classification are ordinary proofs using cited external complexity theorems. No polynomial-time result for every fixed dimension is claimed. No new Lean kernel build is claimed for this release.",
+      "pages": 6,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/lattice-connectivity/paper.pdf",
+        "pdf_sha256": "df2fca78db4216c372718edd6cb4b3cfc7ca436a114abd39caddbd241fed445f",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "nearest-neighbor-mst",
+      "slug": "nearest-neighbor-mst",
+      "title": "The Sharp Nearest-Neighbor Threshold for Preserving a Minimum Spanning Tree",
+      "category": "Algorithms",
+      "summary": "The sharp universal threshold for a union of k-nearest-neighbor selections to contain a minimum spanning tree is floor(n/2).",
+      "abstract": "In a complete undirected graph on n ≥ 2 vertices with arbitrary symmetric real edge weights, let every vertex retain k nearest neighbors, with arbitrary independent choices among ties. An edge is kept when either endpoint selects the other. The retained graph always contains a minimum spanning tree exactly at the universal threshold k ≥ ⌊n/2⌋. The upper bound follows from a cut argument and a tree exchange; below the threshold, two separated point clusters on a line give a disconnected retained graph. A fourteen-point example fails for six nearest neighbors even though the original metric has a minimum spanning tree of degree two. A dense form of Prim’s algorithm provides an exact alternative with n(n−1)/2 weight queries and linear working storage.",
+      "scope": "The model is a complete symmetric weighted graph, allowing signed weights and independently resolved ties. The proof includes separated line-cluster examples showing sharpness; the dense Prim algorithm is classical.",
+      "formal_scope": "The archived Lean source covers cut and exchange arguments, signed-weight results, the dense implementation statement and separated-cluster obstructions. The exact query/storage discussion uses an exact comparison-oracle model. No fresh Lean build or priority certification for the threshold is claimed. No new Lean kernel build is claimed for this release.",
+      "pages": 4,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/nearest-neighbor-mst/paper.pdf",
+        "pdf_sha256": "68dcf5bbb16132b893e6e09b7f1802caf29b9551fb484e5ce884d0c4b06a604f",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "partial-action-extension",
+      "slug": "partial-action-extension",
+      "title": "Finite Partial-Action Extension and Subgroup Membership",
+      "category": "Algebra",
+      "summary": "Finite partial-action extension is linked precisely to uniform finitely generated subgroup membership for a fixed group.",
+      "abstract": "Given partial bijections on a finite set, one for each generator of a group, when can they be extended to a partial action? For a fixed finitely generated group, this extension problem is decidable exactly when membership in finitely generated subgroups is decidable uniformly in the subgroup generators. The proof converts a labelled finite graph into finitely many subgroup-membership tests, and conversely encodes nonmembership by a bounded finite diagram. Existence is unchanged if the extension must be generated by the given maps. A separate three-query reduction shows uniform undecidability even for a singleton and presentations with two generators and ten relators, using the Adian–Rabin family of Kegel, Li and Ren. The manuscript distinguishes these written arguments from the precise endpoint of the retained Lean development.",
+      "scope": "The paper gives reductions in both directions and a separate uniform singleton undecidability reduction. The credited group-theoretic undecidability results remain explicit external inputs.",
+      "formal_scope": "The retained uniform Lean disproof uses finite singleton probes and a credited formalized Adian–Rabin family. Separate archived path, witness and search modules support the fixed-group criterion. The fixed-group equivalence is proved in the manuscript and is distinct from the final uniform endpoint. Historical build and axiom reports are retained, not rerun. No new Lean kernel build is claimed for this release.",
+      "pages": 6,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/partial-action-extension/paper.pdf",
+        "pdf_sha256": "2234f3163fe7b2c0b62b3479722bfd69abd841e9f9b7d1e91cc21d371eece14e",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "polyomino-subsquares",
+      "slug": "polyomino-subsquares",
+      "title": "Subsquares in fixed polyominoes: exact support and finite distributions",
+      "category": "Combinatorics",
+      "summary": "Exact attainable subsquare counts in fixed polyominoes, together with marking identities and finite distributions.",
+      "abstract": "For a polyomino with n cells, let Q count its 2 × 2 subsquares. The attainable values are exactly 0, 1, …, n+1−ceil(2 sqrt(n)), both among all fixed polyominoes and among those without holes. A short edge-counting proof gives the upper bound, and Ferrers shapes attain every value. A marking bijection expresses the mean and each frequency in terms of polyominoes containing a prescribed square. Archived histograms through n = 18 are retained, with independent growth and flood-fill verification and two C++ replays through n = 10. The finite comparison favors the hole-free ensemble, but it does not settle the asymptotic comparison of means.",
+      "scope": "The support theorem covers the fixed and hole-free ensembles. Finite histogram evidence and identities for means and frequencies are kept separate from any asymptotic distribution claim.",
+      "formal_scope": "The archived Lean source covers the sharp subsquare support, Ferrers witnesses, marking identities and the finite characterization of hole-freeness. External histograms are not Lean theorems. Enumeration was independently replayed through n=10; rows through n=18 are archived computations. No asymptotic comparison of means is proved. No new Lean kernel build is claimed for this release.",
+      "pages": 4,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/polyomino-subsquares/paper.pdf",
+        "pdf_sha256": "e87aa7463297ff80eeefef100bc4ae04998c6aec306286ce6b446b3e5b2f9c5a",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "orbit-basis-partitions",
+      "slug": "orbit-basis-partitions",
+      "title": "Partitioning an Irreducible Group Orbit into Bases",
+      "category": "Algebra",
+      "summary": "The group-indexed orbit of a nonzero vector in an irreducible complex representation partitions into bases, retaining repeated vector values.",
+      "abstract": "Let G be finite, let V be an irreducible complex representation of dimension d, and let v ≠ 0. The family (gv)_(g ∈ G), indexed by group elements and retaining repeated vectors, partitions into |G|/d bases of V. This complex theorem follows from classical results on group frames and partitions of equal-norm Parseval frames, together with Frobenius degree divisibility. We explain that derivation and give a separate proof by a translate count and a self-contained linear partition argument. The latter proof works over any field once d ∣ |G| is assumed. The note is an exposition of the orbit argument and its archived formalization; it does not assert a new complex orbit-partition theorem or an independent combinatorial proof of Frobenius divisibility.",
+      "scope": "The complex theorem follows from classical frame results and Frobenius degree divisibility. The note supplies a separate translate-count proof; over a general field it explicitly assumes that the dimension divides the group order.",
+      "formal_scope": "The archived Lean source follows the linear partition, orbit-span and translate-density arguments, with a credited adaptation of Frobenius degree divisibility. The classical frame-theoretic derivation is written exposition. The arbitrary-field result assumes dimension divides group order. Indexed orbit multiplicities are retained. No new Lean kernel build is claimed for this release.",
+      "pages": 6,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/orbit-basis-partitions/paper.pdf",
+        "pdf_sha256": "911e2971b9722f00dac04796950809f6a2bb58d9ae87298aa7513199239ec84f",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "difference-set-fourier",
+      "slug": "difference-set-fourier",
+      "title": "Finite Fourier witnesses for gaps in triple difference sets",
+      "category": "Analysis",
+      "summary": "Finite Fourier witnesses with explicit amplitude, phase and frequency bounds for gaps in triple difference sets.",
+      "abstract": "An interval missing from 3S − 3S, for a finite integer set S, forces one Fourier coefficient to be simultaneously large, low in frequency, and negatively phased at the gap center. Explicit constants follow from a nonnegative Fourier moment and Parseval’s identity. Two complementary integer statements describe block coarsening and the exact largest spacing of signed sums of sorted positive generators. The arguments give finite structural information in response to Helfgott’s question; they do not classify every dense set with a large gap. A withdrawn preprint mentioned in the earlier development is identified explicitly and is not used in any proof.",
+      "scope": "The paper proves the finite simultaneous-frequency argument, block coarsening, signed-sum spacing and a regular-prefix gap criterion. The withdrawn paper mentioned in the surrounding discussion is not used as a proof dependency.",
+      "formal_scope": "The archived Lean source covers a finite Fourier witness and the integer coarsening, signed-spacing and regular-prefix gap statements. No result from the withdrawn Kościuszko–Schoen preprint is used. The finite Fourier proof is derived from orthogonality, Parseval and a geometric progression. No new Lean kernel build is claimed for this release.",
+      "pages": 5,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/difference-set-fourier/paper.pdf",
+        "pdf_sha256": "9ffbb3ca511a7fa785816e9f7cc8b1fc12bfdf8046034fc7478c99c5866cfdcd",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "delaunay-ellipse-collisions",
+      "slug": "delaunay-ellipse-collisions",
+      "title": "Exponential collisions in sums of Steiner circumellipse polynomials",
+      "category": "Geometry",
+      "summary": "An explicit exponential family of triangulations has the same sum of Steiner circumellipse polynomials.",
+      "abstract": "The barycentric normalization F_T = λ_1^2 + λ_2^2 + λ_3^2 − 1 fixes a polynomial for the Steiner circumellipse of each triangle. For triangulations of a row of unit squares, the sum of these polynomials depends on the chosen diagonals only through their count and their first column-index moment. This gives 2^(k) distinct Delaunay triangulations on 8k + 2 sites with exactly the same polynomial. All cocircular ties are retained under the empty-open-circumdisk definition. The common polynomial is radial and strictly positive, so its zero locus is empty even though its positive level sets include the least enclosing circle of the sites. The result identifies specific information lost by this aggregation.",
+      "scope": "The result uses a fixed barycentric polynomial normalization and cocircular Delaunay ties. The model and degeneracy are essential to the stated collision construction.",
+      "formal_scope": "The archived Lean source covers local flips, classification by two moments, injectivity of the collision family, the Delaunay empty-circle condition and the common radial polynomial. The normalization is the stated barycentric polynomial. Cocircular ties use the empty-open-circumdisk convention; the result is not an unrestricted classification of ellipse aggregations. No new Lean kernel build is claimed for this release.",
+      "pages": 4,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/delaunay-ellipse-collisions/paper.pdf",
+        "pdf_sha256": "5dafce45f11327ea717d4ba9f0ab89c33a2be5e11a84ad7dc0dc2d3bfac5e638",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "transversal-matroid-rarity",
+      "slug": "transversal-matroid-rarity",
+      "title": "An explicit rational encoding and the rarity of transversal matroids",
+      "category": "Combinatorics",
+      "summary": "An explicit integer-column encoding produces many rational matroids and yields a quantitative comparison with transversal matroids.",
+      "abstract": "An integer matrix construction encodes qrm binary choices into the rank function of a matroid on r + 2q + m + 1 labelled elements. A direct span-membership test recovers every entry of the encoded array, giving 2^(qrm) distinct rationally representable matroids. Combining this construction with the classical bound of 2^(n²) transversal matroids yields a cubic-exponential upper bound on their proportion among rationally or real representable matroids. The asymptotic rarity conclusion belongs to an established counting context; this note supplies a fully explicit decoding argument and distinguishes labelled counts from counts up to isomorphism.",
+      "scope": "The paper proves encoding and decoding and includes the adjustment from labelled objects to isomorphism classes. The rarity conclusion is situated within classical representable-matroid counting.",
+      "formal_scope": "The archived Lean source covers the integer-column encoding, exact decoding, injection and labelled counting comparison. The bridge from ordinary transversal matroids to n-row presentations uses a classical theorem. Rational and isomorphism-class variants, including the n! adjustment, are explained in ordinary mathematics. No new Lean kernel build is claimed for this release.",
+      "pages": 4,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/transversal-matroid-rarity/paper.pdf",
+        "pdf_sha256": "e6b61cbca319b13db91735371c1bccfbccf50ac8f7260de6701bea7c668f90d7",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "cairo-tile-coloring",
+      "slug": "cairo-tile-coloring",
+      "title": "Scale-sensitive unit-distance colorings of a Cairo tiling",
+      "category": "Geometry",
+      "summary": "Unit-distance coloring bounds depend on scale for the specified Cairo-type pentagon, including an exact eight-color interval.",
+      "abstract": "The short-edge scale and the ownership of boundary points are essential in a tile-constant coloring problem. For an explicit rational-coordinate Cairo pentagon with short edge 2D, no coloring of its interiors can avoid unit distance when D > 1/4. An eleven-tile geometric obstruction rules out seven colors for 1/sqrt(35) ≤ D ≤ 1/4. A periodic eight-color construction works for every 1/5 < D < 1/4, including a certificate valid on all closed tiles, so eight colors are exact throughout this interval regardless of boundary ownership. At the much finer scale 0 < D ≤ 1/144, a robust auxiliary-lattice construction gives seven colors. All finite geometric certificates are supplied as integers and replayed independently.",
+      "scope": "The coordinate model, scale intervals and boundary conventions are explicit. The literal short-side-one model has no tile-constant coloring; the fine-scale seven-color upper bound uses a robust version of the classical construction.",
+      "formal_scope": "The archived Lean source covers the specified pentagon's interior obstruction, seven-color exclusion, periodic separation, exact eight-color interval, fine tilings and boundary selection. The result uses the exact coordinate pentagon and scale conventions in the manuscript. It is not a new lower bound for unrestricted plane colorings or all Cairo pentagons. No new Lean kernel build is claimed for this release.",
+      "pages": 6,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/cairo-tile-coloring/paper.pdf",
+        "pdf_sha256": "e0cfb63c70bd84ade3e0ba81e7b503361f2f1dd8151a22d92bac38435939c9a2",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "rational-conic-recovery",
+      "slug": "rational-conic-recovery",
+      "title": "Conic Recovery and Infinite Rational Families on x^2y^2+1=(x^2+y^2)z^2",
+      "category": "Number theory",
+      "summary": "Explicit conic recovery, valuation conditions and closure certificates for rational points on x²y²+1=(x²+y²)z².",
+      "abstract": "We give explicit recovery and valuation certificates for rational points on x²y² + 1 = (x² + y²)z², a surface studied by Top and Yui in connection with semi-perfect rational cuboids. On a fixed z-fibre, two rational square tests recover the points from a conic. The zero and unit fibres are treated separately, and the regular conic parameterization is proved exhaustive. A valuation argument restricts the parameter to finitely many signed square classes. A rational iteration gives infinitely many points on every slope y = kx whose reduced denominator is divisible by 3, and yields a polynomial certificate for Zariski density on the chart x² + y² ≠ 0. The square tests remain arithmetic conditions; the construction is not a rational parameterization of the whole surface.",
+      "scope": "The paper identifies the precise coordinate map to Top and Yui’s previously studied surface. It retains two rational square tests on regular fibres and the condition v₃(k)<0 for the fixed-slope infinitude argument.",
+      "formal_scope": "The archived source covers conic recovery, exhaustive regular parameterization, square filters, fixed-slope iteration, valuation/square-class restrictions and a polynomial closure certificate. Eight experiment modules and their local imports are retained. The bounded integer-parameter count and source-comparison bridge include written exposition. The square tests are arithmetic conditions, not a rational parameterization of the whole surface. No new Lean kernel build is claimed for this release.",
+      "pages": 6,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/rational-conic-recovery/paper.pdf",
+        "pdf_sha256": "d36df12614a54168086ebc2fbce5a62e70d0fbaddd9c3a795e9f1c1b3300e832",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "odd-multiply-perfect",
+      "slug": "odd-multiply-perfect",
+      "title": "Two Sequence Conjectures and Odd Multiply-Perfect Numbers",
+      "category": "Number theory",
+      "summary": "Two sequence conjectures are reformulated through odd multiply-perfect numbers and divisor-sum conditions.",
+      "abstract": "Two OEIS conjectures are translated into precise divisor-sum statements. A remainder statistic formed from a triangular number, the divisor sum, and the nondivisor sum takes only the values 0, 1, 2; it vanishes exactly at odd integers dividing their divisor sum. A second statistic, formed by shifting every prime factor to the next prime and counting prime factors of a reduced abundancy numerator-denominator product, equals one exactly when the shifted odd integer is multiply-perfect with prime multiplier. This gives an equivalence with the simultaneous absence of odd perfect numbers and odd squares having an odd-prime abundancy. These are complete elementary reductions and an expository consolidation of observations already present in the sequence records. They do not prove either nonexistence assertion.",
+      "scope": "The note consolidates credited equivalences and their formal statements. It does not settle the odd-perfect or odd-multiply-perfect existence problems.",
+      "formal_scope": "The archived source proves the divisor-sum residue classification, prime-shift criterion and both directions of the stated sequence equivalences. The no-counterexample endpoints remain conditional on nonexistence of the corresponding odd multiply-perfect numbers. Neither odd-perfect nonexistence nor the sequence conjectures are resolved. No new Lean kernel build is claimed for this release.",
+      "pages": 5,
+      "kind": "Manuscript",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/odd-multiply-perfect/paper.pdf",
+        "pdf_sha256": "f8285944e308fc820d0217a7de5c3635cef701f2d13889efc3588e253ee72bb7",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "oeis/a134466",
+      "slug": "a134466",
+      "title": "Repeated values in A134466",
+      "category": "Number theory",
+      "summary": "A repetition-boundary theorem for values of A134466, using finite-word and de Bruijn constructions.",
+      "abstract": "A134466 records the numerical value of the lexicographically first binary word of each length having as many distinct contiguous substrings as possible. At every length n = 2^(k) + k, with k ≥ 1, this value equals the preceding one. Classical de Bruijn cycles and an order-preserving correspondence obtained by adding one initial zero prove this infinite family of repetitions in Hasler’s 2007 conjecture.",
+      "scope": "The PDF focuses on the repetition-boundary result. The separate full converse uses a published generalized de Bruijn existence theorem.",
+      "formal_scope": "The archived source proves the unconditional boundary repetitions at n=2^k+k and the initial-zero correspondence. The separate full criterion retains an IntermediateCycles hypothesis. The PDF and release abstract advertise the unconditional boundary theorem; the general converse is separate and uses the published generalized de Bruijn theorem. The adapted graph-construction source retains its Apache 2.0 notice. No new Lean kernel build is claimed for this release.",
+      "pages": 3,
+      "kind": "Technical note",
+      "publication": {
+        "status": "public_manuscript",
+        "date": "2026-12-01",
+        "pdf_url": "/papers/a134466/paper.pdf",
+        "pdf_sha256": "23161599bb50558346e42beb5ee61c1613638fae141ccce3bb0b2cfc34c887ce",
+        "license": "CC BY 4.0"
+      }
+    }
+  ]
+}
