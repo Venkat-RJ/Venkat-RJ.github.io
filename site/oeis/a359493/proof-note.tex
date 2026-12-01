@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern,mathptmx,microtype,geometry}
+\geometry{letterpaper,left=.94in,right=.94in,top=.78in,bottom=.78in}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{193F58}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=linkblue]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={Squares and abundant cubes in A359493},pdfauthor={Venkateshwar Reddy Jambula},pdfsubject={A proof that every positive square belongs to OEIS A359493 and an infinite family of abundant cubes},pdfkeywords={divisors, integer sequences, abundant cubes, reciprocal symmetry, Lean}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.04}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Squares and abundant cubes in A359493}
+\author{Venkateshwar Reddy Jambula}
+\date{}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Squares and abundant cubes in A359493}\par
+\vspace{.6em}
+{\large Venkateshwar Reddy Jambula}\par
+{\small Independent researcher}\par
+{\small\href{mailto:venkateshwar.jambula@gmail.com}{venkateshwar.jambula@gmail.com}}\par
+\end{center}
+\vspace{-.35em}
+\begin{abstract}
+Start with the positive divisors of an integer in increasing order and repeatedly take adjacent quotients until one number remains. Every positive square gives the final value $1$. A short proof follows from the symmetry of paired divisors. Consequently, every integer $(6m)^6$, $m\ge1$, belongs to both OEIS A359493 and the abundant cubes A124581. This gives an infinite family containing the previously known counterexample $46656$.
+\end{abstract}
+
+\section{Divisor triangles and squares}
+
+Given a positive integer $N$, list its positive divisors in increasing order. Replace a row $(x_0,\ldots,x_{L-1})$ by
+\begin{equation}\label{eq:rule}
+ T(x_0,\ldots,x_{L-1})
+ =\left(\frac{x_0}{x_1},\frac{x_1}{x_2},\ldots,
+ \frac{x_{L-2}}{x_{L-1}}\right),
+\end{equation}
+and continue until one entry remains. For example,
+\[
+ (1,2,4)\longmapsto\left(\tfrac12,\tfrac12\right)
+ \longmapsto(1).
+\]
+The positive integers whose bottom entry is $1$ form OEIS A359493~\cite{a359493}. Following an observation of Bernard Schott, Michel Lagneau conjectured in 2023 that this sequence contains no abundant cubes, the integers listed in A124581~\cite{a124581}. The known example $46656$, supplied by \texttt{sobrien032} in Open Math Agents PR~57732~\cite{known}, disproves that conjecture. The following structural observation gives infinitely many such examples.
+
+\begin{theorem}\label{thm:squares}
+Every positive square belongs to A359493.
+\end{theorem}
+
+\begin{proof}
+The divisor list for $N=1$ already consists of the single entry $1$. Let $N=s^2>1$. Pairing each divisor $d$ with $N/d$ leaves only $s$ unpaired. Thus the sorted list has odd length:
+\[
+ d_0<d_1<\cdots<d_{2r},\qquad
+ d_i d_{2r-i}=N,\qquad r\ge1.
+\]
+Its first quotient row, $q_i=d_i/d_{i+1}$ for $0\le i<2r$, is an even-length palindrome, since
+\begin{equation}\label{eq:first}
+ q_{2r-1-i}
+ =\frac{d_{2r-1-i}}{d_{2r-i}}
+ =\frac{N/d_{i+1}}{N/d_i}=q_i.
+\end{equation}
+
+Two types of symmetry now alternate. Suppose a positive row of even length $L$ is a palindrome. For its quotient row $y_i=x_i/x_{i+1}$,
+\begin{equation}\label{eq:reciprocal}
+ y_{L-2-i}=\frac{x_{i+1}}{x_i}=\frac1{y_i}.
+\end{equation}
+Hence the new row has odd length and opposite entries are reciprocals. Conversely, if a positive row of odd length satisfies $x_i x_{L-1-i}=1$, then
+\begin{equation}\label{eq:palindrome}
+ y_{L-2-i}
+ =\frac{1/x_{i+1}}{1/x_i}=y_i,
+\end{equation}
+so its quotient row is an even-length palindrome.
+
+Starting from~\eqref{eq:first}, these two properties alternate until the final row. Its single positive entry $x$ satisfies $x^2=1$ by the reciprocal property, so $x=1$.
+\end{proof}
+
+\section{Infinitely many abundant cubes}
+
+An integer is \emph{abundant} when the sum of its proper positive divisors exceeds the integer itself. A124581 lists abundant integers that are also cubes~\cite{a124581}.
+
+\begin{corollary}\label{cor:family}
+For every integer $m\ge1$, the number $N=(6m)^6$ belongs to both A359493 and A124581. Their intersection is therefore infinite.
+\end{corollary}
+
+\begin{proof}
+The number $N=((6m)^3)^2$ is a square, so Theorem~\ref{thm:squares} gives membership in A359493. It is also the cube $((6m)^2)^3$. Since $12\mid N$, the three distinct proper divisors $N/2$, $N/3$ and $N/4$ satisfy
+\[
+ \frac N2+\frac N3+\frac N4=\frac{13N}{12}>N.
+\]
+Thus $N$ is abundant and belongs to A124581. Different positive values of $m$ give different integers $N$.
+\end{proof}
+
+The case $m=1$ gives $6^6=46656$, the counterexample already established by \texttt{sobrien032}~\cite{known}. The family follows from the all-square theorem; it does not require computing the successive quotient rows for each number.
+
+\section*{Formalization and assistance}
+
+Associated Lean source for the general result is available in \texttt{SquareFamily.lean}~\cite{formal}. GPT Astra assisted with proof development, formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{a359493}
+The OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A359493, \href{https://oeis.org/A359493}{oeis.org/A359493}.
+
+\bibitem{a124581}
+The OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A124581, \href{https://oeis.org/A124581}{oeis.org/A124581}.
+
+\bibitem{known}
+\texttt{sobrien032}, Counterexample $46656$ for A359493, Open Math Agents, \href{https://github.com/lefttosolve2/open-math-agents/pull/57732}{pull request 57732}.
+
+\bibitem{formal}
+V.~R.~Jambula, \emph{SquareFamily.lean}, Lean source, commit \texttt{96d81e3}, \href{https://github.com/Venkat-RJ/open-math-agents/blob/96d81e300c5e0ccd39331a078d5a98104fd28926/research/a359493/SquareFamily.lean}{pinned source file}; associated \href{https://github.com/lefttosolve2/open-math-agents/pull/139658}{Open Math Agents PR 139658}.
+\end{thebibliography}
+\end{document}

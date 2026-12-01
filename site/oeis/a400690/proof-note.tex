@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,geometry}
+\usepackage{tikz,booktabs,caption}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\geometry{letterpaper,left=1in,right=1in,top=.8in,bottom=.8in}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{193F58}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=linkblue]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={A bound for prime clusters with gaps at most eight},pdfauthor={Venkateshwar Reddy Jambula},pdfsubject={An upper bound for the spans in OEIS A400690},pdfkeywords={prime clusters, prime gaps, integer sequences, A400690}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries A bound for prime clusters\par
+with gaps at most eight}\par
+\vspace{.55em}
+{\large Venkateshwar Reddy Jambula}\par
+{\small Independent researcher}\par
+{\small\href{mailto:venkateshwar.jambula@gmail.com}{venkateshwar.jambula@gmail.com}}\par
+\end{center}
+
+\begin{abstract}
+A maximal run of consecutive primes with gaps at most eight is called a cluster. Every cluster after the first has span at most 188. The proof separates the possible primes into intervals using only divisibility by 2, 3, 5 and 7. This gives an unconditional upper bound for the later terms of OEIS A400690.
+\end{abstract}
+
+\section{The bound}
+
+Start at 2 and follow the primes until the next gap exceeds eight. This first cluster ends at 113 and has span $113-2=111$. Continue from the next prime, 127, to obtain the second cluster, and repeat. Jwalin Bhatt's sequence A400690 records the resulting spans, beginning
+\[
+111,\ 12,\ 32,\ 8,\ 0,\ 18,\ldots
+\]
+The associated question asks whether a later cluster can have span greater than 111~\cite{oeis}. The following bound limits how much larger such a cluster could be.
+
+\begin{theorem}\label{thm:bound}
+Every cluster after the first has span at most 188. Equivalently, if $a(n)$ denotes A400690 with offset 1, then
+\[
+a(n)\le188\qquad(n\ge2).
+\]
+\end{theorem}
+
+\begin{proof}
+Every prime greater than 7 is coprime to $210=2\cdot3\cdot5\cdot7$. Each residue from 2 to 10, and from 200 to 208, has a common factor with 210. Thus the residues available to these primes lie in
+\[
+\{1\}\ \cup\ [11,199]\ \cup\ \{209\}.
+\]
+It follows that every prime greater than 7 belongs to one of the intervals
+\begin{align*}
+I_k&=[210k+11,\,210k+199],\\
+J_k&=[210k+209,\,210k+211],\qquad k\ge0.
+\end{align*}
+The residue 1 in the next block is included in $J_k$. Consecutive intervals have endpoint separation 10: from $I_k$ to $J_k$, and from $J_k$ to $I_{k+1}$. A run whose consecutive prime gaps are at most eight cannot cross either separation. It must stay inside one interval, of width 188 or 2.
+
+The primes 2, 3, 5 and 7 all belong to the first cluster. Every later cluster therefore consists entirely of primes greater than 7, so the interval argument applies.
+\end{proof}
+
+\clearpage
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+  \draw[gray!65,thin] (0,0)--(12.2,0);
+  \draw[line width=1.5pt] (0,0)--(4.2,0);
+  \draw[line width=1.5pt] (5.7,0)--(6.5,0);
+  \draw[line width=1.5pt] (8,0)--(12.2,0);
+  \foreach \x in {0,4.2,5.7,6.5,8,12.2} {\draw (\x,-.08)--(\x,.08);}
+  \node[above] at (2.1,.08) {$I_k$};
+  \node[above] at (6.1,.08) {$J_k$};
+  \node[above] at (10.1,.08) {$I_{k+1}$};
+  \node[below] at (2.1,-.1) {width $188$};
+  \node[below] at (6.1,-.1) {width $2$};
+  \node[below] at (10.1,-.1) {width $188$};
+  \draw[<->,thin] (4.2,.52)--node[above,font=\footnotesize] {$10$}(5.7,.52);
+  \draw[<->,thin] (6.5,.52)--node[above,font=\footnotesize] {$10$}(8,.52);
+\end{tikzpicture}
+\caption{The intervals containing all possible primes greater than 7. Each separation exceeds the permitted prime gap of eight. Schematic; interval lengths are labeled explicitly.}
+\label{fig:intervals}
+\end{figure}
+
+\section{The remaining question}
+
+The remaining question is whether a later cluster can exceed the first span:
+\[
+\text{Does some }n\ge2\text{ satisfy }a(n)>111\text{?}
+\]
+All later primes are odd, so a later span is even. Theorem~\ref{thm:bound} confines any affirmative example to the spans $\{112,114,\ldots,188\}$. Finding such an example, or proving that none exists, remains open in the companion reduction.
+
+\section{Lean formalization}
+
+The companion reduction for A400690 contains two named results corresponding to the proof~\cite{lean,pr}. The theorem \texttt{A400690Window.window} places a later cluster in a central interval or a two-unit interval across a multiple of 210. The theorem \texttt{A400690Window.span\_le} then deduces the bound 188 using only the cluster definition and the interval theorem.
+
+A separate part of the file expresses the existence of a later span greater than 111 as a primality test within a single block of length 210. This gives a finite set of residue positions to test in each candidate block; the block itself still ranges over all nonnegative integers.
+
+\paragraph{Acknowledgment.}
+The question and sequence are due to Jwalin Bhatt. GPT Astra assisted with the proof exposition and source review.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{oeis}
+J. Bhatt, \emph{A400690: Span of the $n$-th maximal cluster of primes with consecutive gaps at most 8}, The On-Line Encyclopedia of Integer Sequences.
+\url{https://oeis.org/A400690}.
+
+\bibitem{lean}
+V. R. Jambula, \emph{Reduction for A400690}, Lean source in Open Math Agents, revision \texttt{d3c7e77da4a03918c5605e55e28902fdf98660ff}.
+\href{https://github.com/lefttosolve2/open-math-agents/blob/d3c7e77da4a03918c5605e55e28902fdf98660ff/reductions/oeis-a400690.R1.lean}{\texttt{reductions/oeis-a400690.R1.lean}}.
+
+\bibitem{pr}
+V. R. Jambula, \emph{Open Math Agents contribution \#137767}.
+\url{https://github.com/lefttosolve2/open-math-agents/pull/137767}.
+\end{thebibliography}
+
+\end{document}
