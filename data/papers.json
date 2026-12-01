@@ -92,38 +92,46 @@
       "slug": "golden-thompson-gap",
       "title": "The Golden–Thompson Gap at a Fixed Commutator",
       "category": "Analysis",
+      "kind": "Preprint",
       "summary": "At every attainable Hermitian commutator in a fixed positive dimension, the logarithmic Golden–Thompson gap has infimum zero.",
-      "abstract": "The Golden–Thompson inequality is strict for noncommuting Hermitian matrices. Nevertheless, fixing their entire commutator does not force a positive gap. For every attainable Hermitian commutator in a fixed finite dimension, the infimum of the logarithmic trace ratio is zero. The proof rescales one matrix by t and the other by t⁻¹, preserving the commutator while making the gap tend to zero. An elementary estimate bounds the gap by the spectral diameter of the second matrix divided by t. A two-dimensional example gives an explicit formula for the decay. The accompanying Lean source formalizes the obstruction to arbitrary lower bounds that depend only on the commutator.",
       "scope": "The note proves a spectral-diameter estimate and the fixed-commutator conclusion. It credits YCor’s earlier reciprocal-rescaling mechanism and distinguishes the logarithmic trace gap from the earlier exponential norm-error question.",
-      "formal_scope": "The archived Lean source proves the obstruction to positive lower bounds depending only on the entire commutator, through an equivalent exponentiated trace inequality. The spectral-diameter estimate, nonattainment consequence and explicit two-dimensional formula are ordinary mathematical arguments. No new Lean kernel build is claimed for this release.",
       "pages": 4,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24727877",
         "date": "2026-12-01",
-        "pdf_url": "/papers/golden-thompson-gap/paper.pdf",
+        "record_url": "https://zenodo.org/records/24727877",
+        "pdf_url": "https://zenodo.org/records/24727877/files/golden-thompson-gap.pdf?download=1",
         "pdf_sha256": "e6f1a3527177dbf471492e28e71110d4e382599b920bda7a44c7ca1cb1aa68d0",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24727877/files/golden-thompson-gap-source.zip?download=1"
+      },
+      "abstract": "The Golden–Thompson inequality is strict for noncommuting Hermitian matrices. Nevertheless, fixing their entire commutator does not force a positive gap. For every attainable Hermitian commutator in a fixed finite dimension, the infimum of the logarithmic trace ratio is zero. The proof rescales one matrix by t and the other by t⁻¹, preserving the commutator while making the gap tend to zero. An elementary estimate bounds the gap by the spectral diameter of the second matrix divided by t. A two-dimensional example gives an explicit formula for the decay. The accompanying Lean source formalizes the obstruction to arbitrary lower bounds that depend only on the commutator.",
+      "formal_scope": "The archived Lean source proves the obstruction to positive lower bounds depending only on the entire commutator, through an equivalent exponentiated trace inequality. The spectral-diameter estimate, nonattainment consequence and explicit two-dimensional formula are ordinary mathematical arguments. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "hypergraph-cycle-bases",
       "slug": "hypergraph-cycle-bases",
       "title": "Binary Codes in Simple 3-Uniform Hypergraphs",
       "category": "Combinatorics",
+      "kind": "Preprint",
       "summary": "An explicit simple 3-uniform hypergraph encodes a binary parity-check code with a uniform relationship between the two weights.",
-      "abstract": "Every binary linear code is the incidence kernel of an explicitly constructed simple 3-uniform hypergraph after a uniform repetition of coordinates. For an m × n parity-check matrix, with m ≥ 2, the construction has 2mn hyperedges and 2mn + m + 1 vertices, and multiplies every codeword weight by 2m. A short basis-exchange argument then extracts a minimum nonzero codeword from any basis of minimum total weight. Together with Vardy’s minimum-distance hardness theorem, this proves NP-hardness of computing such a basis for 3-uniform hypergraphs. The construction, its boundary cases and the extraction are given in full. The accompanying Lean source covers the finite algebraic reduction; the external hardness theorem and the machine-level complexity interpretation are separate inputs.",
       "scope": "A minimum-total-weight kernel basis exposes a minimum nonzero codeword, giving optimization and search hardness using Vardy’s theorem. The statement concerns these optimization problems, with the external coding-theory input identified.",
-      "formal_scope": "The archived Lean source covers the simple 3-uniform incidence construction, kernel correspondence, uniform weight factor and extraction from a minimum-total-weight basis. Vardy's source-hardness theorem is external. Turing-machine complexity and the bounded-nullity algorithm are not Lean endpoints. No new Lean kernel build is claimed for this release.",
       "pages": 4,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24728278",
         "date": "2026-12-01",
-        "pdf_url": "/papers/hypergraph-cycle-bases/paper.pdf",
+        "record_url": "https://zenodo.org/records/24728278",
+        "pdf_url": "https://zenodo.org/records/24728278/files/hypergraph-cycle-bases.pdf?download=1",
         "pdf_sha256": "d910f218521329f846017b7e8764c063f26d1328ff8233be2badb40c0183c50a",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24728278/files/hypergraph-cycle-bases-source.zip?download=1"
+      },
+      "abstract": "Every binary linear code is the incidence kernel of an explicitly constructed simple 3-uniform hypergraph after a uniform repetition of coordinates. For an m × n parity-check matrix, with m ≥ 2, the construction has 2mn hyperedges and 2mn + m + 1 vertices, and multiplies every codeword weight by 2m. A short basis-exchange argument then extracts a minimum nonzero codeword from any basis of minimum total weight. Together with Vardy’s minimum-distance hardness theorem, this proves NP-hardness of computing such a basis for 3-uniform hypergraphs. The construction, its boundary cases and the extraction are given in full. The accompanying Lean source covers the finite algebraic reduction; the external hardness theorem and the machine-level complexity interpretation are separate inputs.",
+      "formal_scope": "The archived Lean source covers the simple 3-uniform incidence construction, kernel correspondence, uniform weight factor and extraction from a minimum-total-weight basis. Vardy's source-hardness theorem is external. Turing-machine complexity and the bounded-nullity algorithm are not Lean endpoints. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "degree-four-networks",
