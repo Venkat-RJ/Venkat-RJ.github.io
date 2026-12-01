@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Counterexample to Karttunen's Binary-Reversal Conjecture | Venkateshwar Reddy Jambula</title>
+  <meta name="description" content="The ninth record in OEIS A235146 is 133,819,379. Reversing its binary digits gives a smaller number, disproving Karttunen's conjectured inequality. Paper, Lean proof, and reproduction code.">
+  <meta name="author" content="Venkateshwar Reddy Jambula">
+  <meta name="citation_title" content="A Counterexample to Karttunen's Binary-Reversal Conjecture">
+  <meta name="citation_author" content="Jambula, Venkateshwar Reddy">
+  <meta name="citation_author_institution" content="Independent researcher">
+  <meta name="citation_publication_date" content="2026/11/30">
+  <meta name="citation_online_date" content="2026/12/01">
+  <meta name="citation_doi" content="10.5281/zenodo.24686755">
+  <meta name="citation_pdf_url" content="https://venkat-rj.github.io/papers/a235146/A235146_manuscript.pdf">
+  <meta name="citation_abstract_html_url" content="https://venkat-rj.github.io/papers/a235146/">
+  <meta name="citation_language" content="en">
+  <meta name="citation_keywords" content="integer sequences; binary reversal; prime factorization; computer-assisted proof; Lean">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A Counterexample to Karttunen's Binary-Reversal Conjecture">
+  <meta property="og:description" content="The first eight records grow when their binary digits are reversed. The ninth gets smaller. Read the paper, proof, and code.">
+  <meta property="og:url" content="https://venkat-rj.github.io/papers/a235146/">
+  <meta property="og:image" content="https://venkat-rj.github.io/papers/a235146/A235146_counterexample.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1000">
+  <meta property="og:image:alt" content="The first eight records have binary reversal ratios above 1. The ninth has ratio 0.8143 and disproves the inequality.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@venkatGoku">
+  <link rel="canonical" href="https://venkat-rj.github.io/papers/a235146/">
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="stylesheet" href="../../style.css?v=20261130-mobile-grid">
+  <link rel="stylesheet" href="./paper.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "A Counterexample to Karttunen's Binary-Reversal Conjecture",
+    "author": {
+      "@type": "Person",
+      "name": "Venkateshwar Reddy Jambula",
+      "url": "https://venkat-rj.github.io/",
+      "sameAs": "https://orcid.org/0009-0007-6740-2150"
+    },
+    "datePublished": "2026-11-30",
+    "dateModified": "2026-12-01",
+    "url": "https://venkat-rj.github.io/papers/a235146/",
+    "sameAs": "https://doi.org/10.5281/zenodo.24686755",
+    "identifier": "10.5281/zenodo.24686755",
+    "inLanguage": "en",
+    "creativeWorkStatus": "Preprint",
+    "encoding": {
+      "@type": "MediaObject",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://venkat-rj.github.io/papers/a235146/A235146_manuscript.pdf"
+    }
+  }
+  </script>
+</head>
+<body class="paper-page">
+  <a class="skip" href="#main">Skip to paper</a>
+  <div class="page">
+    <header class="site-header">
+      <a class="home-link" href="../../">Venkat Reddy</a>
+      <nav aria-label="Paper navigation">
+        <a href="../../#writing">All writing</a>
+        <a href="./A235146_manuscript.pdf">Paper PDF</a>
+        <a href="#reproduce">Proof &amp; code</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article>
+        <header class="paper-header">
+          <p class="paper-kicker">Mathematics · OEIS A235146</p>
+          <h1>A Counterexample to Karttunen’s Binary-Reversal Conjecture</h1>
+          <p class="paper-author">Venkateshwar Reddy Jambula</p>
+          <p class="paper-affiliation">Independent researcher · <a href="https://orcid.org/0009-0007-6740-2150">ORCID</a></p>
+          <p class="paper-version">Manuscript revised 1 December 2026</p>
+          <div class="paper-links" aria-label="Paper resources">
+            <a href="./A235146_manuscript.pdf">Read the paper</a>
+            <a href="https://doi.org/10.5281/zenodo.24686755">Zenodo preprint · 30 November</a>
+            <a href="./A235146_source.zip" download>Download source &amp; code</a>
+          </div>
+        </header>
+
+        <section class="paper-abstract" aria-labelledby="abstract-title">
+          <h2 id="abstract-title">Abstract</h2>
+          <p>Replace each odd prime factor of a positive integer by its binary reversal and multiply the results, leaving factors of 2 unchanged. Let <i>a</i>(<i>j</i>) be the least starting value whose orbit first reaches a cycle after <i>j</i> steps. We show that <i>a</i>(9) = 133,819,379, whereas rev<sub>2</sub>(<i>a</i>(9)) = 108,969,215 &lt; <i>a</i>(9). This disproves the binary-reversal inequality conjectured by Karttunen in 2014 for OEIS A235146. Minimality follows from the known prime-factor recurrence and an exact computation over all 7,582,307 odd primes at most <i>a</i>(9). We provide the complete nine-step orbit and code to reproduce the computation. A Lean formalization also verifies the disproof.</p>
+        </section>
+
+        <section class="section" aria-labelledby="idea-title">
+          <h2 id="idea-title">The idea, without the notation</h2>
+          <p>Take a number, split it into prime factors, reverse the binary digits of each odd prime, and multiply the results. Repeat. For example, 19 is <code>10011</code> in binary. Reversing those digits gives <code>11001</code>, or 25. Since 25 = 5 × 5 and 5 is <code>101</code> in binary, the next step leaves 25 unchanged.</p>
+          <p>Some starting numbers take longer to enter a repeating cycle. <a href="https://oeis.org/A235146">OEIS A235146</a> records the smallest starting number for each waiting time. Karttunen conjectured in 2014 that reversing the binary digits of every positive-index record would make it larger. The first eight records do get larger. The ninth does not.</p>
+          <div class="paper-result" aria-label="The counterexample">
+            <p class="result-label">The smallest starting number that takes nine steps</p>
+            <p class="result-number">133,819,379</p>
+            <p class="result-label">Reverse its binary digits</p>
+            <p class="result-number result-reversal">108,969,215</p>
+            <p class="result-note">The reversal is about 18.6% smaller. This breaks the conjectured inequality.</p>
+          </div>
+          <figure class="paper-figure">
+            <a href="./A235146_counterexample.svg" aria-label="Open the counterexample figure at full size"><img src="./A235146_counterexample.svg" width="1600" height="1000" alt="Binary reversal divided by the starting value for the least integers with preperiods one through nine. The first eight ratios are above one. The ninth is 0.8143: 133,819,379 reverses to 108,969,215, about 18.6 percent smaller." loading="lazy" decoding="async"></a>
+            <figcaption>The line at 1 separates reversals that grow from those that shrink. The ninth record falls below it. Values are computed from the records reported in the paper.</figcaption>
+          </figure>
+        </section>
+
+        <section id="reproduce" class="section" aria-labelledby="reproduce-title">
+          <h2 id="reproduce-title">Proof and reproduction</h2>
+          <p>Finding a number that reverses to something smaller is only part of the argument. It must also be a record. The paper proves a reduction to prime factors, then uses exact integer arithmetic to check all 7,582,307 odd primes up to 133,819,379. Every smaller starting number enters its cycle within eight steps; this one takes nine.</p>
+          <p>A separate Lean formalization proves the negation of the original conjecture using an inverse-chain certificate. The exhaustive C++ calculation establishes the record’s minimality; the accompanying Python checker independently verifies the listed record orbits and prime-split chain.</p>
+          <ul class="resource-list">
+            <li><a href="./A235146_manuscript.pdf">Revised manuscript PDF</a> <span>1 December 2026. Six pages, with the argument, orbit, figures, and references.</span></li>
+            <li><a href="./A235146_source.zip" download>LaTeX and reproduction code</a> <span>Source for the revised manuscript, including the C++ search, Python checker, exact outputs, and figure source.</span></li>
+            <li><a href="https://doi.org/10.5281/zenodo.24686755">Zenodo preprint</a> <span>The earlier release, published 30 November 2026.</span></li>
+            <li><a href="https://github.com/Venkat-RJ/open-math-agents/blob/0a96ab160b5968407e9a5fdff9ceda36cd842ff1/proofs/oeis-a235146.lean">Lean proof at the checked revision</a> <span>The formal disproof, pinned to the recorded commit.</span></li>
+            <li><a href="https://github.com/lefttosolve2/open-math-agents/actions/runs/46352827578">Recorded Lean project check</a> <span>The check cited in the manuscript.</span></li>
+            <li><a href="https://github.com/lefttosolve2/open-math-agents/pull/136611">Open Math Agents contribution</a> <span>Proof submission and discussion.</span></li>
+          </ul>
+          <h3>Run the computational checks</h3>
+          <p>Unzip the source archive and run these commands from the folder containing <code>README.md</code>. A C++17 compiler and Python 3 are sufficient.</p>
+          <pre><code>g++ -O3 -std=c++17 scan.cpp -o scan
+./scan &gt; scan_reproduced.json
+cmp scan_reproduced.json data/scan.json
+python3 verify.py</code></pre>
+          <p>The full scan uses approximately 192 MiB for its working arrays. Keep assertions enabled when compiling.</p>
+        </section>
+
+        <section class="section" aria-labelledby="context-title">
+          <h2 id="context-title">Context and credit</h2>
+          <p>Antti Karttunen introduced the transformation, sequence, conjecture, and prime-factor recurrence. Michel Marcus contributed the previously listed records at indices five through eight. Sudharsan Rajendiran supplied the Lean statement. My contribution is the record at index nine and the resulting counterexample.</p>
+          <p>GPT Astra assisted with the proof, programs, manuscript, and figure code. The paper describes that assistance and the checks used to verify the result.</p>
+          <p class="paper-citation">Jambula, Venkateshwar Reddy. <cite>A Counterexample to Karttunen’s Binary-Reversal Conjecture.</cite> Preprint, 2026. <a href="https://doi.org/10.5281/zenodo.24686755">doi:10.5281/zenodo.24686755</a>. First published 30 November; the manuscript on this page was revised 1 December 2026.</p>
+        </section>
+      </article>
+    </main>
+    <footer><span>Venkateshwar Reddy Jambula</span><a href="../../#writing">Back to writing</a></footer>
+  </div>
+</body>
+</html>
