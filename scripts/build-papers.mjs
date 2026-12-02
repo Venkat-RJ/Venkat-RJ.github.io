@@ -15,7 +15,8 @@ const cleanText = (value, name) => {
 
 export function safeResource(value) {
   const url = new URL(value, origin);
-  if (url.protocol !== 'https:' || !['venkat-rj.github.io', 'zenodo.org', 'doi.org'].includes(url.hostname) || url.username || url.password) {
+  const pinnedSource = 'https://raw.githubusercontent.com/Venkat-RJ/Venkat-RJ.github.io/f1d2f28d87df952c4ac7b163d57d65215d9735f2/release-artifacts/balanced-grids-v2/Balanced_Grids_Source_v2.zip';
+  if (url.protocol !== 'https:' || (!['venkat-rj.github.io', 'zenodo.org', 'doi.org'].includes(url.hostname) && url.href !== pinnedSource) || url.username || url.password) {
     throw new Error(`Unsupported publication resource: ${value}`);
   }
   return url.href;
