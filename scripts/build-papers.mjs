@@ -15,8 +15,13 @@ const cleanText = (value, name) => {
 
 export function safeResource(value) {
   const url = new URL(value, origin);
-  const pinnedSource = 'https://raw.githubusercontent.com/Venkat-RJ/Venkat-RJ.github.io/f1d2f28d87df952c4ac7b163d57d65215d9735f2/release-artifacts/balanced-grids-v2/Balanced_Grids_Source_v2.zip';
-  if (url.protocol !== 'https:' || (!['venkat-rj.github.io', 'zenodo.org', 'doi.org'].includes(url.hostname) && url.href !== pinnedSource) || url.username || url.password) {
+  const pinnedSources = new Set([
+    "https://raw.githubusercontent.com/Venkat-RJ/Venkat-RJ.github.io/f1d2f28d87df952c4ac7b163d57d65215d9735f2/release-artifacts/balanced-grids-v2/Balanced_Grids_Source_v2.zip",
+    "https://raw.githubusercontent.com/Venkat-RJ/Venkat-RJ.github.io/99e79f05a292f6694c9897fa5d4023a775db2ec6/release-artifacts/restricted-swaps-v2/Restricted_Swaps_Source_v2.zip",
+    "https://raw.githubusercontent.com/Venkat-RJ/Venkat-RJ.github.io/99e79f05a292f6694c9897fa5d4023a775db2ec6/release-artifacts/hypergraph-cycle-bases-v2/Hypergraph_Cycle_Bases_Source_v2.zip",
+    "https://raw.githubusercontent.com/Venkat-RJ/Venkat-RJ.github.io/4414bc17cff9004b8ecc5eacab9c32557561e3b4/release-artifacts/carmichael-divisor-bounds-v2/Carmichael_Divisor_Bounds_Source_v2.zip",
+  ]);
+  if (url.protocol !== 'https:' || (!['venkat-rj.github.io', 'zenodo.org', 'doi.org'].includes(url.hostname) && !pinnedSources.has(url.href)) || url.username || url.password) {
     throw new Error(`Unsupported publication resource: ${value}`);
   }
   return url.href;

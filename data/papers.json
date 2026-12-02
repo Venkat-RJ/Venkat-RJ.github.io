@@ -117,21 +117,21 @@
       "category": "Combinatorics",
       "kind": "Preprint",
       "summary": "An explicit simple 3-uniform hypergraph encodes a binary parity-check code with a uniform relationship between the two weights.",
-      "scope": "A minimum-total-weight kernel basis exposes a minimum nonzero codeword, giving optimization and search hardness using Vardy’s theorem. The statement concerns these optimization problems, with the external coding-theory input identified.",
-      "pages": 4,
+      "scope": "Uniform 2m-fold coordinate repetition gives a full kernel correspondence and exact weight scaling, with 2mn edges and 2mn + m + 1 vertices for m ≥ 2. The paper compares earlier geometric code representations and degree-three minimum-distance hardness. Its basis-exchange argument gives the stated optimization and search consequence using Vardy’s theorem.",
+      "pages": 5,
       "publication": {
         "status": "published",
         "verified": true,
-        "doi": "10.5281/zenodo.24728278",
-        "date": "2026-12-01",
-        "record_url": "https://zenodo.org/records/24728278",
-        "pdf_url": "https://zenodo.org/records/24728278/files/hypergraph-cycle-bases.pdf?download=1",
-        "pdf_sha256": "d910f218521329f846017b7e8764c063f26d1328ff8233be2badb40c0183c50a",
+        "doi": "10.5281/zenodo.24748255",
+        "date": "2026-12-02",
+        "record_url": "https://zenodo.org/records/24748255",
+        "pdf_url": "https://zenodo.org/records/24748255/files/Hypergraph_Cycle_Bases_Manuscript_v2.pdf?download=1",
+        "pdf_sha256": "9b3f4aa7d6c2e66a56a3a3377219ea61a7980c07f76d3061d008cb0a7dbf703a",
         "license": "CC BY 4.0",
-        "source_url": "https://zenodo.org/records/24728278/files/hypergraph-cycle-bases-source.zip?download=1"
+        "source_url": "https://raw.githubusercontent.com/Venkat-RJ/Venkat-RJ.github.io/99e79f05a292f6694c9897fa5d4023a775db2ec6/release-artifacts/hypergraph-cycle-bases-v2/Hypergraph_Cycle_Bases_Source_v2.zip"
       },
       "abstract": "Every binary linear code is the incidence kernel of an explicitly constructed simple 3-uniform hypergraph after a uniform repetition of coordinates. For an m × n parity-check matrix, with m ≥ 2, the construction has 2mn hyperedges and 2mn + m + 1 vertices, and multiplies every codeword weight by 2m. A short basis-exchange argument then extracts a minimum nonzero codeword from any basis of minimum total weight. Together with Vardy’s minimum-distance hardness theorem, this proves NP-hardness of computing such a basis for 3-uniform hypergraphs. The construction, its boundary cases and the extraction are given in full. The accompanying Lean source covers the finite algebraic reduction; the external hardness theorem and the machine-level complexity interpretation are separate inputs.",
-      "formal_scope": "The archived Lean source covers the simple 3-uniform incidence construction, kernel correspondence, uniform weight factor and extraction from a minimum-total-weight basis. Vardy's source-hardness theorem is external. Turing-machine complexity and the bounded-nullity algorithm are not Lean endpoints. No new Lean kernel build is claimed for this release."
+      "formal_scope": "The unchanged Lean source was compiled on 2 December 2026 with Lean 4.33.1 and pinned Mathlib; all 10 declaration and axiom checks passed. They cover distinct three-element edges, the kernel correspondence, uniform weight scaling and extraction from a nonempty optimal basis. Vardy’s hardness theorem, Turing-machine complexity and the bounded-nullity algorithm remain outside the checked formal endpoints."
     },
     {
       "id": "degree-four-networks",
@@ -324,21 +324,21 @@
       "category": "Number theory",
       "kind": "Preprint",
       "summary": "A Carmichael number satisfying n+1 dividing σ(n) must have at least 847 distinct prime factors and exceed 10^3087.",
-      "scope": "These are necessary conditions, supported by exact finite product certificates. The note makes no existence or nonexistence conclusion for such a number.",
+      "scope": "These necessary conditions follow from structural congruence restrictions and exact finite product certificates. They leave the existence of such Carmichael numbers open.",
       "pages": 4,
       "publication": {
         "status": "published",
         "verified": true,
-        "doi": "10.5281/zenodo.24729851",
-        "date": "2026-12-01",
-        "record_url": "https://zenodo.org/records/24729851",
-        "pdf_url": "https://zenodo.org/records/24729851/files/carmichael-divisor-bounds.pdf?download=1",
-        "pdf_sha256": "84c11b1b356bed8cbf228bbc02619011794141bda124761141085632341dde34",
+        "doi": "10.5281/zenodo.24748256",
+        "date": "2026-12-02",
+        "record_url": "https://zenodo.org/records/24748256",
+        "pdf_url": "https://zenodo.org/records/24748256/files/Carmichael_Divisor_Bounds_Manuscript_v2.pdf?download=1",
+        "pdf_sha256": "5442bc10d8b9c756871b33b370d02d9331ead0999d20612a99f90f92a1d47114",
         "license": "CC BY 4.0",
-        "source_url": "https://zenodo.org/records/24729851/files/carmichael-divisor-bounds-source.zip?download=1"
+        "source_url": "https://raw.githubusercontent.com/Venkat-RJ/Venkat-RJ.github.io/4414bc17cff9004b8ecc5eacab9c32557561e3b4/release-artifacts/carmichael-divisor-bounds-v2/Carmichael_Divisor_Bounds_Source_v2.zip"
       },
       "abstract": "Let n be a Carmichael number satisfying n + 1 ∣ σ(n). Then every prime divisor of n is congruent to 3 modulo 4, the number of its prime divisors is odd, and 3 ∤ n. Exact product certificates then imply that n has at least 847 distinct prime factors and n > 10³⁰⁸⁷. The finite certificates are supplied as complete integer lists and products and are checked by an independent prime sieve. These restrictions do not settle whether any such Carmichael number exists.",
-      "formal_scope": "The archived Lean source covers the Korselt reduction, divisor-product restrictions, exclusion of 3 and explicit lower bounds, with exact product certificates retained. The universal nonexistence endpoint main retains H2. The note proves necessary conditions, including at least 847 prime factors and n>10^3087, without proving nonexistence. No new Lean kernel build is claimed for this release."
+      "formal_scope": "The archived Lean development covers the Korselt reduction, exclusion of 3 and explicit residual lower bounds, supported by complete integer certificates and an independent prime sieve. Its universal nonexistence endpoint retains the unproved hypothesis H2. This revision preserves the source and certificates; no fresh Lean kernel build is claimed."
     },
     {
       "id": "oeis/a128380",
@@ -370,21 +370,21 @@
       "category": "Algorithms",
       "kind": "Preprint",
       "summary": "Sorting positive integers by nonadjacent swaps remains NP-complete with an at-most half-length swap budget.",
-      "scope": "The reduction allows repeated values and uses the specified nonadjacent-swap operation. The ordinary complexity proof states the external colored-token-swapping hardness input.",
+      "scope": "The inputs allow repeated positive values and an unbounded number of colors. A separator-and-padding reduction enforces nonadjacent swaps and the at-most half-length budget, with output length at most max(2, 6m).",
       "pages": 4,
       "publication": {
         "status": "published",
         "verified": true,
-        "doi": "10.5281/zenodo.24729955",
-        "date": "2026-12-01",
-        "record_url": "https://zenodo.org/records/24729955",
-        "pdf_url": "https://zenodo.org/records/24729955/files/restricted-swaps.pdf?download=1",
-        "pdf_sha256": "04eea109c11024199b14feb018a38bc0e95ffdd1ca5ed69891278b09e78d84c6",
+        "doi": "10.5281/zenodo.24748072",
+        "date": "2026-12-02",
+        "record_url": "https://zenodo.org/records/24748072",
+        "pdf_url": "https://zenodo.org/records/24748072/files/Restricted_Swaps_Manuscript_v2.pdf?download=1",
+        "pdf_sha256": "4fd87d6e0dbe68d0a14afecdd78c330962793764344c79dac1fc298f0d6f8038",
         "license": "CC BY 4.0",
-        "source_url": "https://zenodo.org/records/24729955/files/restricted-swaps-source.zip?download=1"
+        "source_url": "https://raw.githubusercontent.com/Venkat-RJ/Venkat-RJ.github.io/99e79f05a292f6694c9897fa5d4023a775db2ec6/release-artifacts/restricted-swaps-v2/Restricted_Swaps_Source_v2.zip"
       },
-      "abstract": "Given a word of 2N positive integers, with repetitions allowed, deciding whether it can be sorted in at most N swaps of nonadjacent positions is NP-complete. A reduction from colored token swapping on a clique first separates all original positions and then adds four-position blocks whose exact cost is three swaps. The number of blocks makes the allowed budget exactly half the output length. A cycle argument proves that neither repeated separator colors nor moves mixing different blocks can reduce the required cost. The output has length at most six times the original word length. The accompanying Lean development proves answer preservation and the explicit length bound; the NP-completeness interpretation uses an external source-hardness theorem and ordinary polynomial-time analysis.",
-      "formal_scope": "The archived Lean source covers the answer-preserving half-budget reduction, certificate legality, padding arguments and explicit output-length bound. The clique token-swapping hardness theorem is external. NP-completeness in a machine model follows from the written polynomial-time and certificate arguments, not a Lean complexity endpoint. No new Lean kernel build is claimed for this release."
+      "abstract": "Given a word of 2N positive integers, with repetitions allowed, deciding whether it can be sorted in at most N swaps of nonadjacent positions is NP-complete. A reduction from colored token swapping on a clique first separates all original positions and then adds four-position blocks whose exact cost is three swaps. The number of blocks makes the allowed budget exactly half the output length. A cycle argument proves that neither repeated separator colors nor moves mixing different blocks can reduce the required cost. For a source word of length m, the output has at most max(2, 6m) entries. The accompanying Lean development proves answer preservation and the explicit length bound; the NP-completeness interpretation uses an external source-hardness theorem and ordinary polynomial-time analysis.",
+      "formal_scope": "The unchanged Lean source was compiled on 2 December 2026 with Lean 4.33.1 and pinned Mathlib; all 12 declaration and axiom checks passed. They cover the finite answer-preserving reduction, the exact target sorting predicate, certificate conversion and the length bound. The NP-completeness conclusion uses the external clique-hardness theorem and the written polynomial encoding and NP-membership argument."
     },
     {
       "id": "triangular-aperiodic-tiles",
