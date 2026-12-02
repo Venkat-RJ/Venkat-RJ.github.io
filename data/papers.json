@@ -437,76 +437,92 @@
       "slug": "lattice-connectivity",
       "title": "Coordinate Connectivity of Lattice Points in Rational Polytopes",
       "category": "Algorithms",
+      "kind": "Preprint",
       "summary": "Coordinate-unit connectivity of lattice points in a bounded rational polytope is decidable, polynomial-time in the plane, and PSPACE-complete in variable dimension.",
-      "abstract": "For a bounded rational polytope, integer lattice points are joined when they differ by one unit in a single coordinate. An explicit rational-feasibility cutoff gives a terminating algorithm for deciding connectivity of this finite graph. In dimension two, connectivity has a row-overlap criterion that can be tested by a polynomial number of integer programs in at most two variables, yielding a polynomial-time algorithm through Lenstra’s theorem. When dimension is part of the input, connectivity is PSPACE-complete: a 3-CNF formula defines a bounded unit-cube polytope with exactly its satisfying-assignment graph, and a polynomial-space reachability procedure supplies the upper bound. The general cutoff correctness is represented in the archived Lean source. The complexity classification is proved here in ordinary mathematics using explicitly cited external theorems.",
       "scope": "The paper gives a box-cutoff algorithm and a direct planar row-overlap test. It compares its component relation with Kimura–Suzuki’s reconfiguration model and distinguishes written complexity arguments from the archived cutoff formalization.",
-      "formal_scope": "The archived Lean source proves the rational-elimination bridge, existence and correctness of a finite cutoff, graph transfer and a terminating connectivity procedure. The planar polynomial-time result and variable-dimension PSPACE classification are ordinary proofs using cited external complexity theorems. No polynomial-time result for every fixed dimension is claimed. No new Lean kernel build is claimed for this release.",
       "pages": 6,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24730094",
         "date": "2026-12-01",
-        "pdf_url": "/papers/lattice-connectivity/paper.pdf",
+        "record_url": "https://zenodo.org/records/24730094",
+        "pdf_url": "https://zenodo.org/records/24730094/files/lattice-connectivity.pdf?download=1",
         "pdf_sha256": "df2fca78db4216c372718edd6cb4b3cfc7ca436a114abd39caddbd241fed445f",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24730094/files/lattice-connectivity-source.zip?download=1"
+      },
+      "abstract": "For a bounded rational polytope, integer lattice points are joined when they differ by one unit in a single coordinate. An explicit rational-feasibility cutoff gives a terminating algorithm for deciding connectivity of this finite graph. In dimension two, connectivity has a row-overlap criterion that can be tested by a polynomial number of integer programs in at most two variables, yielding a polynomial-time algorithm through Lenstra’s theorem. When dimension is part of the input, connectivity is PSPACE-complete: a 3-CNF formula defines a bounded unit-cube polytope with exactly its satisfying-assignment graph, and a polynomial-space reachability procedure supplies the upper bound. The general cutoff correctness is represented in the archived Lean source. The complexity classification is proved here in ordinary mathematics using explicitly cited external theorems.",
+      "formal_scope": "The archived Lean source proves the rational-elimination bridge, existence and correctness of a finite cutoff, graph transfer and a terminating connectivity procedure. The planar polynomial-time result and variable-dimension PSPACE classification are ordinary proofs using cited external complexity theorems. No polynomial-time result for every fixed dimension is claimed. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "nearest-neighbor-mst",
       "slug": "nearest-neighbor-mst",
       "title": "The Sharp Nearest-Neighbor Threshold for Preserving a Minimum Spanning Tree",
       "category": "Algorithms",
+      "kind": "Preprint",
       "summary": "The sharp universal threshold for a union of k-nearest-neighbor selections to contain a minimum spanning tree is floor(n/2).",
-      "abstract": "In a complete undirected graph on n ≥ 2 vertices with arbitrary symmetric real edge weights, let every vertex retain k nearest neighbors, with arbitrary independent choices among ties. An edge is kept when either endpoint selects the other. The retained graph always contains a minimum spanning tree exactly at the universal threshold k ≥ ⌊n/2⌋. The upper bound follows from a cut argument and a tree exchange; below the threshold, two separated point clusters on a line give a disconnected retained graph. A fourteen-point example fails for six nearest neighbors even though the original metric has a minimum spanning tree of degree two. A dense form of Prim’s algorithm provides an exact alternative with n(n−1)/2 weight queries and linear working storage.",
       "scope": "The model is a complete symmetric weighted graph, allowing signed weights and independently resolved ties. The proof includes separated line-cluster examples showing sharpness; the dense Prim algorithm is classical.",
-      "formal_scope": "The archived Lean source covers cut and exchange arguments, signed-weight results, the dense implementation statement and separated-cluster obstructions. The exact query/storage discussion uses an exact comparison-oracle model. No fresh Lean build or priority certification for the threshold is claimed. No new Lean kernel build is claimed for this release.",
       "pages": 4,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24730137",
         "date": "2026-12-01",
-        "pdf_url": "/papers/nearest-neighbor-mst/paper.pdf",
+        "record_url": "https://zenodo.org/records/24730137",
+        "pdf_url": "https://zenodo.org/records/24730137/files/nearest-neighbor-mst.pdf?download=1",
         "pdf_sha256": "68dcf5bbb16132b893e6e09b7f1802caf29b9551fb484e5ce884d0c4b06a604f",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24730137/files/nearest-neighbor-mst-source.zip?download=1"
+      },
+      "abstract": "In a complete undirected graph on n ≥ 2 vertices with arbitrary symmetric real edge weights, let every vertex retain k nearest neighbors, with arbitrary independent choices among ties. An edge is kept when either endpoint selects the other. The retained graph always contains a minimum spanning tree exactly at the universal threshold k ≥ ⌊n/2⌋. The upper bound follows from a cut argument and a tree exchange; below the threshold, two separated point clusters on a line give a disconnected retained graph. A fourteen-point example fails for six nearest neighbors even though the original metric has a minimum spanning tree of degree two. A dense form of Prim’s algorithm provides an exact alternative with n(n−1)/2 weight queries and linear working storage.",
+      "formal_scope": "The archived Lean source covers cut and exchange arguments, signed-weight results, the dense implementation statement and separated-cluster obstructions. The exact query/storage discussion uses an exact comparison-oracle model. No fresh Lean build or priority certification for the threshold is claimed. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "partial-action-extension",
       "slug": "partial-action-extension",
       "title": "Finite Partial-Action Extension and Subgroup Membership",
       "category": "Algebra",
+      "kind": "Preprint",
       "summary": "Finite partial-action extension is linked precisely to uniform finitely generated subgroup membership for a fixed group.",
-      "abstract": "Given partial bijections on a finite set, one for each generator of a group, when can they be extended to a partial action? For a fixed finitely generated group, this extension problem is decidable exactly when membership in finitely generated subgroups is decidable uniformly in the subgroup generators. The proof converts a labelled finite graph into finitely many subgroup-membership tests, and conversely encodes nonmembership by a bounded finite diagram. Existence is unchanged if the extension must be generated by the given maps. A separate three-query reduction shows uniform undecidability even for a singleton and presentations with two generators and ten relators, using the Adian–Rabin family of Kegel, Li and Ren. The manuscript distinguishes these written arguments from the precise endpoint of the retained Lean development.",
       "scope": "The paper gives reductions in both directions and a separate uniform singleton undecidability reduction. The credited group-theoretic undecidability results remain explicit external inputs.",
-      "formal_scope": "The retained uniform Lean disproof uses finite singleton probes and a credited formalized Adian–Rabin family. Separate archived path, witness and search modules support the fixed-group criterion. The fixed-group equivalence is proved in the manuscript and is distinct from the final uniform endpoint. Historical build and axiom reports are retained, not rerun. No new Lean kernel build is claimed for this release.",
       "pages": 6,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24730193",
         "date": "2026-12-01",
-        "pdf_url": "/papers/partial-action-extension/paper.pdf",
+        "record_url": "https://zenodo.org/records/24730193",
+        "pdf_url": "https://zenodo.org/records/24730193/files/partial-action-extension.pdf?download=1",
         "pdf_sha256": "2234f3163fe7b2c0b62b3479722bfd69abd841e9f9b7d1e91cc21d371eece14e",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24730193/files/partial-action-extension-source.zip?download=1"
+      },
+      "abstract": "Given partial bijections on a finite set, one for each generator of a group, when can they be extended to a partial action? For a fixed finitely generated group, this extension problem is decidable exactly when membership in finitely generated subgroups is decidable uniformly in the subgroup generators. The proof converts a labelled finite graph into finitely many subgroup-membership tests, and conversely encodes nonmembership by a bounded finite diagram. Existence is unchanged if the extension must be generated by the given maps. A separate three-query reduction shows uniform undecidability even for a singleton and presentations with two generators and ten relators, using the Adian–Rabin family of Kegel, Li and Ren. The manuscript distinguishes these written arguments from the precise endpoint of the retained Lean development.",
+      "formal_scope": "The retained uniform Lean disproof uses finite singleton probes and a credited formalized Adian–Rabin family. Separate archived path, witness and search modules support the fixed-group criterion. The fixed-group equivalence is proved in the manuscript and is distinct from the final uniform endpoint. Historical build and axiom reports are retained, not rerun. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "polyomino-subsquares",
       "slug": "polyomino-subsquares",
       "title": "Subsquares in fixed polyominoes: exact support and finite distributions",
       "category": "Combinatorics",
+      "kind": "Preprint",
       "summary": "Exact attainable subsquare counts in fixed polyominoes, together with marking identities and finite distributions.",
-      "abstract": "For a polyomino with n cells, let Q count its 2 × 2 subsquares. The attainable values are exactly 0, 1, …, n+1−ceil(2 sqrt(n)), both among all fixed polyominoes and among those without holes. A short edge-counting proof gives the upper bound, and Ferrers shapes attain every value. A marking bijection expresses the mean and each frequency in terms of polyominoes containing a prescribed square. Archived histograms through n = 18 are retained, with independent growth and flood-fill verification and two C++ replays through n = 10. The finite comparison favors the hole-free ensemble, but it does not settle the asymptotic comparison of means.",
       "scope": "The support theorem covers the fixed and hole-free ensembles. Finite histogram evidence and identities for means and frequencies are kept separate from any asymptotic distribution claim.",
-      "formal_scope": "The archived Lean source covers the sharp subsquare support, Ferrers witnesses, marking identities and the finite characterization of hole-freeness. External histograms are not Lean theorems. Enumeration was independently replayed through n=10; rows through n=18 are archived computations. No asymptotic comparison of means is proved. No new Lean kernel build is claimed for this release.",
       "pages": 4,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24736918",
         "date": "2026-12-01",
-        "pdf_url": "/papers/polyomino-subsquares/paper.pdf",
+        "record_url": "https://zenodo.org/records/24736918",
+        "pdf_url": "https://zenodo.org/records/24736918/files/polyomino-subsquares.pdf?download=1",
         "pdf_sha256": "e87aa7463297ff80eeefef100bc4ae04998c6aec306286ce6b446b3e5b2f9c5a",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24736918/files/polyomino-subsquares-source.zip?download=1"
+      },
+      "abstract": "For a polyomino with n cells, let Q count its 2 × 2 subsquares. The attainable values are exactly 0, 1, …, n+1−ceil(2 sqrt(n)), both among all fixed polyominoes and among those without holes. A short edge-counting proof gives the upper bound, and Ferrers shapes attain every value. A marking bijection expresses the mean and each frequency in terms of polyominoes containing a prescribed square. Archived histograms through n = 18 are retained, with independent growth and flood-fill verification and two C++ replays through n = 10. The finite comparison favors the hole-free ensemble, but it does not settle the asymptotic comparison of means.",
+      "formal_scope": "The archived Lean source covers the sharp subsquare support, Ferrers witnesses, marking identities and the finite characterization of hole-freeness. External histograms are not Lean theorems. Enumeration was independently replayed through n=10; rows through n=18 are archived computations. No asymptotic comparison of means is proved. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "orbit-basis-partitions",
