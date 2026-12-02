@@ -621,76 +621,92 @@
       "slug": "cairo-tile-coloring",
       "title": "Scale-sensitive unit-distance colorings of a Cairo tiling",
       "category": "Geometry",
+      "kind": "Preprint",
       "summary": "Unit-distance coloring bounds depend on scale for the specified Cairo-type pentagon, including an exact eight-color interval.",
-      "abstract": "The short-edge scale and the ownership of boundary points are essential in a tile-constant coloring problem. For an explicit rational-coordinate Cairo pentagon with short edge 2D, no coloring of its interiors can avoid unit distance when D > 1/4. An eleven-tile geometric obstruction rules out seven colors for 1/sqrt(35) ≤ D ≤ 1/4. A periodic eight-color construction works for every 1/5 < D < 1/4, including a certificate valid on all closed tiles, so eight colors are exact throughout this interval regardless of boundary ownership. At the much finer scale 0 < D ≤ 1/144, a robust auxiliary-lattice construction gives seven colors. All finite geometric certificates are supplied as integers and replayed independently.",
       "scope": "The coordinate model, scale intervals and boundary conventions are explicit. The literal short-side-one model has no tile-constant coloring; the fine-scale seven-color upper bound uses a robust version of the classical construction.",
-      "formal_scope": "The archived Lean source covers the specified pentagon's interior obstruction, seven-color exclusion, periodic separation, exact eight-color interval, fine tilings and boundary selection. The result uses the exact coordinate pentagon and scale conventions in the manuscript. It is not a new lower bound for unrestricted plane colorings or all Cairo pentagons. No new Lean kernel build is claimed for this release.",
       "pages": 6,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24737243",
         "date": "2026-12-01",
-        "pdf_url": "/papers/cairo-tile-coloring/paper.pdf",
+        "record_url": "https://zenodo.org/records/24737243",
+        "pdf_url": "https://zenodo.org/records/24737243/files/cairo-tile-coloring.pdf?download=1",
         "pdf_sha256": "e0cfb63c70bd84ade3e0ba81e7b503361f2f1dd8151a22d92bac38435939c9a2",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24737243/files/cairo-tile-coloring-source.zip?download=1"
+      },
+      "abstract": "The short-edge scale and the ownership of boundary points are essential in a tile-constant coloring problem. For an explicit rational-coordinate Cairo pentagon with short edge 2D, no coloring of its interiors can avoid unit distance when D > 1/4. An eleven-tile geometric obstruction rules out seven colors for 1/sqrt(35) ≤ D ≤ 1/4. A periodic eight-color construction works for every 1/5 < D < 1/4, including a certificate valid on all closed tiles, so eight colors are exact throughout this interval regardless of boundary ownership. At the much finer scale 0 < D ≤ 1/144, a robust auxiliary-lattice construction gives seven colors. All finite geometric certificates are supplied as integers and replayed independently.",
+      "formal_scope": "The archived Lean source covers the specified pentagon's interior obstruction, seven-color exclusion, periodic separation, exact eight-color interval, fine tilings and boundary selection. The result uses the exact coordinate pentagon and scale conventions in the manuscript. It is not a new lower bound for unrestricted plane colorings or all Cairo pentagons. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "rational-conic-recovery",
       "slug": "rational-conic-recovery",
       "title": "Conic Recovery and Infinite Rational Families on x^2y^2+1=(x^2+y^2)z^2",
       "category": "Number theory",
+      "kind": "Preprint",
       "summary": "Explicit conic recovery, valuation conditions and closure certificates for rational points on x²y²+1=(x²+y²)z².",
-      "abstract": "We give explicit recovery and valuation certificates for rational points on x²y² + 1 = (x² + y²)z², a surface studied by Top and Yui in connection with semi-perfect rational cuboids. On a fixed z-fibre, two rational square tests recover the points from a conic. The zero and unit fibres are treated separately, and the regular conic parameterization is proved exhaustive. A valuation argument restricts the parameter to finitely many signed square classes. A rational iteration gives infinitely many points on every slope y = kx whose reduced denominator is divisible by 3, and yields a polynomial certificate for Zariski density on the chart x² + y² ≠ 0. The square tests remain arithmetic conditions; the construction is not a rational parameterization of the whole surface.",
       "scope": "The paper identifies the precise coordinate map to Top and Yui’s previously studied surface. It retains two rational square tests on regular fibres and the condition v₃(k)<0 for the fixed-slope infinitude argument.",
-      "formal_scope": "The archived source covers conic recovery, exhaustive regular parameterization, square filters, fixed-slope iteration, valuation/square-class restrictions and a polynomial closure certificate. Eight experiment modules and their local imports are retained. The bounded integer-parameter count and source-comparison bridge include written exposition. The square tests are arithmetic conditions, not a rational parameterization of the whole surface. No new Lean kernel build is claimed for this release.",
       "pages": 6,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24737296",
         "date": "2026-12-01",
-        "pdf_url": "/papers/rational-conic-recovery/paper.pdf",
+        "record_url": "https://zenodo.org/records/24737296",
+        "pdf_url": "https://zenodo.org/records/24737296/files/rational-conic-recovery.pdf?download=1",
         "pdf_sha256": "d36df12614a54168086ebc2fbce5a62e70d0fbaddd9c3a795e9f1c1b3300e832",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24737296/files/rational-conic-recovery-source.zip?download=1"
+      },
+      "abstract": "We give explicit recovery and valuation certificates for rational points on x²y² + 1 = (x² + y²)z², a surface studied by Top and Yui in connection with semi-perfect rational cuboids. On a fixed z-fibre, two rational square tests recover the points from a conic. The zero and unit fibres are treated separately, and the regular conic parameterization is proved exhaustive. A valuation argument restricts the parameter to finitely many signed square classes. A rational iteration gives infinitely many points on every slope y = kx whose reduced denominator is divisible by 3, and yields a polynomial certificate for Zariski density on the chart x² + y² ≠ 0. The square tests remain arithmetic conditions; the construction is not a rational parameterization of the whole surface.",
+      "formal_scope": "The archived source covers conic recovery, exhaustive regular parameterization, square filters, fixed-slope iteration, valuation/square-class restrictions and a polynomial closure certificate. Eight experiment modules and their local imports are retained. The bounded integer-parameter count and source-comparison bridge include written exposition. The square tests are arithmetic conditions, not a rational parameterization of the whole surface. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "odd-multiply-perfect",
       "slug": "odd-multiply-perfect",
       "title": "Two Sequence Conjectures and Odd Multiply-Perfect Numbers",
       "category": "Number theory",
+      "kind": "Preprint",
       "summary": "Two sequence conjectures are reformulated through odd multiply-perfect numbers and divisor-sum conditions.",
-      "abstract": "Two OEIS conjectures are translated into precise divisor-sum statements. A remainder statistic formed from a triangular number, the divisor sum, and the nondivisor sum takes only the values 0, 1, 2; it vanishes exactly at odd integers dividing their divisor sum. A second statistic, formed by shifting every prime factor to the next prime and counting prime factors of a reduced abundancy numerator-denominator product, equals one exactly when the shifted odd integer is multiply-perfect with prime multiplier. This gives an equivalence with the simultaneous absence of odd perfect numbers and odd squares having an odd-prime abundancy. These are complete elementary reductions and an expository consolidation of observations already present in the sequence records. They do not prove either nonexistence assertion.",
       "scope": "The note consolidates credited equivalences and their formal statements. It does not settle the odd-perfect or odd-multiply-perfect existence problems.",
-      "formal_scope": "The archived source proves the divisor-sum residue classification, prime-shift criterion and both directions of the stated sequence equivalences. The no-counterexample endpoints remain conditional on nonexistence of the corresponding odd multiply-perfect numbers. Neither odd-perfect nonexistence nor the sequence conjectures are resolved. No new Lean kernel build is claimed for this release.",
       "pages": 5,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24737376",
         "date": "2026-12-01",
-        "pdf_url": "/papers/odd-multiply-perfect/paper.pdf",
+        "record_url": "https://zenodo.org/records/24737376",
+        "pdf_url": "https://zenodo.org/records/24737376/files/odd-multiply-perfect.pdf?download=1",
         "pdf_sha256": "f8285944e308fc820d0217a7de5c3635cef701f2d13889efc3588e253ee72bb7",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24737376/files/odd-multiply-perfect-source.zip?download=1"
+      },
+      "abstract": "Two OEIS conjectures are translated into precise divisor-sum statements. A remainder statistic formed from a triangular number, the divisor sum, and the nondivisor sum takes only the values 0, 1, 2; it vanishes exactly at odd integers dividing their divisor sum. A second statistic, formed by shifting every prime factor to the next prime and counting prime factors of a reduced abundancy numerator-denominator product, equals one exactly when the shifted odd integer is multiply-perfect with prime multiplier. This gives an equivalence with the simultaneous absence of odd perfect numbers and odd squares having an odd-prime abundancy. These are complete elementary reductions and an expository consolidation of observations already present in the sequence records. They do not prove either nonexistence assertion.",
+      "formal_scope": "The archived source proves the divisor-sum residue classification, prime-shift criterion and both directions of the stated sequence equivalences. The no-counterexample endpoints remain conditional on nonexistence of the corresponding odd multiply-perfect numbers. Neither odd-perfect nonexistence nor the sequence conjectures are resolved. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "oeis/a134466",
       "slug": "a134466",
       "title": "Repeated values in A134466",
       "category": "Number theory",
-      "summary": "A repetition-boundary theorem for values of A134466, using finite-word and de Bruijn constructions.",
-      "abstract": "A134466 records the numerical value of the lexicographically first binary word of each length having as many distinct contiguous substrings as possible. At every length n = 2^(k) + k, with k ≥ 1, this value equals the preceding one. Classical de Bruijn cycles and an order-preserving correspondence obtained by adding one initial zero prove this infinite family of repetitions in Hasler’s 2007 conjecture.",
-      "scope": "The PDF focuses on the repetition-boundary result. The separate full converse uses a published generalized de Bruijn existence theorem.",
-      "formal_scope": "The archived source proves the unconditional boundary repetitions at n=2^k+k and the initial-zero correspondence. The separate full criterion retains an IntermediateCycles hypothesis. The PDF and release abstract advertise the unconditional boundary theorem; the general converse is separate and uses the published generalized de Bruijn theorem. The adapted graph-construction source retains its Apache 2.0 notice. No new Lean kernel build is claimed for this release.",
-      "pages": 3,
       "kind": "Technical note",
+      "summary": "A repetition-boundary theorem for values of A134466, using finite-word and de Bruijn constructions.",
+      "scope": "The PDF focuses on the repetition-boundary result. The separate full converse uses a published generalized de Bruijn existence theorem.",
+      "pages": 3,
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24737439",
         "date": "2026-12-01",
-        "pdf_url": "/papers/a134466/paper.pdf",
+        "record_url": "https://zenodo.org/records/24737439",
+        "pdf_url": "https://zenodo.org/records/24737439/files/oeis-a134466.pdf?download=1",
         "pdf_sha256": "23161599bb50558346e42beb5ee61c1613638fae141ccce3bb0b2cfc34c887ce",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24737439/files/oeis-a134466-source.zip?download=1"
+      },
+      "abstract": "A134466 records the numerical value of the lexicographically first binary word of each length having as many distinct contiguous substrings as possible. At every length n = 2^(k) + k, with k ≥ 1, this value equals the preceding one. Classical de Bruijn cycles and an order-preserving correspondence obtained by adding one initial zero prove this infinite family of repetitions in Hasler’s 2007 conjecture.",
+      "formal_scope": "The archived source proves the unconditional boundary repetitions at n=2^k+k and the initial-zero correspondence. The separate full criterion retains an IntermediateCycles hypothesis. The PDF and release abstract advertise the unconditional boundary theorem; the general converse is separate and uses the published generalized de Bruijn theorem. The adapted graph-construction source retains its Apache 2.0 notice. No new Lean kernel build is claimed for this release."
     }
   ]
 }
