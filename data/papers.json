@@ -529,76 +529,92 @@
       "slug": "orbit-basis-partitions",
       "title": "Partitioning an Irreducible Group Orbit into Bases",
       "category": "Algebra",
+      "kind": "Preprint",
       "summary": "The group-indexed orbit of a nonzero vector in an irreducible complex representation partitions into bases, retaining repeated vector values.",
-      "abstract": "Let G be finite, let V be an irreducible complex representation of dimension d, and let v ≠ 0. The family (gv)_(g ∈ G), indexed by group elements and retaining repeated vectors, partitions into |G|/d bases of V. This complex theorem follows from classical results on group frames and partitions of equal-norm Parseval frames, together with Frobenius degree divisibility. We explain that derivation and give a separate proof by a translate count and a self-contained linear partition argument. The latter proof works over any field once d ∣ |G| is assumed. The note is an exposition of the orbit argument and its archived formalization; it does not assert a new complex orbit-partition theorem or an independent combinatorial proof of Frobenius divisibility.",
       "scope": "The complex theorem follows from classical frame results and Frobenius degree divisibility. The note supplies a separate translate-count proof; over a general field it explicitly assumes that the dimension divides the group order.",
-      "formal_scope": "The archived Lean source follows the linear partition, orbit-span and translate-density arguments, with a credited adaptation of Frobenius degree divisibility. The classical frame-theoretic derivation is written exposition. The arbitrary-field result assumes dimension divides group order. Indexed orbit multiplicities are retained. No new Lean kernel build is claimed for this release.",
       "pages": 6,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24736994",
         "date": "2026-12-01",
-        "pdf_url": "/papers/orbit-basis-partitions/paper.pdf",
+        "record_url": "https://zenodo.org/records/24736994",
+        "pdf_url": "https://zenodo.org/records/24736994/files/orbit-basis-partitions.pdf?download=1",
         "pdf_sha256": "911e2971b9722f00dac04796950809f6a2bb58d9ae87298aa7513199239ec84f",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24736994/files/orbit-basis-partitions-source.zip?download=1"
+      },
+      "abstract": "Let G be finite, let V be an irreducible complex representation of dimension d, and let v ≠ 0. The family (gv)_(g ∈ G), indexed by group elements and retaining repeated vectors, partitions into |G|/d bases of V. This complex theorem follows from classical results on group frames and partitions of equal-norm Parseval frames, together with Frobenius degree divisibility. We explain that derivation and give a separate proof by a translate count and a self-contained linear partition argument. The latter proof works over any field once d ∣ |G| is assumed. The note is an exposition of the orbit argument and its archived formalization; it does not assert a new complex orbit-partition theorem or an independent combinatorial proof of Frobenius divisibility.",
+      "formal_scope": "The archived Lean source follows the linear partition, orbit-span and translate-density arguments, with a credited adaptation of Frobenius degree divisibility. The classical frame-theoretic derivation is written exposition. The arbitrary-field result assumes dimension divides group order. Indexed orbit multiplicities are retained. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "difference-set-fourier",
       "slug": "difference-set-fourier",
       "title": "Finite Fourier witnesses for gaps in triple difference sets",
       "category": "Analysis",
+      "kind": "Preprint",
       "summary": "Finite Fourier witnesses with explicit amplitude, phase and frequency bounds for gaps in triple difference sets.",
-      "abstract": "An interval missing from 3S − 3S, for a finite integer set S, forces one Fourier coefficient to be simultaneously large, low in frequency, and negatively phased at the gap center. Explicit constants follow from a nonnegative Fourier moment and Parseval’s identity. Two complementary integer statements describe block coarsening and the exact largest spacing of signed sums of sorted positive generators. The arguments give finite structural information in response to Helfgott’s question; they do not classify every dense set with a large gap. A withdrawn preprint mentioned in the earlier development is identified explicitly and is not used in any proof.",
       "scope": "The paper proves the finite simultaneous-frequency argument, block coarsening, signed-sum spacing and a regular-prefix gap criterion. The withdrawn paper mentioned in the surrounding discussion is not used as a proof dependency.",
-      "formal_scope": "The archived Lean source covers a finite Fourier witness and the integer coarsening, signed-spacing and regular-prefix gap statements. No result from the withdrawn Kościuszko–Schoen preprint is used. The finite Fourier proof is derived from orthogonality, Parseval and a geometric progression. No new Lean kernel build is claimed for this release.",
       "pages": 5,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24737054",
         "date": "2026-12-01",
-        "pdf_url": "/papers/difference-set-fourier/paper.pdf",
+        "record_url": "https://zenodo.org/records/24737054",
+        "pdf_url": "https://zenodo.org/records/24737054/files/difference-set-fourier.pdf?download=1",
         "pdf_sha256": "9ffbb3ca511a7fa785816e9f7cc8b1fc12bfdf8046034fc7478c99c5866cfdcd",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24737054/files/difference-set-fourier-source.zip?download=1"
+      },
+      "abstract": "An interval missing from 3S − 3S, for a finite integer set S, forces one Fourier coefficient to be simultaneously large, low in frequency, and negatively phased at the gap center. Explicit constants follow from a nonnegative Fourier moment and Parseval’s identity. Two complementary integer statements describe block coarsening and the exact largest spacing of signed sums of sorted positive generators. The arguments give finite structural information in response to Helfgott’s question; they do not classify every dense set with a large gap. A withdrawn preprint mentioned in the earlier development is identified explicitly and is not used in any proof.",
+      "formal_scope": "The archived Lean source covers a finite Fourier witness and the integer coarsening, signed-spacing and regular-prefix gap statements. No result from the withdrawn Kościuszko–Schoen preprint is used. The finite Fourier proof is derived from orthogonality, Parseval and a geometric progression. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "delaunay-ellipse-collisions",
       "slug": "delaunay-ellipse-collisions",
       "title": "Exponential collisions in sums of Steiner circumellipse polynomials",
       "category": "Geometry",
+      "kind": "Preprint",
       "summary": "An explicit exponential family of triangulations has the same sum of Steiner circumellipse polynomials.",
-      "abstract": "The barycentric normalization F_T = λ_1^2 + λ_2^2 + λ_3^2 − 1 fixes a polynomial for the Steiner circumellipse of each triangle. For triangulations of a row of unit squares, the sum of these polynomials depends on the chosen diagonals only through their count and their first column-index moment. This gives 2^(k) distinct Delaunay triangulations on 8k + 2 sites with exactly the same polynomial. All cocircular ties are retained under the empty-open-circumdisk definition. The common polynomial is radial and strictly positive, so its zero locus is empty even though its positive level sets include the least enclosing circle of the sites. The result identifies specific information lost by this aggregation.",
       "scope": "The result uses a fixed barycentric polynomial normalization and cocircular Delaunay ties. The model and degeneracy are essential to the stated collision construction.",
-      "formal_scope": "The archived Lean source covers local flips, classification by two moments, injectivity of the collision family, the Delaunay empty-circle condition and the common radial polynomial. The normalization is the stated barycentric polynomial. Cocircular ties use the empty-open-circumdisk convention; the result is not an unrestricted classification of ellipse aggregations. No new Lean kernel build is claimed for this release.",
       "pages": 4,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24737137",
         "date": "2026-12-01",
-        "pdf_url": "/papers/delaunay-ellipse-collisions/paper.pdf",
+        "record_url": "https://zenodo.org/records/24737137",
+        "pdf_url": "https://zenodo.org/records/24737137/files/delaunay-ellipse-collisions.pdf?download=1",
         "pdf_sha256": "5dafce45f11327ea717d4ba9f0ab89c33a2be5e11a84ad7dc0dc2d3bfac5e638",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24737137/files/delaunay-ellipse-collisions-source.zip?download=1"
+      },
+      "abstract": "The barycentric normalization F_T = λ_1^2 + λ_2^2 + λ_3^2 − 1 fixes a polynomial for the Steiner circumellipse of each triangle. For triangulations of a row of unit squares, the sum of these polynomials depends on the chosen diagonals only through their count and their first column-index moment. This gives 2^(k) distinct Delaunay triangulations on 8k + 2 sites with exactly the same polynomial. All cocircular ties are retained under the empty-open-circumdisk definition. The common polynomial is radial and strictly positive, so its zero locus is empty even though its positive level sets include the least enclosing circle of the sites. The result identifies specific information lost by this aggregation.",
+      "formal_scope": "The archived Lean source covers local flips, classification by two moments, injectivity of the collision family, the Delaunay empty-circle condition and the common radial polynomial. The normalization is the stated barycentric polynomial. Cocircular ties use the empty-open-circumdisk convention; the result is not an unrestricted classification of ellipse aggregations. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "transversal-matroid-rarity",
       "slug": "transversal-matroid-rarity",
       "title": "An explicit rational encoding and the rarity of transversal matroids",
       "category": "Combinatorics",
+      "kind": "Preprint",
       "summary": "An explicit integer-column encoding produces many rational matroids and yields a quantitative comparison with transversal matroids.",
-      "abstract": "An integer matrix construction encodes qrm binary choices into the rank function of a matroid on r + 2q + m + 1 labelled elements. A direct span-membership test recovers every entry of the encoded array, giving 2^(qrm) distinct rationally representable matroids. Combining this construction with the classical bound of 2^(n²) transversal matroids yields a cubic-exponential upper bound on their proportion among rationally or real representable matroids. The asymptotic rarity conclusion belongs to an established counting context; this note supplies a fully explicit decoding argument and distinguishes labelled counts from counts up to isomorphism.",
       "scope": "The paper proves encoding and decoding and includes the adjustment from labelled objects to isomorphism classes. The rarity conclusion is situated within classical representable-matroid counting.",
-      "formal_scope": "The archived Lean source covers the integer-column encoding, exact decoding, injection and labelled counting comparison. The bridge from ordinary transversal matroids to n-row presentations uses a classical theorem. Rational and isomorphism-class variants, including the n! adjustment, are explained in ordinary mathematics. No new Lean kernel build is claimed for this release.",
       "pages": 4,
-      "kind": "Manuscript",
       "publication": {
-        "status": "public_manuscript",
+        "status": "published",
+        "verified": true,
+        "doi": "10.5281/zenodo.24737193",
         "date": "2026-12-01",
-        "pdf_url": "/papers/transversal-matroid-rarity/paper.pdf",
+        "record_url": "https://zenodo.org/records/24737193",
+        "pdf_url": "https://zenodo.org/records/24737193/files/transversal-matroid-rarity.pdf?download=1",
         "pdf_sha256": "e6b61cbca319b13db91735371c1bccfbccf50ac8f7260de6701bea7c668f90d7",
-        "license": "CC BY 4.0"
-      }
+        "license": "CC BY 4.0",
+        "source_url": "https://zenodo.org/records/24737193/files/transversal-matroid-rarity-source.zip?download=1"
+      },
+      "abstract": "An integer matrix construction encodes qrm binary choices into the rank function of a matroid on r + 2q + m + 1 labelled elements. A direct span-membership test recovers every entry of the encoded array, giving 2^(qrm) distinct rationally representable matroids. Combining this construction with the classical bound of 2^(n²) transversal matroids yields a cubic-exponential upper bound on their proportion among rationally or real representable matroids. The asymptotic rarity conclusion belongs to an established counting context; this note supplies a fully explicit decoding argument and distinguishes labelled counts from counts up to isomorphism.",
+      "formal_scope": "The archived Lean source covers the integer-column encoding, exact decoding, injection and labelled counting comparison. The bridge from ordinary transversal matroids to n-row presentations uses a classical theorem. Rational and isomorphism-class variants, including the n! adjustment, are explained in ordinary mathematics. No new Lean kernel build is claimed for this release."
     },
     {
       "id": "cairo-tile-coloring",
