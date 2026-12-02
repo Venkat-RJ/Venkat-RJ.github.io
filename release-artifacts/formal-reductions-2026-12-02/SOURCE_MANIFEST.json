@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "release_date": "2026-12-02",
+  "files": [
+    {
+      "path": "restricted-swaps/CliqueReduction.lean",
+      "bytes": 32155,
+      "sha256": "b9dd45c7066a03704f488c82bb6f5ea1acc514f0123b2d3d26384ce9bd71990f",
+      "license": "Apache-2.0",
+      "copyright": "Copyright 2026 Venkateshwar Reddy Jambula"
+    },
+    {
+      "path": "restricted-swaps/mo-191539.lean",
+      "bytes": 2166,
+      "sha256": "1231696c45c83ea2d1e1a0e3e0b59256f049cee429027a840d7b1098d2695146",
+      "license": "Apache-2.0",
+      "copyright": "Copyright 2026 Venkateshwar Reddy Jambula"
+    },
+    {
+      "path": "hypergraph-cycle-bases/Complete.lean",
+      "bytes": 11960,
+      "sha256": "4483e9d6d196b23f3d4c8e3d8c1b37d122187b4bde2ef58caaeafb11c77434c0",
+      "license": "Apache-2.0",
+      "copyright": "Copyright 2026 Venkateshwar Reddy Jambula"
+    },
+    {
+      "path": "hypergraph-cycle-bases/mo-353013.lean",
+      "bytes": 4048,
+      "sha256": "a8a1dfa686e2b8c1a334e8ba06763e449e15842b069f951ed5017feba7c79247",
+      "license": "Apache-2.0",
+      "copyright": "Copyright 2026 Venkateshwar Reddy Jambula"
+    }
+  ],
+  "proof_bytes_changed": false,
+  "statement_bytes_changed": false,
+  "fresh_verification": {
+    "commit": "c3bb2b488aa6466c74191742e7555f3484f7af15",
+    "run_url": "https://github.com/Venkat-RJ/open-math-agents/actions/runs/46820307442",
+    "lean": "4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "restricted_checks": 12,
+    "hypergraph_checks": 10
+  }
+}

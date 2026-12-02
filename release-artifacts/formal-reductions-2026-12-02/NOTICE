@@ -1,0 +1,12 @@
+Formal reductions for restricted swaps and simple 3-uniform hypergraphs
+Copyright 2026 Venkateshwar Reddy Jambula
+
+The four original Lean files named in SOURCE_MANIFEST.json are released under Apache-2.0. Their original source text and attribution comments are unchanged. Codex assisted with formalization.
+
+Restricted swaps: Mohammad Al-Turkistany posed the MathOverflow question. The source-hardness theorem is due to Edouard Bonnet, Tillmann Miltzow and Pawel Rzazewski.
+
+Hypergraphs: Anthony Mann posed the MathOverflow question; Shahrooz Janbaz identified the binary-code viewpoint. Alexander Vardy proved the external binary minimum-distance hardness theorem.
+
+Both developments import Mathlib. Mathlib is a separate dependency, copyright its contributors and distributed under Apache-2.0. No Mathlib implementation files are copied in this source-only release.
+
+The fresh verification harness and its third-party environment configuration are available at the pinned public commit linked in README.md. Their existing notices remain authoritative; this release does not replace them.
