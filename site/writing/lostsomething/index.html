@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>lostSomething: a Bluetooth direction finder built from the radio in a laptop | Venkateshwar Reddy Jambula</title>
+  <meta name="description" content="lostSomething locates any Bluetooth Low Energy device with a laptop’s own radio. It makes a silent device reveal itself, estimates distance from sparse packets and finds direction with a single antenna.">
+  <meta name="author" content="Venkateshwar Reddy Jambula">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="lostSomething: a Bluetooth direction finder built from the radio in a laptop">
+  <meta property="og:description" content="It makes a silent Bluetooth device reveal itself, estimates distance from sparse packets and finds direction with a single antenna. No extra hardware.">
+  <meta property="og:url" content="https://venkat-rj.github.io/writing/lostsomething/">
+  <meta property="og:image" content="https://venkat-rj.github.io/lostSomething/og.jpg">
+  <meta property="og:image:alt" content="The lostSomething start screen: Lost something? Locate any Bluetooth-enabled device with your Mac.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@venkatGoku">
+  <link rel="canonical" href="https://venkat-rj.github.io/writing/lostsomething/">
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="stylesheet" href="../../style.css?v=20261130-mobile-grid">
+  <link rel="stylesheet" href="./article.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "lostSomething: a Bluetooth direction finder built from the radio in a laptop",
+    "author": {
+      "@type": "Person",
+      "name": "Venkateshwar Reddy Jambula",
+      "url": "https://venkat-rj.github.io/"
+    },
+    "datePublished": "2026-12-12",
+    "dateModified": "2026-12-12",
+    "url": "https://venkat-rj.github.io/writing/lostsomething/",
+    "inLanguage": "en"
+  }
+  </script>
+</head>
+<body class="paper-page">
+  <a class="skip" href="#main">Skip to article</a>
+  <div class="page">
+    <header class="site-header">
+      <a class="home-link" href="../../">Venkat Reddy</a>
+      <nav aria-label="Article navigation">
+        <a href="../../#writing">All writing</a>
+        <a href="https://github.com/Venkat-RJ/lostSomething">Source code</a>
+        <a href="https://venkat-rj.github.io/lostSomething/">Project site</a>
+      </nav>
+    </header>
+    <main id="main">
+      <article>
+        <header class="paper-header">
+          <p class="paper-kicker">Engineering note · Bluetooth Low Energy</p>
+          <h1>lostSomething: a Bluetooth direction finder built from the radio in a laptop</h1>
+          <p class="paper-author">Venkateshwar Reddy Jambula</p>
+          <p class="paper-affiliation">December 2026</p>
+          <div class="paper-links" aria-label="Project resources">
+            <a href="https://github.com/Venkat-RJ/lostSomething">Source code (MIT)</a>
+            <a href="https://venkat-rj.github.io/lostSomething/">Project site</a>
+            <a href="#ideas">The five ideas</a>
+          </div>
+        </header>
+
+        <section class="paper-abstract" aria-labelledby="short-title">
+          <h2 id="short-title">What I built</h2>
+          <p><a href="https://github.com/Venkat-RJ/lostSomething">lostSomething</a> locates a Bluetooth Low Energy device, such as earbuds, a watch, a phone or a tracker tag, using only the radio that is already inside a laptop. A Bluetooth scanner lists the devices around you. lostSomething goes further: it makes a silent device reveal itself, estimates how far away it is, works out which direction it lies in with a single antenna, and guides a person to it.</p>
+          <p>It needs no extra hardware and no account, and nothing leaves the computer. It works with devices from any maker. In its first real use it located a fitness band lost at home in about three minutes.</p>
+          <figure class="paper-figure">
+            <video controls playsinline preload="none" poster="./film-poster.webp" width="1920" height="1080">
+              <source src="https://venkat-rj.github.io/lostSomething/launch-film.mp4" type="video/mp4">
+              <a href="https://venkat-rj.github.io/lostSomething/launch-film.mp4">Watch the film (MP4, 16 MB)</a>
+            </video>
+            <figcaption>A one-minute film of lostSomething in use, with sound.</figcaption>
+          </figure>
+        </section>
+
+        <section class="section" id="ideas" aria-labelledby="ideas-title">
+          <h2 id="ideas-title">Five ideas that make it work</h2>
+          <p>A laptop is a poor instrument for this job. It has one antenna, its operating system passes on only a fraction of the packets it hears, and signal strength indoors is noisy. Each part of lostSomething is a way around one of those constraints.</p>
+
+          <h3>1. Make a silent device reveal itself</h3>
+          <p>Bluetooth Low Energy devices announce themselves with advertising packets on three radio channels (37, 38 and 39). But many wearables advertise little or not at all while they are connected to their phone, so a scanner may never see the one device you are looking for.</p>
+          <p>lostSomething first listens for 20 seconds to learn what is normally around. It then asks you to switch off Bluetooth on your phone. That breaks the connection, and the lost device starts advertising so that the phone can find it again. Anything that appears after the baseline is a newcomer, and the list is short.</p>
+          <figure class="paper-figure">
+            <a href="./guide-match.webp" aria-label="Open the newcomer screen at full size"><img src="./guide-match.webp" width="2560" height="1600" loading="lazy" alt="The listening screen: a fitness band has shown up as a new contact, with a button that says That’s it."></a>
+            <figcaption>After the baseline, the device shows up as a newcomer. Screenshots on this page use the demo mode, so the devices in them are made up.</figcaption>
+          </figure>
+
+          <h3>2. Recognise a device that keeps changing its address</h3>
+          <p>For privacy, devices change their Bluetooth address every few minutes, and macOS reports each new address as a new device. lostSomething matches devices by a fingerprint of the advertised fields that do not change: the name, the layout of the manufacturer data and the advertised services. When two identical units change address at the same moment and a fingerprint cannot separate them, it asks you to hold the one you have against the laptop, where it reads far stronger than anything else.</p>
+
+          <h3>3. Estimate distance from very few packets</h3>
+          <p>Each packet arrives with a received signal strength (RSSI). The log-distance model turns that into a distance:</p>
+          <p class="note-formula"><i>d</i> = 10<sup>(<i>P</i><sub>1</sub> − RSSI) / (10 · <i>n</i>)</sup></p>
+          <p>Here <i>P</i><sub>1</sub> is the signal strength expected at one metre and <i>n</i> describes the surroundings: 2 in open air, and roughly 2.5 to 4 indoors. Three things were needed to make this usable on a laptop.</p>
+          <ul class="note-list">
+            <li><strong>Calibration with a twin.</strong> Common default values were badly wrong for the fitness band I measured: it reads about −41 dBm at one metre, where the usual default assumes −59 dBm, so a band one metre away was reported as roughly 20 cm away. With a second unit of the same model placed one metre and then three metres from the laptop, lostSomething fixes both constants for that model.</li>
+            <li><strong>Robust smoothing.</strong> Indoors, signal strength dips far more often than it spikes, because reflections and bodies take signal away. lostSomething uses the 75th percentile of recent readings in place of the mean, which ignores the dips.</li>
+            <li><strong>Working with sparse data.</strong> On my Mac the system delivered at most about one packet per second for each device, and it caught only one in three to ten of the band’s advertisements. The band was heard once every 4 to 13 seconds, so every estimate is built from packet counts, not from fixed time windows.</li>
+          </ul>
+          <p>The hunt screen then leads with a cold-to-hot trend, which is what a person can follow while walking.</p>
+          <figure class="paper-figure">
+            <a href="./hunt.webp" aria-label="Open the hunt screen at full size"><img src="./hunt.webp" width="2560" height="1600" loading="lazy" alt="The hunt screen: a range ring, a distance of 7.6 metres, a signal reading and a cold-to-hot meter."></a>
+            <figcaption>The hunt screen: a range ring, the estimated distance, the signal and a cold-to-hot trend as you walk.</figcaption>
+          </figure>
+
+          <h3>4. Find direction with a single antenna</h3>
+          <p>One antenna cannot measure direction. A person holding it can. At 2.4 GHz the human body absorbs a good part of the signal, so when the open laptop is held against the chest, the body shadows whatever is behind it and the reading is strongest when you face the device.</p>
+          <figure class="paper-figure">
+            <div class="note-pane"><svg class="illo" viewBox="0 0 340 150" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Seen from above: a person turns on the spot with a laptop held against the chest. The signal meter is highest when they face the device."><g class="hot"><circle cx="110" cy="8" r="4.5" fill="currentColor" stroke="none"/><path class="wv" style="animation-delay:0s" d="M100 15a12.5 12.5 0 0 0 20 0"/><path class="wv" style="animation-delay:0.28s" d="M92 20a22.5 22.5 0 0 0 36 0"/><path class="wv" style="animation-delay:0.56s" d="M84 25a32.5 32.5 0 0 0 52 0"/></g><text class="lbl soft" x="150" y="12" text-anchor="middle">device</text><g class="dim"><path d="M110.0 38.0L110.0 33.0"/><path d="M141.1 50.9L144.6 47.4"/><path d="M154.0 82.0L159.0 82.0"/><path d="M141.1 113.1L144.6 116.6"/><path d="M110.0 126.0L110.0 131.0"/><path d="M78.9 113.1L75.4 116.6"/><path d="M66.0 82.0L61.0 82.0"/><path d="M78.9 50.9L75.4 47.4"/></g><g transform="translate(110 82)"><g class="turn"><path class="shade" d="M0 4L-22 38A44 44 0 0 0 22 38Z" fill="currentColor" stroke="none"/><ellipse rx="18" ry="8.5"/><circle r="7" fill="#0b0a08"/><g class="hot"><rect class="lap" x="-13" y="-22" width="26" height="7" rx="1.5" fill="currentColor"/><path d="M-4 -28l4 -5 4 5"/></g></g></g><text class="lbl soft" x="110" y="148" text-anchor="middle">turn right, 45° at a time</text><rect class="dim" x="232" y="34" width="22" height="92" rx="3"/><rect class="mtr hot" x="235" y="37" width="16" height="86" rx="1.5" fill="currentColor" stroke="none"/><text class="lbl soft" x="243" y="142" text-anchor="middle">signal</text><text class="lbl" x="266" y="72" text-anchor="start">strongest</text><text class="lbl" x="266" y="88" text-anchor="start">when you</text><text class="lbl" x="266" y="104" text-anchor="start">face it</text></svg></div>
+            <figcaption>Seen from above: turn on the spot, 45° at a time. The signal is strongest when you face the device.</figcaption>
+          </figure>
+          <p>lostSomething asks you to turn on the spot through eight headings, 45° apart, and listens at each one. It fits a single smooth hump, <span style="white-space:nowrap"><i>c</i> + <i>a</i> cos θ + <i>b</i> sin θ</span>, to the eight readings by least squares and reports where the peak points. It reports a direction only when the pattern is clear: the fitted swing has to be at least 6 dB and the fit has to explain at least half of the variation. A ninth reading, facing the start again, checks whether anything moved during the turn.</p>
+
+          <h3>5. Turn a handful of readings into a map</h3>
+          <p>For a larger home there is a floor plan. You draw the rooms, then click where you are standing in four to six places. Each reading says roughly how far the device is from that spot, and the map shades the area where the readings agree.</p>
+          <figure class="paper-figure">
+            <a href="./house-map.webp" aria-label="Open the house map at full size"><img src="./house-map.webp" width="2560" height="1600" loading="lazy" alt="A floor plan with four numbered readings and a glow over the living room."></a>
+            <figcaption>The house map: numbered readings and the most likely place.</figcaption>
+          </figure>
+        </section>
+
+        <section class="section" aria-labelledby="design-title">
+          <h2 id="design-title">How it is put together</h2>
+          <ul class="note-list">
+            <li><strong>One command, no build step.</strong> It is a single Python program with two dependencies: <a href="https://github.com/hbldh/bleak">Bleak</a> for scanning and aiohttp for the local page. The interface is plain HTML, CSS and JavaScript.</li>
+            <li><strong>Private by design.</strong> The server listens only on this computer (127.0.0.1) and writes nothing to disk. It also refuses requests that do not come from its own page, because browsers do not otherwise stop a website from opening a connection to a local port and reading the scan.</li>
+            <li><strong>A guided search.</strong> The interface takes one step per screen: say what you lost, let it listen, wake the device, pick the newcomer, walk. Each physical step has a drawing.</li>
+            <li><strong>A radar view.</strong> It shows every device in range with a symbol for its type, and flags a tracker tag that has stayed near you for more than ten minutes.</li>
+            <li><strong>A demo mode.</strong> It runs with made-up devices, so the whole interface can be tried without a Bluetooth radio.</li>
+          </ul>
+          <pre><code>git clone https://github.com/Venkat-RJ/lostSomething.git
+cd lostSomething
+uv run radar.py          # real scan
+uv run radar.py --demo   # made-up devices, no Bluetooth needed</code></pre>
+        </section>
+
+        <section class="section" aria-labelledby="context-title">
+          <h2 id="context-title">Scope and credit</h2>
+          <p>lostSomething finds Bluetooth Low Energy devices that are transmitting. I built and used it on macOS with Chrome; Bleak also supports Linux and Windows, which I have not tested yet. It is meant for finding your own things.</p>
+          <p>It builds on established methods: the log-distance model from indoor positioning and the body-shielding technique that amateur-radio fox hunters use. What lostSomething adds is the way of making a silent device reveal itself, the handling of sparse packets and changing addresses on a laptop, and a guided search that puts these together on hardware people already own.</p>
+          <p>Claude (Anthropic) assisted with the implementation and with preparing this note.</p>
+          <p class="paper-citation">Source code and documentation: <a href="https://github.com/Venkat-RJ/lostSomething">github.com/Venkat-RJ/lostSomething</a> (MIT licence).</p>
+        </section>
+      </article>
+    </main>
+    <footer><span>Venkateshwar Reddy Jambula</span><a href="../../#writing">Back to writing</a></footer>
+  </div>
+</body>
+</html>

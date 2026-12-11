@@ -1,0 +1,54 @@
+/* Long-form note. Same conventions as the paper pages. */
+.paper-page { font-size: 16px; }
+.paper-page .page { max-width: 900px; }
+.paper-header { padding: 44px 0 28px; }
+.paper-kicker { color: var(--link); font-size: .875rem; margin-bottom: 15px; }
+.paper-header h1 { max-width: 760px; font-size: clamp(1.8rem, 4.5vw, 2.5rem); line-height: 1.2; letter-spacing: -.025em; margin-bottom: 22px; }
+.paper-author { margin: 0; font-weight: 500; }
+.paper-affiliation { color: var(--muted); font-size: .875rem; margin: 3px 0 18px; }
+.paper-links { display: flex; flex-wrap: wrap; column-gap: 24px; row-gap: 4px; font-size: .9375rem; }
+.paper-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.paper-abstract { border-top: 1px solid var(--line); padding-top: 24px; }
+.paper-page h2 { font-size: 1.25rem; }
+.paper-page code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9em; }
+.paper-page pre { overflow-x: auto; padding: 18px 20px; border: 1px solid var(--line); border-radius: 4px; font-size: .9375rem; line-height: 1.7; }
+.paper-figure { margin: 28px 0 0; }
+.paper-figure img, .paper-figure video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: #0a0907; }
+.paper-figure figcaption { color: var(--muted); font-size: .875rem; margin-top: 12px; }
+.paper-figure + p { margin-top: 24px; }
+.note-formula { margin: 22px 0; padding: 18px 22px; border: 1px solid var(--line); border-left: 4px solid var(--link); border-radius: 4px; font-size: 1.0625rem; overflow-x: auto; white-space: nowrap; }
+.note-list { padding-left: 21px; margin: 0 0 15px; }
+.note-list li { margin-bottom: 9px; padding-left: 3px; }
+.paper-citation { margin: 25px 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: .875rem; }
+.paper-page .section { margin-top: 36px; }
+.paper-page footer { font-size: .875rem; }
+@media (max-width: 650px) {
+  .paper-page .page { padding-inline: max(18px, env(safe-area-inset-left)) max(18px, env(safe-area-inset-right)); }
+  .paper-header { padding: 28px 0 20px; }
+  .paper-header h1 { font-size: 1.875rem; line-height: 1.22; }
+  .paper-links { column-gap: 18px; }
+  .paper-page .section { margin-top: 30px; }
+  .paper-page footer { flex-wrap: wrap; }
+}
+@media print {
+  .paper-header { padding-top: 0; }
+  .paper-page { font-size: 11pt; }
+  .paper-figure { break-inside: avoid; }
+  .paper-figure video { display: none; }
+}
+
+/* The app's own drawing of the turn-on-the-spot step (lostSomething: static/illos.js, static/guide.css). */
+.note-pane { display: grid; place-items: center; padding: 34px 20px; border: 1px solid var(--line); border-radius: 4px; background: #0a0907; }
+.illo { display: block; width: min(100%, 520px); height: auto; color: #948b7d; overflow: visible; }
+.illo .hot { color: #ff9d1c; } .illo .dim { opacity: .45; } .illo .shade { opacity: .1; }
+.illo .lbl { font: 600 11.5px ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; fill: #ff9d1c; stroke: none; } .illo .lbl.soft { fill: #948b7d; }
+.illo .wv { animation: illo-wave 1.7s ease-in-out infinite; }
+.illo .turn { animation: illo-turn 8s steps(8) infinite; }
+.illo .mtr { transform-box: fill-box; transform-origin: 50% 100%; animation: illo-meter 8s step-end infinite; }
+.illo .lap { animation: illo-lap 8s step-end infinite; }
+@keyframes illo-wave { 0%, 100% { opacity: .18; } 45% { opacity: 1; } }
+@keyframes illo-turn { to { transform: rotate(360deg); } }
+@keyframes illo-meter { 0% { transform: scaleY(1); } 12.5% { transform: scaleY(.76); } 25% { transform: scaleY(.48); } 37.5% { transform: scaleY(.26); } 50% { transform: scaleY(.14); } 62.5% { transform: scaleY(.26); } 75% { transform: scaleY(.48); } 87.5% { transform: scaleY(.76); } }
+@keyframes illo-lap { 0% { opacity: 1; } 12.5% { opacity: .8; } 25% { opacity: .55; } 37.5% { opacity: .35; } 50% { opacity: .22; } 62.5% { opacity: .35; } 75% { opacity: .55; } 87.5% { opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { .illo * { animation: none !important; } }
+.paper-page h3 { font-size: 1rem; margin: 26px 0 8px; }
