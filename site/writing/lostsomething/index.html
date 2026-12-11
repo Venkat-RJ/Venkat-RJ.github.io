@@ -6,6 +6,12 @@
   <title>lostSomething: a Bluetooth direction finder built from the radio in a laptop | Venkateshwar Reddy Jambula</title>
   <meta name="description" content="lostSomething locates any Bluetooth Low Energy device with a laptop’s own radio. It makes a silent device reveal itself, estimates distance from sparse packets and finds direction with a single antenna.">
   <meta name="author" content="Venkateshwar Reddy Jambula">
+  <meta name="citation_title" content="lostSomething: a Bluetooth direction finder built from the radio in a laptop">
+  <meta name="citation_author" content="Jambula, Venkateshwar Reddy">
+  <meta name="citation_publication_date" content="2026/12/12">
+  <meta name="citation_online_date" content="2026/12/12">
+  <meta name="citation_abstract_html_url" content="https://venkat-rj.github.io/writing/lostsomething/">
+  <meta name="citation_language" content="en">
   <meta property="og:type" content="article">
   <meta property="og:title" content="lostSomething: a Bluetooth direction finder built from the radio in a laptop">
   <meta property="og:description" content="It makes a silent Bluetooth device reveal itself, estimates distance from sparse packets and finds direction with a single antenna. No extra hardware.">
@@ -57,6 +63,7 @@
             <a href="https://github.com/Venkat-RJ/lostSomething">Source code (MIT)</a>
             <a href="https://venkat-rj.github.io/lostSomething/">Project site</a>
             <a href="#ideas">The five ideas</a>
+            <a href="#cite">Cite</a>
           </div>
         </header>
 
@@ -139,7 +146,22 @@ uv run radar.py --demo   # made-up devices, no Bluetooth needed</code></pre>
           <p>lostSomething finds Bluetooth Low Energy devices that are transmitting. I built and used it on macOS with Chrome; Bleak also supports Linux and Windows, which I have not tested yet. It is meant for finding your own things.</p>
           <p>It builds on established methods: the log-distance model from indoor positioning and the body-shielding technique that amateur-radio fox hunters use. What lostSomething adds is the way of making a silent device reveal itself, the handling of sparse packets and changing addresses on a laptop, and a guided search that puts these together on hardware people already own.</p>
           <p>Claude (Anthropic) assisted with the implementation and with preparing this note.</p>
-          <p class="paper-citation">Source code and documentation: <a href="https://github.com/Venkat-RJ/lostSomething">github.com/Venkat-RJ/lostSomething</a> (MIT licence).</p>
+        </section>
+
+        <section class="section" id="cite" aria-labelledby="cite-title">
+          <h2 id="cite-title">How to cite</h2>
+          <p>If you use lostSomething or the ideas in this note, please cite it as:</p>
+          <p>Jambula, Venkateshwar Reddy. <cite>lostSomething: a Bluetooth direction finder built from the radio in a laptop.</cite> Engineering note, December 2026. <a href="https://venkat-rj.github.io/writing/lostsomething/">https://venkat-rj.github.io/writing/lostsomething/</a></p>
+          <pre><code>@misc{jambula2026lostsomething,
+  author       = {Jambula, Venkateshwar Reddy},
+  title        = {lostSomething: a Bluetooth direction finder built from the radio in a laptop},
+  year         = {2026},
+  month        = dec,
+  howpublished = {Engineering note},
+  url          = {https://venkat-rj.github.io/writing/lostsomething/},
+  note         = {Software: https://github.com/Venkat-RJ/lostSomething}
+}</code></pre>
+          <p class="paper-citation"><a href="./citation.bib" download>Download BibTeX</a> · Source code and documentation: <a href="https://github.com/Venkat-RJ/lostSomething">github.com/Venkat-RJ/lostSomething</a> (MIT licence).</p>
         </section>
       </article>
     </main>
