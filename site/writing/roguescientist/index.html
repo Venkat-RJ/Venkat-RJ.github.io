@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building Rogue Scientist: a research lab from the AI and compute you already have | Venkateshwar Reddy Jambula</title>
+  <meta name="description" content="Why I built Rogue Scientist, an open-source research lab where one AI model leads, other models try ideas side by side, and every computer you have runs their experiments. Five things I got wrong, and one day in numbers.">
+  <meta name="author" content="Venkateshwar Reddy Jambula">
+  <meta name="citation_title" content="Building Rogue Scientist: a research lab from the AI and compute you already have">
+  <meta name="citation_author" content="Jambula, Venkateshwar Reddy">
+  <meta name="citation_publication_date" content="2026/12/14">
+  <meta name="citation_online_date" content="2026/12/14">
+  <meta name="citation_abstract_html_url" content="https://venkat-rj.github.io/writing/roguescientist/">
+  <meta name="citation_language" content="en">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Building Rogue Scientist: a research lab from the AI and compute you already have">
+  <meta property="og:description" content="One model leads. Other models explore side by side on every computer you have, and every attempt is scored. 1,037 experiments in 22 hours on one Kaggle run.">
+  <meta property="og:url" content="https://venkat-rj.github.io/writing/roguescientist/">
+  <meta property="og:image" content="https://venkat-rj.github.io/RogueScientist/images/og.png">
+  <meta property="og:image:alt" content="Rogue Scientist: a scientist in goggles wired to an LLM, a CPU and a GPU.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@venkatGoku">
+  <link rel="canonical" href="https://venkat-rj.github.io/writing/roguescientist/">
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="stylesheet" href="../../style.css?v=20261130-mobile-grid">
+  <link rel="stylesheet" href="./article.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Building Rogue Scientist: a research lab from the AI and compute you already have",
+    "author": {
+      "@type": "Person",
+      "name": "Venkateshwar Reddy Jambula",
+      "url": "https://venkat-rj.github.io/"
+    },
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "url": "https://venkat-rj.github.io/writing/roguescientist/",
+    "inLanguage": "en"
+  }
+  </script>
+</head>
+<body class="paper-page">
+  <a class="skip" href="#main">Skip to article</a>
+  <div class="page">
+    <header class="site-header">
+      <a class="home-link" href="../../">Venkat Reddy</a>
+      <nav aria-label="Article navigation">
+        <a href="../../#writing">All writing</a>
+        <a href="https://github.com/Venkat-RJ/RogueScientist">Source code</a>
+        <a href="https://venkat-rj.github.io/RogueScientist/">Project site</a>
+      </nav>
+    </header>
+    <main id="main">
+      <article>
+        <header class="paper-header">
+          <p class="paper-kicker">Founder’s note · Autonomous research</p>
+          <h1>Building Rogue Scientist: a research lab from the AI and compute you already have</h1>
+          <p class="paper-author">Venkateshwar Reddy Jambula</p>
+          <p class="paper-affiliation">December 2026</p>
+          <div class="paper-links" aria-label="Project resources">
+            <a href="https://github.com/Venkat-RJ/RogueScientist">Source code (MIT)</a>
+            <a href="https://venkat-rj.github.io/RogueScientist/">Project site</a>
+            <a href="https://x.com/venkatGoku/status/2132392837899866289">Launch post</a>
+            <a href="#wrong">What I got wrong</a>
+            <a href="#day">One day in numbers</a>
+            <a href="#references">References</a>
+            <a href="#cite">Cite</a>
+          </div>
+        </header>
+
+        <section class="paper-abstract" aria-labelledby="start-title">
+          <h2 id="start-title">Why I built it</h2>
+          <p>Karpathy’s autoresearch lets one agent edit a training script, run it, keep what helps and repeat overnight <a class="ref" href="#ref-1">[1]</a>. I used the same setup on my own problems: one agent and a problem with a score.</p>
+          <p>In one of those runs the agent ran 50 jobs one after another, with the computer at 13% CPU. It closed 68% of the gap to its goal in the first 10 minutes. In the next 2 hours and 25 minutes it closed 1.8% more. It kept refining the same idea and did not report that it was stuck.</p>
+          <p>At the same time I was paying for more than one AI subscription, and I had free compute I was not using: Kaggle’s weekly GPU hours, the free Colab machine and Hugging Face credit. I used them one at a time, by hand.</p>
+          <p>So I built Rogue Scientist. One model leads, other models try different ideas at the same time, and their experiments run on every computer I have. I released it on 14 December 2026 (<a href="https://x.com/venkatGoku/status/2132392837899866289">launch post on X</a>).</p>
+          <figure class="paper-figure">
+            <a href="./welcome.webp" aria-label="Open the welcome screen at full size"><img src="./welcome.webp" width="2560" height="1606" alt="The Rogue Scientist welcome screen in a terminal: the mascot and the name, a message box, cards for mode, agents, folder and compute, and the recent conversations."></a>
+            <figcaption>Rogue Scientist runs in a terminal. You open a project, pick a model to lead and say what you want in one sentence.</figcaption>
+          </figure>
+        </section>
+
+        <section class="section" id="how" aria-labelledby="how-title">
+          <h2 id="how-title">How it works</h2>
+          <p>You say what you want and how it is measured. The model you chose becomes the <strong>lead</strong>. It writes a brief, measures a baseline and looks at the compute you have connected. Then it starts <strong>research paths</strong>: other models, each with its own idea, an hour of time and a share of the machines. Every result lands on the <strong>Board</strong> with a score, and the lead keeps what works.</p>
+          <figure class="paper-figure">
+            <div class="viz-pane"><svg class="diagram" viewBox="0 0 720 270" role="img" aria-labelledby="d1t d1d" xmlns="http://www.w3.org/2000/svg">
+<title id="d1t">How a run is organised</title>
+<desc id="d1d">You give the lead one sentence. The lead starts research paths on several models. Each path runs its experiments on its share of compute: a Mac, Kaggle, Colab and Hugging Face. Every result lands on the Board, and the lead keeps what works. When the score stalls, models from other companies are asked for directions.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a919b"/></marker></defs>
+<g font-family="inherit" font-size="13" fill="#262a30">
+<g stroke="#8a919b" stroke-width="1.5" fill="none" marker-end="url(#ah)">
+<path d="M104 150H134"/>
+<path d="M232 150C252 150 252 92 272 92"/><path d="M232 150H272"/><path d="M232 150C252 150 252 208 272 208"/>
+<path d="M392 92C412 92 412 150 432 150"/><path d="M392 150H432"/><path d="M392 208C412 208 412 150 432 150"/>
+<path d="M566 150H594"/>
+</g>
+<path d="M654 180V240H183V188" stroke="#245a94" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#ah)"/>
+<text x="416" y="258" text-anchor="middle" fill="#245a94" font-size="12">the lead reads the Board, keeps what works and moves compute</text>
+<path d="M183 50V114" stroke="#8a919b" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#ah)"/>
+<rect x="76" y="8" width="214" height="44" rx="6" fill="#fff" stroke="#c9ced4" stroke-dasharray="4 3"/>
+<text x="183" y="27" text-anchor="middle" font-size="12">models from other companies</text><text x="183" y="42" text-anchor="middle" font-size="12" fill="#666c75">asked for directions at a plateau</text>
+<rect x="8" y="126" width="96" height="48" rx="6" fill="#f6f7f8" stroke="#c9ced4"/>
+<text x="56" y="146" text-anchor="middle" font-weight="600">You</text><text x="56" y="163" text-anchor="middle" font-size="12" fill="#666c75">one sentence</text>
+<rect x="134" y="116" width="98" height="68" rx="6" fill="#fff" stroke="#245a94" stroke-width="2"/>
+<text x="183" y="140" text-anchor="middle" font-weight="600">Lead</text><text x="183" y="157" text-anchor="middle" font-size="12" fill="#666c75">brief, baseline,</text><text x="183" y="172" text-anchor="middle" font-size="12" fill="#666c75">compute shares</text>
+<g><rect x="272" y="72" width="120" height="40" rx="6" fill="#fff" stroke="#c9ced4"/><text x="332" y="89" text-anchor="middle">Path A</text><text x="332" y="104" text-anchor="middle" font-size="11.5" fill="#666c75">one model, one hour</text></g>
+<g><rect x="272" y="130" width="120" height="40" rx="6" fill="#fff" stroke="#c9ced4"/><text x="332" y="147" text-anchor="middle">Path B</text><text x="332" y="162" text-anchor="middle" font-size="11.5" fill="#666c75">another model</text></g>
+<g><rect x="272" y="188" width="120" height="40" rx="6" fill="#fff" stroke="#c9ced4"/><text x="332" y="205" text-anchor="middle">Path C</text><text x="332" y="220" text-anchor="middle" font-size="11.5" fill="#666c75">another model</text></g>
+<rect x="432" y="104" width="134" height="92" rx="6" fill="#f6f7f8" stroke="#c9ced4"/>
+<text x="499" y="126" text-anchor="middle" font-weight="600">Compute</text>
+<text x="499" y="146" text-anchor="middle" font-size="12">this Mac</text><text x="499" y="161" text-anchor="middle" font-size="12">Kaggle · Colab</text><text x="499" y="176" text-anchor="middle" font-size="12">Hugging Face</text>
+<rect x="594" y="120" width="122" height="60" rx="6" fill="#fff" stroke="#245a94" stroke-width="2"/>
+<text x="654" y="144" text-anchor="middle" font-weight="600">Board</text><text x="655" y="161" text-anchor="middle" font-size="12" fill="#666c75">every result scored</text>
+</g></svg>
+</div>
+            <figcaption>One run. The models and the machines are the ones you are signed in to; the lead decides how many paths, which model takes each, and where its jobs run.</figcaption>
+          </figure>
+          <p>The main design rule is that <strong>the tool states facts and the model decides.</strong> Rogue Scientist does not say how many paths to start, which model to use or which machine to pick. It refuses what is out of order and reports what happened. The one limit it sets on an agent’s work is the hour each research path gets.</p>
+          <figure class="paper-figure">
+            <video autoplay muted loop playsinline poster="./run-poster.webp" width="1200" height="752" aria-label="A real run, sped up: the lead's conversation on the left, the machines and research paths in the middle, the Board filling with scored attempts on the right.">
+              <source src="./run.mp4" type="video/mp4">
+            </video>
+            <figcaption>A real run on a Kaggle competition, sped up: 90 minutes in 14 seconds. The conversation with the lead on the left, machines and research paths in the middle, the Board on the right.</figcaption>
+          </figure>
+        </section>
+
+        <section class="section" id="wrong" aria-labelledby="wrong-title">
+          <h2 id="wrong-title">Five things I got wrong</h2>
+          <p>Each of these came from a real run that went wrong, and each changed the design.</p>
+
+          <h3>1. The lead ran the experiments itself</h3>
+          <p>The lead is meant to hand out ideas. In early versions it ran them itself. In the first 12 minutes on Kaggle’s Squares in Squares it ran 11 of the 17 experiments itself, and when a path failed it heard about it 2 minutes and 15 seconds later.</p>
+          <p>I added an order the lead cannot skip: brief, then baseline, then a look at the compute, and only then paths. A request for paths that comes too early is refused, and the refusal says what is missing. Paths that fail tell the lead at once.</p>
+          <div class="table-wrap">
+            <table class="note-table">
+              <thead><tr><th>Same task, first 12 minutes</th><th class="num">Before</th><th class="num">After</th></tr></thead>
+              <tbody>
+                <tr><td>Experiments</td><td class="num">17</td><td class="num">42</td></tr>
+                <tr><td>Run by the lead itself</td><td class="num">11</td><td class="num">8</td></tr>
+                <tr><td>Compute time used</td><td class="num">140 s</td><td class="num">560 s</td></tr>
+                <tr><td>Time for the lead to hear of a failed path</td><td class="num">2 min 15 s</td><td class="num">5 s</td></tr>
+                <tr><td>Best score at 12 minutes (lower is better)</td><td class="num">23.40</td><td class="num">24.29</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">One run each, 8 December 2026. More experiments ran and fewer were the lead’s own, but the best score at 12 minutes was not better.</p>
+
+          <h3>2. Every report woke the lead</h3>
+          <p>When every path reported straight to the lead, each report started a new turn of the lead, and its time went to reading reports instead of deciding. Now a report goes into the record and wakes nobody. The lead takes a turn only when something needs it: a path ended, failed or asked for compute, the best score made a real gain, or the score has stalled.</p>
+
+          <h3>3. Noise was counted as progress</h3>
+          <p>Many scores are noisy: train the same method with another seed and the number moves. Early runs counted every tiny improvement as a win. In one run, 338 of 399 scored attempts simply restated a score the record already held.</p>
+          <p>Now the lead writes down the noise of its measure together with the baseline. A new best that beats the last one by less than the noise gets no star, does not wake the lead and does not reset the clock on a plateau.</p>
+
+          <h3>4. A model keeps working on its own idea</h3>
+          <p>A model tends to try the next small step beside its best result, back the idea that already has a number and set aside the one that has none. Each model is now told this about itself once, as a plain fact, and dealing with it is left to the model.</p>
+          <p>The second change was asking other models. When the best score stalls, Rogue Scientist asks the strongest model of every other company for what has not been looked at, all at once and without seeing each other’s answers. This follows work showing that several models answering separately and then comparing do better than one <a class="ref" href="#ref-5">[5]</a>. Every direction they name becomes a row the lead has to answer: try it, look at it, or set it aside with a reason.</p>
+          <p>A plateau is not a fixed number of minutes either. It is read from the run’s own pace: a task that gains every three hours is not called stuck after one quiet hour.</p>
+
+          <h3>5. Runs used too much of the plan</h3>
+          <p>A run has to fit an ordinary subscription. In the first 3.4 hours I measured on 9 December, 2,040 replies through Codex carried about 263 million input tokens, and none were read from cache. After I kept each conversation as one continuous thread, 98% of the 17.5 million input tokens in the first 210 replies came from cache.</p>
+        </section>
+
+        <section class="section" id="day" aria-labelledby="day-title">
+          <h2 id="day-title">One day in numbers</h2>
+          <p>This is one day of a run on Kaggle’s Santa 2026 <a class="ref" href="#ref-8">[8]</a>, drawn from its own job records. On 13 December, from 00:06 to 22:25, it finished 1,037 experiments.</p>
+          <figure class="paper-figure">
+            <div class="viz-pane"><svg class="chart" viewBox="0 0 720 300" role="img" aria-labelledby="c1t c1d" xmlns="http://www.w3.org/2000/svg"><title id="c1t">Experiments running at once, by machine, over one day</title><desc id="c1d">Stacked area of the number of jobs running at each moment on 13 December 2026, averaged over five-minute steps. The Mac carries most of the work all day, Hugging Face Jobs add bursts, and Kaggle runs a few long jobs. At the peak about 50 experiments ran at once.</desc>
+<g class="ax"><line x1="44" x2="600" y1="264.0" y2="264.0" stroke="#e2e5e8"/><text x="36" y="268.0" text-anchor="end">0</text><line x1="44" x2="600" y1="219.6" y2="219.6" stroke="#e2e5e8"/><text x="36" y="223.6" text-anchor="end">10</text><line x1="44" x2="600" y1="175.3" y2="175.3" stroke="#e2e5e8"/><text x="36" y="179.3" text-anchor="end">20</text><line x1="44" x2="600" y1="130.9" y2="130.9" stroke="#e2e5e8"/><text x="36" y="134.9" text-anchor="end">30</text><line x1="44" x2="600" y1="86.5" y2="86.5" stroke="#e2e5e8"/><text x="36" y="90.5" text-anchor="end">40</text><line x1="44" x2="600" y1="42.2" y2="42.2" stroke="#e2e5e8"/><text x="36" y="46.2" text-anchor="end">50</text><line x1="116.2" x2="116.2" y1="264" y2="268" stroke="#a4adb8"/><text x="116.2" y="282" text-anchor="middle">03:00</text><line x1="191.1" x2="191.1" y1="264" y2="268" stroke="#a4adb8"/><text x="191.1" y="282" text-anchor="middle">06:00</text><line x1="266.1" x2="266.1" y1="264" y2="268" stroke="#a4adb8"/><text x="266.1" y="282" text-anchor="middle">09:00</text><line x1="341.1" x2="341.1" y1="264" y2="268" stroke="#a4adb8"/><text x="341.1" y="282" text-anchor="middle">12:00</text><line x1="416.0" x2="416.0" y1="264" y2="268" stroke="#a4adb8"/><text x="416.0" y="282" text-anchor="middle">15:00</text><line x1="491.0" x2="491.0" y1="264" y2="268" stroke="#a4adb8"/><text x="491.0" y="282" text-anchor="middle">18:00</text><line x1="566.0" x2="566.0" y1="264" y2="268" stroke="#a4adb8"/><text x="566.0" y="282" text-anchor="middle">21:00</text><text x="44" y="14" class="m">experiments running at once</text></g><path d="M44.0,264.0 L46.1,264.0 L48.2,249.6 L50.2,232.9 L52.3,229.1 L54.4,204.3 L56.5,233.6 L58.6,246.9 L60.7,240.2 L62.7,244.4 L64.8,248.2 L66.9,243.6 L69.0,246.0 L71.1,245.1 L73.2,246.6 L75.2,246.3 L77.3,246.3 L79.4,232.4 L81.5,230.8 L83.6,246.3 L85.6,247.6 L87.7,225.6 L89.8,225.9 L91.9,222.4 L94.0,228.3 L96.1,215.5 L98.1,196.5 L100.2,211.5 L102.3,201.0 L104.4,232.9 L106.5,220.3 L108.6,230.0 L110.6,216.7 L112.7,218.2 L114.8,211.1 L116.9,226.2 L119.0,234.7 L121.0,232.7 L123.1,224.1 L125.2,224.9 L127.3,219.2 L129.4,215.6 L131.5,224.7 L133.5,236.3 L135.6,233.6 L137.7,238.3 L139.8,257.8 L141.9,259.6 L144.0,259.6 L146.0,249.8 L148.1,235.8 L150.2,240.7 L152.3,232.7 L154.4,222.2 L156.4,207.0 L158.5,217.8 L160.6,256.5 L162.7,253.9 L164.8,242.0 L166.9,245.0 L168.9,259.6 L171.0,259.6 L173.1,259.6 L175.2,259.6 L177.3,259.6 L179.4,259.6 L181.4,259.6 L183.5,259.6 L185.6,259.6 L187.7,244.5 L189.8,245.6 L191.9,253.8 L193.9,259.6 L196.0,255.0 L198.1,259.6 L200.2,258.6 L202.3,244.3 L204.3,248.4 L206.4,250.0 L208.5,199.0 L210.6,193.2 L212.7,229.5 L214.8,224.1 L216.8,258.3 L218.9,250.0 L221.0,241.0 L223.1,244.3 L225.2,237.4 L227.3,249.3 L229.3,243.8 L231.4,258.1 L233.5,219.1 L235.6,232.5 L237.7,245.6 L239.7,249.7 L241.8,249.3 L243.9,253.1 L246.0,250.7 L248.1,250.7 L250.2,250.7 L252.2,250.7 L254.3,250.7 L256.4,250.7 L258.5,251.1 L260.6,259.0 L262.7,257.7 L264.7,259.6 L266.8,258.7 L268.9,254.0 L271.0,252.9 L273.1,250.7 L275.1,247.8 L277.2,250.5 L279.3,247.3 L281.4,251.2 L283.5,255.1 L285.6,255.1 L287.6,256.0 L289.7,255.4 L291.8,257.3 L293.9,259.6 L296.0,250.4 L298.1,253.4 L300.1,243.2 L302.2,235.5 L304.3,231.1 L306.4,237.9 L308.5,221.8 L310.5,241.3 L312.6,247.7 L314.7,236.2 L316.8,241.8 L318.9,259.0 L321.0,247.4 L323.0,231.2 L325.1,234.2 L327.2,240.6 L329.3,231.7 L331.4,227.9 L333.5,211.4 L335.5,211.8 L337.6,211.7 L339.7,220.6 L341.8,235.7 L343.9,251.1 L345.9,258.9 L348.0,244.4 L350.1,228.5 L352.2,231.8 L354.3,239.8 L356.4,228.2 L358.4,231.5 L360.5,254.7 L362.6,259.6 L364.7,259.6 L366.8,239.4 L368.9,224.1 L370.9,224.1 L373.0,224.1 L375.1,237.0 L377.2,259.6 L379.3,259.6 L381.3,259.6 L383.4,259.6 L385.5,259.6 L387.6,259.6 L389.7,259.6 L391.8,259.6 L393.8,259.6 L395.9,259.6 L398.0,259.6 L400.1,259.6 L402.2,259.6 L404.3,259.6 L406.3,259.6 L408.4,259.6 L410.5,259.6 L412.6,259.6 L414.7,259.6 L416.7,259.6 L418.8,259.6 L420.9,259.6 L423.0,259.6 L425.1,259.6 L427.2,259.6 L429.2,259.6 L431.3,259.6 L433.4,259.6 L435.5,259.6 L437.6,259.6 L439.7,259.6 L441.7,259.6 L443.8,259.6 L445.9,259.6 L448.0,259.6 L450.1,259.6 L452.1,259.6 L454.2,259.6 L456.3,259.6 L458.4,259.6 L460.5,259.6 L462.6,259.6 L464.6,259.6 L466.7,259.6 L468.8,259.6 L470.9,259.6 L473.0,259.6 L475.1,259.6 L477.1,259.6 L479.2,259.6 L481.3,259.6 L483.4,259.6 L485.5,259.6 L487.6,259.6 L489.6,259.6 L491.7,259.6 L493.8,259.6 L495.9,259.6 L498.0,259.6 L500.0,259.6 L502.1,259.6 L504.2,259.6 L506.3,259.6 L508.4,259.6 L510.5,259.6 L512.5,259.6 L514.6,259.6 L516.7,259.6 L518.8,259.6 L520.9,259.6 L523.0,259.6 L525.0,259.6 L527.1,259.6 L529.2,259.6 L531.3,259.6 L533.4,259.6 L535.4,259.6 L537.5,259.6 L539.6,259.6 L541.7,259.6 L543.8,259.6 L545.9,259.6 L547.9,259.6 L550.0,259.6 L552.1,259.6 L554.2,259.6 L556.3,259.6 L558.4,259.6 L560.4,259.6 L562.5,259.6 L564.6,259.6 L566.7,259.6 L568.8,259.6 L570.8,259.6 L572.9,259.6 L575.0,259.6 L577.1,259.6 L579.2,259.6 L581.3,259.6 L583.3,259.6 L585.4,259.6 L587.5,259.6 L589.6,259.6 L591.7,259.6 L593.8,259.6 L595.8,259.6 L597.9,259.6 L600.0,260.4 L600.0,264.0 L597.9,264.0 L595.8,264.0 L593.8,264.0 L591.7,264.0 L589.6,264.0 L587.5,264.0 L585.4,264.0 L583.3,264.0 L581.3,264.0 L579.2,264.0 L577.1,264.0 L575.0,264.0 L572.9,264.0 L570.8,264.0 L568.8,264.0 L566.7,264.0 L564.6,264.0 L562.5,264.0 L560.4,264.0 L558.4,264.0 L556.3,264.0 L554.2,264.0 L552.1,264.0 L550.0,264.0 L547.9,264.0 L545.9,264.0 L543.8,264.0 L541.7,264.0 L539.6,264.0 L537.5,264.0 L535.4,264.0 L533.4,264.0 L531.3,264.0 L529.2,264.0 L527.1,264.0 L525.0,264.0 L523.0,264.0 L520.9,264.0 L518.8,264.0 L516.7,264.0 L514.6,264.0 L512.5,264.0 L510.5,264.0 L508.4,264.0 L506.3,264.0 L504.2,264.0 L502.1,264.0 L500.0,264.0 L498.0,264.0 L495.9,264.0 L493.8,264.0 L491.7,264.0 L489.6,264.0 L487.6,264.0 L485.5,264.0 L483.4,264.0 L481.3,264.0 L479.2,264.0 L477.1,264.0 L475.1,264.0 L473.0,264.0 L470.9,264.0 L468.8,264.0 L466.7,264.0 L464.6,264.0 L462.6,264.0 L460.5,264.0 L458.4,264.0 L456.3,264.0 L454.2,264.0 L452.1,264.0 L450.1,264.0 L448.0,264.0 L445.9,264.0 L443.8,264.0 L441.7,264.0 L439.7,264.0 L437.6,264.0 L435.5,264.0 L433.4,264.0 L431.3,264.0 L429.2,264.0 L427.2,264.0 L425.1,264.0 L423.0,264.0 L420.9,264.0 L418.8,264.0 L416.7,264.0 L414.7,264.0 L412.6,264.0 L410.5,264.0 L408.4,264.0 L406.3,264.0 L404.3,264.0 L402.2,264.0 L400.1,264.0 L398.0,264.0 L395.9,264.0 L393.8,264.0 L391.8,264.0 L389.7,264.0 L387.6,264.0 L385.5,264.0 L383.4,264.0 L381.3,264.0 L379.3,264.0 L377.2,264.0 L375.1,264.0 L373.0,264.0 L370.9,264.0 L368.9,264.0 L366.8,264.0 L364.7,264.0 L362.6,264.0 L360.5,264.0 L358.4,264.0 L356.4,264.0 L354.3,264.0 L352.2,264.0 L350.1,264.0 L348.0,264.0 L345.9,264.0 L343.9,264.0 L341.8,264.0 L339.7,264.0 L337.6,264.0 L335.5,264.0 L333.5,264.0 L331.4,264.0 L329.3,264.0 L327.2,264.0 L325.1,264.0 L323.0,264.0 L321.0,264.0 L318.9,264.0 L316.8,264.0 L314.7,264.0 L312.6,264.0 L310.5,264.0 L308.5,264.0 L306.4,264.0 L304.3,264.0 L302.2,264.0 L300.1,264.0 L298.1,264.0 L296.0,264.0 L293.9,264.0 L291.8,264.0 L289.7,264.0 L287.6,264.0 L285.6,264.0 L283.5,264.0 L281.4,264.0 L279.3,264.0 L277.2,264.0 L275.1,264.0 L273.1,264.0 L271.0,264.0 L268.9,264.0 L266.8,264.0 L264.7,264.0 L262.7,264.0 L260.6,264.0 L258.5,264.0 L256.4,264.0 L254.3,264.0 L252.2,264.0 L250.2,264.0 L248.1,264.0 L246.0,264.0 L243.9,264.0 L241.8,264.0 L239.7,264.0 L237.7,264.0 L235.6,264.0 L233.5,264.0 L231.4,264.0 L229.3,264.0 L227.3,264.0 L225.2,264.0 L223.1,264.0 L221.0,264.0 L218.9,264.0 L216.8,264.0 L214.8,264.0 L212.7,264.0 L210.6,264.0 L208.5,264.0 L206.4,264.0 L204.3,264.0 L202.3,264.0 L200.2,264.0 L198.1,264.0 L196.0,264.0 L193.9,264.0 L191.9,264.0 L189.8,264.0 L187.7,264.0 L185.6,264.0 L183.5,264.0 L181.4,264.0 L179.4,264.0 L177.3,264.0 L175.2,264.0 L173.1,264.0 L171.0,264.0 L168.9,264.0 L166.9,264.0 L164.8,264.0 L162.7,264.0 L160.6,264.0 L158.5,264.0 L156.4,264.0 L154.4,264.0 L152.3,264.0 L150.2,264.0 L148.1,264.0 L146.0,264.0 L144.0,264.0 L141.9,264.0 L139.8,264.0 L137.7,264.0 L135.6,264.0 L133.5,264.0 L131.5,264.0 L129.4,264.0 L127.3,264.0 L125.2,264.0 L123.1,264.0 L121.0,264.0 L119.0,264.0 L116.9,264.0 L114.8,264.0 L112.7,264.0 L110.6,264.0 L108.6,264.0 L106.5,264.0 L104.4,264.0 L102.3,264.0 L100.2,264.0 L98.1,264.0 L96.1,264.0 L94.0,264.0 L91.9,264.0 L89.8,264.0 L87.7,264.0 L85.6,264.0 L83.6,264.0 L81.5,264.0 L79.4,264.0 L77.3,264.0 L75.2,264.0 L73.2,264.0 L71.1,264.0 L69.0,264.0 L66.9,264.0 L64.8,264.0 L62.7,264.0 L60.7,264.0 L58.6,264.0 L56.5,264.0 L54.4,264.0 L52.3,264.0 L50.2,264.0 L48.2,264.0 L46.1,264.0 L44.0,264.0Z" fill="#257de0" stroke="#fff" stroke-width="1"><title>This Mac: 79.4 experiment hours</title></path><path d="M44.0,257.1 L46.1,253.8 L48.2,236.3 L50.2,222.0 L52.3,139.8 L54.4,40.1 L56.5,80.3 L58.6,190.3 L60.7,170.7 L62.7,173.4 L64.8,206.8 L66.9,220.7 L69.0,232.7 L71.1,228.3 L73.2,228.9 L75.2,228.5 L77.3,223.0 L79.4,178.0 L81.5,102.2 L83.6,87.5 L85.6,193.1 L87.7,210.5 L89.8,212.6 L91.9,209.1 L94.0,217.4 L96.1,210.4 L98.1,192.1 L100.2,207.1 L102.3,196.6 L104.4,228.6 L106.5,220.3 L108.6,230.0 L110.6,216.7 L112.7,218.2 L114.8,211.1 L116.9,226.2 L119.0,227.9 L121.0,184.0 L123.1,170.8 L125.2,171.7 L127.3,166.0 L129.4,162.3 L131.5,187.4 L133.5,235.0 L135.6,233.6 L137.7,238.3 L139.8,257.8 L141.9,259.6 L144.0,259.6 L146.0,249.8 L148.1,235.8 L150.2,240.7 L152.3,232.7 L154.4,222.2 L156.4,207.0 L158.5,217.8 L160.6,256.5 L162.7,253.9 L164.8,242.0 L166.9,245.0 L168.9,259.6 L171.0,259.6 L173.1,259.6 L175.2,259.6 L177.3,259.6 L179.4,259.6 L181.4,259.6 L183.5,259.6 L185.6,259.6 L187.7,244.5 L189.8,245.6 L191.9,253.8 L193.9,259.6 L196.0,255.0 L198.1,259.6 L200.2,258.6 L202.3,244.3 L204.3,248.4 L206.4,250.0 L208.5,199.0 L210.6,193.2 L212.7,229.5 L214.8,224.1 L216.8,258.3 L218.9,250.0 L221.0,241.0 L223.1,244.3 L225.2,237.4 L227.3,249.3 L229.3,243.8 L231.4,258.1 L233.5,219.1 L235.6,232.5 L237.7,245.6 L239.7,249.7 L241.8,249.3 L243.9,248.4 L246.0,241.8 L248.1,241.8 L250.2,241.8 L252.2,241.8 L254.3,241.8 L256.4,241.8 L258.5,242.3 L260.6,251.5 L262.7,257.5 L264.7,253.1 L266.8,249.8 L268.9,245.1 L271.0,244.0 L273.1,241.9 L275.1,239.0 L277.2,234.8 L279.3,229.6 L281.4,235.5 L283.5,246.3 L285.6,248.9 L287.6,255.0 L289.7,255.4 L291.8,257.3 L293.9,259.6 L296.0,250.4 L298.1,242.7 L300.1,198.8 L302.2,191.1 L304.3,186.7 L306.4,193.5 L308.5,177.4 L310.5,203.6 L312.6,245.2 L314.7,225.0 L316.8,241.3 L318.9,259.0 L321.0,247.4 L323.0,231.2 L325.1,234.2 L327.2,240.6 L329.3,231.7 L331.4,227.9 L333.5,211.4 L335.5,211.8 L337.6,211.7 L339.7,220.6 L341.8,235.7 L343.9,251.1 L345.9,258.9 L348.0,241.3 L350.1,225.0 L352.2,227.3 L354.3,235.3 L356.4,222.9 L358.4,222.7 L360.5,245.8 L362.6,252.8 L364.7,255.1 L366.8,213.2 L368.9,184.1 L370.9,206.6 L373.0,219.6 L375.1,232.6 L377.2,255.1 L379.3,255.1 L381.3,255.1 L383.4,255.1 L385.5,255.1 L387.6,255.1 L389.7,255.1 L391.8,255.1 L393.8,255.1 L395.9,255.1 L398.0,255.1 L400.1,255.1 L402.2,255.1 L404.3,255.1 L406.3,255.1 L408.4,255.1 L410.5,259.5 L412.6,259.6 L414.7,259.6 L416.7,259.6 L418.8,259.6 L420.9,259.6 L423.0,259.6 L425.1,259.6 L427.2,259.6 L429.2,259.6 L431.3,259.6 L433.4,259.6 L435.5,259.6 L437.6,259.6 L439.7,259.6 L441.7,259.6 L443.8,259.6 L445.9,259.6 L448.0,259.6 L450.1,259.6 L452.1,259.6 L454.2,259.6 L456.3,259.6 L458.4,259.6 L460.5,259.6 L462.6,259.6 L464.6,259.6 L466.7,259.6 L468.8,259.6 L470.9,259.6 L473.0,259.6 L475.1,259.6 L477.1,259.6 L479.2,259.6 L481.3,259.6 L483.4,259.6 L485.5,259.6 L487.6,259.6 L489.6,259.6 L491.7,259.6 L493.8,259.6 L495.9,259.6 L498.0,259.6 L500.0,259.6 L502.1,259.6 L504.2,259.6 L506.3,259.6 L508.4,259.6 L510.5,259.6 L512.5,259.6 L514.6,259.6 L516.7,259.6 L518.8,259.6 L520.9,259.6 L523.0,259.6 L525.0,259.6 L527.1,259.6 L529.2,259.6 L531.3,259.6 L533.4,259.6 L535.4,259.6 L537.5,259.6 L539.6,259.6 L541.7,259.6 L543.8,259.6 L545.9,259.6 L547.9,259.6 L550.0,259.6 L552.1,259.6 L554.2,259.6 L556.3,259.6 L558.4,259.6 L560.4,259.6 L562.5,259.6 L564.6,259.6 L566.7,259.6 L568.8,259.6 L570.8,259.6 L572.9,259.6 L575.0,259.6 L577.1,259.6 L579.2,259.6 L581.3,259.6 L583.3,259.6 L585.4,259.6 L587.5,259.6 L589.6,259.6 L591.7,259.6 L593.8,259.6 L595.8,259.6 L597.9,259.6 L600.0,260.4 L600.0,260.4 L597.9,259.6 L595.8,259.6 L593.8,259.6 L591.7,259.6 L589.6,259.6 L587.5,259.6 L585.4,259.6 L583.3,259.6 L581.3,259.6 L579.2,259.6 L577.1,259.6 L575.0,259.6 L572.9,259.6 L570.8,259.6 L568.8,259.6 L566.7,259.6 L564.6,259.6 L562.5,259.6 L560.4,259.6 L558.4,259.6 L556.3,259.6 L554.2,259.6 L552.1,259.6 L550.0,259.6 L547.9,259.6 L545.9,259.6 L543.8,259.6 L541.7,259.6 L539.6,259.6 L537.5,259.6 L535.4,259.6 L533.4,259.6 L531.3,259.6 L529.2,259.6 L527.1,259.6 L525.0,259.6 L523.0,259.6 L520.9,259.6 L518.8,259.6 L516.7,259.6 L514.6,259.6 L512.5,259.6 L510.5,259.6 L508.4,259.6 L506.3,259.6 L504.2,259.6 L502.1,259.6 L500.0,259.6 L498.0,259.6 L495.9,259.6 L493.8,259.6 L491.7,259.6 L489.6,259.6 L487.6,259.6 L485.5,259.6 L483.4,259.6 L481.3,259.6 L479.2,259.6 L477.1,259.6 L475.1,259.6 L473.0,259.6 L470.9,259.6 L468.8,259.6 L466.7,259.6 L464.6,259.6 L462.6,259.6 L460.5,259.6 L458.4,259.6 L456.3,259.6 L454.2,259.6 L452.1,259.6 L450.1,259.6 L448.0,259.6 L445.9,259.6 L443.8,259.6 L441.7,259.6 L439.7,259.6 L437.6,259.6 L435.5,259.6 L433.4,259.6 L431.3,259.6 L429.2,259.6 L427.2,259.6 L425.1,259.6 L423.0,259.6 L420.9,259.6 L418.8,259.6 L416.7,259.6 L414.7,259.6 L412.6,259.6 L410.5,259.6 L408.4,259.6 L406.3,259.6 L404.3,259.6 L402.2,259.6 L400.1,259.6 L398.0,259.6 L395.9,259.6 L393.8,259.6 L391.8,259.6 L389.7,259.6 L387.6,259.6 L385.5,259.6 L383.4,259.6 L381.3,259.6 L379.3,259.6 L377.2,259.6 L375.1,237.0 L373.0,224.1 L370.9,224.1 L368.9,224.1 L366.8,239.4 L364.7,259.6 L362.6,259.6 L360.5,254.7 L358.4,231.5 L356.4,228.2 L354.3,239.8 L352.2,231.8 L350.1,228.5 L348.0,244.4 L345.9,258.9 L343.9,251.1 L341.8,235.7 L339.7,220.6 L337.6,211.7 L335.5,211.8 L333.5,211.4 L331.4,227.9 L329.3,231.7 L327.2,240.6 L325.1,234.2 L323.0,231.2 L321.0,247.4 L318.9,259.0 L316.8,241.8 L314.7,236.2 L312.6,247.7 L310.5,241.3 L308.5,221.8 L306.4,237.9 L304.3,231.1 L302.2,235.5 L300.1,243.2 L298.1,253.4 L296.0,250.4 L293.9,259.6 L291.8,257.3 L289.7,255.4 L287.6,256.0 L285.6,255.1 L283.5,255.1 L281.4,251.2 L279.3,247.3 L277.2,250.5 L275.1,247.8 L273.1,250.7 L271.0,252.9 L268.9,254.0 L266.8,258.7 L264.7,259.6 L262.7,257.7 L260.6,259.0 L258.5,251.1 L256.4,250.7 L254.3,250.7 L252.2,250.7 L250.2,250.7 L248.1,250.7 L246.0,250.7 L243.9,253.1 L241.8,249.3 L239.7,249.7 L237.7,245.6 L235.6,232.5 L233.5,219.1 L231.4,258.1 L229.3,243.8 L227.3,249.3 L225.2,237.4 L223.1,244.3 L221.0,241.0 L218.9,250.0 L216.8,258.3 L214.8,224.1 L212.7,229.5 L210.6,193.2 L208.5,199.0 L206.4,250.0 L204.3,248.4 L202.3,244.3 L200.2,258.6 L198.1,259.6 L196.0,255.0 L193.9,259.6 L191.9,253.8 L189.8,245.6 L187.7,244.5 L185.6,259.6 L183.5,259.6 L181.4,259.6 L179.4,259.6 L177.3,259.6 L175.2,259.6 L173.1,259.6 L171.0,259.6 L168.9,259.6 L166.9,245.0 L164.8,242.0 L162.7,253.9 L160.6,256.5 L158.5,217.8 L156.4,207.0 L154.4,222.2 L152.3,232.7 L150.2,240.7 L148.1,235.8 L146.0,249.8 L144.0,259.6 L141.9,259.6 L139.8,257.8 L137.7,238.3 L135.6,233.6 L133.5,236.3 L131.5,224.7 L129.4,215.6 L127.3,219.2 L125.2,224.9 L123.1,224.1 L121.0,232.7 L119.0,234.7 L116.9,226.2 L114.8,211.1 L112.7,218.2 L110.6,216.7 L108.6,230.0 L106.5,220.3 L104.4,232.9 L102.3,201.0 L100.2,211.5 L98.1,196.5 L96.1,215.5 L94.0,228.3 L91.9,222.4 L89.8,225.9 L87.7,225.6 L85.6,247.6 L83.6,246.3 L81.5,230.8 L79.4,232.4 L77.3,246.3 L75.2,246.3 L73.2,246.6 L71.1,245.1 L69.0,246.0 L66.9,243.6 L64.8,248.2 L62.7,244.4 L60.7,240.2 L58.6,246.9 L56.5,233.6 L54.4,204.3 L52.3,229.1 L50.2,232.9 L48.2,249.6 L46.1,264.0 L44.0,264.0Z" fill="#f47230" stroke="#fff" stroke-width="1"><title>Hugging Face: 42.6 experiment hours</title></path><path d="M44.0,257.0 L46.1,253.8 L48.2,236.3 L50.2,222.0 L52.3,139.8 L54.4,40.1 L56.5,80.3 L58.6,190.3 L60.7,170.7 L62.7,173.4 L64.8,206.8 L66.9,220.7 L69.0,232.7 L71.1,228.3 L73.2,228.9 L75.2,228.5 L77.3,223.0 L79.4,178.0 L81.5,102.2 L83.6,87.5 L85.6,193.1 L87.7,210.5 L89.8,212.6 L91.9,209.1 L94.0,217.4 L96.1,210.4 L98.1,192.1 L100.2,207.1 L102.3,196.6 L104.4,228.6 L106.5,220.3 L108.6,230.0 L110.6,216.7 L112.7,218.2 L114.8,211.1 L116.9,226.2 L119.0,227.9 L121.0,184.0 L123.1,170.8 L125.2,171.7 L127.3,166.0 L129.4,162.3 L131.5,187.4 L133.5,235.0 L135.6,233.6 L137.7,238.3 L139.8,257.8 L141.9,259.6 L144.0,259.6 L146.0,249.8 L148.1,235.8 L150.2,240.7 L152.3,232.7 L154.4,222.2 L156.4,207.0 L158.5,217.8 L160.6,256.5 L162.7,253.9 L164.8,242.0 L166.9,245.0 L168.9,259.6 L171.0,259.6 L173.1,259.6 L175.2,259.6 L177.3,259.6 L179.4,259.6 L181.4,259.6 L183.5,259.6 L185.6,259.6 L187.7,244.5 L189.8,245.6 L191.9,253.8 L193.9,259.6 L196.0,255.0 L198.1,259.6 L200.2,258.6 L202.3,244.3 L204.3,248.4 L206.4,250.0 L208.5,199.0 L210.6,193.2 L212.7,229.5 L214.8,224.1 L216.8,258.3 L218.9,250.0 L221.0,241.0 L223.1,244.3 L225.2,237.4 L227.3,249.3 L229.3,243.8 L231.4,258.1 L233.5,219.1 L235.6,232.5 L237.7,245.6 L239.7,249.7 L241.8,249.3 L243.9,243.2 L246.0,228.5 L248.1,228.5 L250.2,228.5 L252.2,228.5 L254.3,228.5 L256.4,228.5 L258.5,229.0 L260.6,248.7 L262.7,255.9 L264.7,244.3 L266.8,236.5 L268.9,231.8 L271.0,230.7 L273.1,228.6 L275.1,225.7 L277.2,221.4 L279.3,216.3 L281.4,231.9 L283.5,246.3 L285.6,248.9 L287.6,255.0 L289.7,255.4 L291.8,257.3 L293.9,259.6 L296.0,250.4 L298.1,241.7 L300.1,190.0 L302.2,182.3 L304.3,177.8 L306.4,184.6 L308.5,168.5 L310.5,200.6 L312.6,245.2 L314.7,225.0 L316.8,241.3 L318.9,259.0 L321.0,247.4 L323.0,231.2 L325.1,234.2 L327.2,232.8 L329.3,218.4 L331.4,208.8 L333.5,194.0 L335.5,205.7 L337.6,202.8 L339.7,212.9 L341.8,232.6 L343.9,251.1 L345.9,258.9 L348.0,240.6 L350.1,223.9 L352.2,222.9 L354.3,230.9 L356.4,218.5 L358.4,222.4 L360.5,245.8 L362.6,252.8 L364.7,255.1 L366.8,213.2 L368.9,176.9 L370.9,197.7 L373.0,210.8 L375.1,223.7 L377.2,246.3 L379.3,246.3 L381.3,246.3 L383.4,246.3 L385.5,246.3 L387.6,246.3 L389.7,246.3 L391.8,246.3 L393.8,246.3 L395.9,246.3 L398.0,246.3 L400.1,246.3 L402.2,246.3 L404.3,246.3 L406.3,246.3 L408.4,246.3 L410.5,250.6 L412.6,250.7 L414.7,255.0 L416.7,259.6 L418.8,259.6 L420.9,259.6 L423.0,259.6 L425.1,259.6 L427.2,259.6 L429.2,259.6 L431.3,259.6 L433.4,259.6 L435.5,259.6 L437.6,259.6 L439.7,259.6 L441.7,259.6 L443.8,259.6 L445.9,259.6 L448.0,259.6 L450.1,259.6 L452.1,259.6 L454.2,259.6 L456.3,259.6 L458.4,259.6 L460.5,259.6 L462.6,259.6 L464.6,259.6 L466.7,259.6 L468.8,259.6 L470.9,259.6 L473.0,259.6 L475.1,259.6 L477.1,259.6 L479.2,259.6 L481.3,259.6 L483.4,259.6 L485.5,259.6 L487.6,259.6 L489.6,259.6 L491.7,259.6 L493.8,259.6 L495.9,259.6 L498.0,259.6 L500.0,259.6 L502.1,259.6 L504.2,259.6 L506.3,259.6 L508.4,259.6 L510.5,259.6 L512.5,259.6 L514.6,259.6 L516.7,259.6 L518.8,259.6 L520.9,259.6 L523.0,259.6 L525.0,259.6 L527.1,259.6 L529.2,259.6 L531.3,259.6 L533.4,259.6 L535.4,259.6 L537.5,259.6 L539.6,259.6 L541.7,259.6 L543.8,259.6 L545.9,259.6 L547.9,259.6 L550.0,259.6 L552.1,259.6 L554.2,259.6 L556.3,259.6 L558.4,259.6 L560.4,259.6 L562.5,259.6 L564.6,259.6 L566.7,259.6 L568.8,259.6 L570.8,259.6 L572.9,259.6 L575.0,259.6 L577.1,259.6 L579.2,259.6 L581.3,259.6 L583.3,259.6 L585.4,259.6 L587.5,259.6 L589.6,259.6 L591.7,259.6 L593.8,259.6 L595.8,259.6 L597.9,259.6 L600.0,260.4 L600.0,260.4 L597.9,259.6 L595.8,259.6 L593.8,259.6 L591.7,259.6 L589.6,259.6 L587.5,259.6 L585.4,259.6 L583.3,259.6 L581.3,259.6 L579.2,259.6 L577.1,259.6 L575.0,259.6 L572.9,259.6 L570.8,259.6 L568.8,259.6 L566.7,259.6 L564.6,259.6 L562.5,259.6 L560.4,259.6 L558.4,259.6 L556.3,259.6 L554.2,259.6 L552.1,259.6 L550.0,259.6 L547.9,259.6 L545.9,259.6 L543.8,259.6 L541.7,259.6 L539.6,259.6 L537.5,259.6 L535.4,259.6 L533.4,259.6 L531.3,259.6 L529.2,259.6 L527.1,259.6 L525.0,259.6 L523.0,259.6 L520.9,259.6 L518.8,259.6 L516.7,259.6 L514.6,259.6 L512.5,259.6 L510.5,259.6 L508.4,259.6 L506.3,259.6 L504.2,259.6 L502.1,259.6 L500.0,259.6 L498.0,259.6 L495.9,259.6 L493.8,259.6 L491.7,259.6 L489.6,259.6 L487.6,259.6 L485.5,259.6 L483.4,259.6 L481.3,259.6 L479.2,259.6 L477.1,259.6 L475.1,259.6 L473.0,259.6 L470.9,259.6 L468.8,259.6 L466.7,259.6 L464.6,259.6 L462.6,259.6 L460.5,259.6 L458.4,259.6 L456.3,259.6 L454.2,259.6 L452.1,259.6 L450.1,259.6 L448.0,259.6 L445.9,259.6 L443.8,259.6 L441.7,259.6 L439.7,259.6 L437.6,259.6 L435.5,259.6 L433.4,259.6 L431.3,259.6 L429.2,259.6 L427.2,259.6 L425.1,259.6 L423.0,259.6 L420.9,259.6 L418.8,259.6 L416.7,259.6 L414.7,259.6 L412.6,259.6 L410.5,259.5 L408.4,255.1 L406.3,255.1 L404.3,255.1 L402.2,255.1 L400.1,255.1 L398.0,255.1 L395.9,255.1 L393.8,255.1 L391.8,255.1 L389.7,255.1 L387.6,255.1 L385.5,255.1 L383.4,255.1 L381.3,255.1 L379.3,255.1 L377.2,255.1 L375.1,232.6 L373.0,219.6 L370.9,206.6 L368.9,184.1 L366.8,213.2 L364.7,255.1 L362.6,252.8 L360.5,245.8 L358.4,222.7 L356.4,222.9 L354.3,235.3 L352.2,227.3 L350.1,225.0 L348.0,241.3 L345.9,258.9 L343.9,251.1 L341.8,235.7 L339.7,220.6 L337.6,211.7 L335.5,211.8 L333.5,211.4 L331.4,227.9 L329.3,231.7 L327.2,240.6 L325.1,234.2 L323.0,231.2 L321.0,247.4 L318.9,259.0 L316.8,241.3 L314.7,225.0 L312.6,245.2 L310.5,203.6 L308.5,177.4 L306.4,193.5 L304.3,186.7 L302.2,191.1 L300.1,198.8 L298.1,242.7 L296.0,250.4 L293.9,259.6 L291.8,257.3 L289.7,255.4 L287.6,255.0 L285.6,248.9 L283.5,246.3 L281.4,235.5 L279.3,229.6 L277.2,234.8 L275.1,239.0 L273.1,241.9 L271.0,244.0 L268.9,245.1 L266.8,249.8 L264.7,253.1 L262.7,257.5 L260.6,251.5 L258.5,242.3 L256.4,241.8 L254.3,241.8 L252.2,241.8 L250.2,241.8 L248.1,241.8 L246.0,241.8 L243.9,248.4 L241.8,249.3 L239.7,249.7 L237.7,245.6 L235.6,232.5 L233.5,219.1 L231.4,258.1 L229.3,243.8 L227.3,249.3 L225.2,237.4 L223.1,244.3 L221.0,241.0 L218.9,250.0 L216.8,258.3 L214.8,224.1 L212.7,229.5 L210.6,193.2 L208.5,199.0 L206.4,250.0 L204.3,248.4 L202.3,244.3 L200.2,258.6 L198.1,259.6 L196.0,255.0 L193.9,259.6 L191.9,253.8 L189.8,245.6 L187.7,244.5 L185.6,259.6 L183.5,259.6 L181.4,259.6 L179.4,259.6 L177.3,259.6 L175.2,259.6 L173.1,259.6 L171.0,259.6 L168.9,259.6 L166.9,245.0 L164.8,242.0 L162.7,253.9 L160.6,256.5 L158.5,217.8 L156.4,207.0 L154.4,222.2 L152.3,232.7 L150.2,240.7 L148.1,235.8 L146.0,249.8 L144.0,259.6 L141.9,259.6 L139.8,257.8 L137.7,238.3 L135.6,233.6 L133.5,235.0 L131.5,187.4 L129.4,162.3 L127.3,166.0 L125.2,171.7 L123.1,170.8 L121.0,184.0 L119.0,227.9 L116.9,226.2 L114.8,211.1 L112.7,218.2 L110.6,216.7 L108.6,230.0 L106.5,220.3 L104.4,228.6 L102.3,196.6 L100.2,207.1 L98.1,192.1 L96.1,210.4 L94.0,217.4 L91.9,209.1 L89.8,212.6 L87.7,210.5 L85.6,193.1 L83.6,87.5 L81.5,102.2 L79.4,178.0 L77.3,223.0 L75.2,228.5 L73.2,228.9 L71.1,228.3 L69.0,232.7 L66.9,220.7 L64.8,206.8 L62.7,173.4 L60.7,170.7 L58.6,190.3 L56.5,80.3 L54.4,40.1 L52.3,139.8 L50.2,222.0 L48.2,236.3 L46.1,253.8 L44.0,257.1Z" fill="#00b894" stroke="#fff" stroke-width="1"><title>Kaggle: 10.4 experiment hours</title></path><g class="ax"><rect x="616" y="21" width="10" height="10" rx="2" fill="#257de0"/><text x="632" y="30">This Mac</text><text x="632" y="45" class="m">79.4 h</text><rect x="616" y="61" width="10" height="10" rx="2" fill="#f47230"/><text x="632" y="70">Hugging Face</text><text x="632" y="85" class="m">42.6 h</text><rect x="616" y="101" width="10" height="10" rx="2" fill="#00b894"/><text x="632" y="110">Kaggle</text><text x="632" y="125" class="m">10.4 h</text></g></svg></div>
+            <figcaption>Experiments running at the same moment, by machine, averaged over five-minute steps. At the peak about 50 ran at once. The thin line after 15:00 is one background job.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table class="note-table">
+              <thead><tr><th>Where the jobs ran</th><th class="num">Jobs</th><th class="num">Experiment hours</th></tr></thead>
+              <tbody>
+                <tr><td>This Mac</td><td class="num">811</td><td class="num">79.4</td></tr>
+                <tr><td>Hugging Face Jobs</td><td class="num">200</td><td class="num">42.6</td></tr>
+                <tr><td>Kaggle</td><td class="num">26</td><td class="num">10.4</td></tr>
+                <tr><th>Total, 00:06 to 22:25</th><th class="num">1,037</th><th class="num">132.4</th></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Every one of those jobs started before 15:00. After that, one background job, a loop that refreshed public results every 40 minutes, ran on its own until 22:25. Counted over the whole day, that is about six hours of experiments for every hour on the clock; over the 15 hours of real work, it is more than eight. One model working alone, one job at a time, would have needed five and a half days to run the same set.</p>
+          <p>Every job that day was started by Claude models, because Claude was the subscription I was signed in to. Opus led, and Fable, Sonnet and Haiku took research paths. Eight models through seven other services (including Gemini, Grok, Qwen, Kimi and GLM) were asked for their views, 96 times in all.</p>
+
+          <h3>Where it stands on Kaggle</h3>
+          <ul class="note-list">
+            <li><strong>ShareChat challenge:</strong> 0.83678 ROC-AUC, in the top 2 among the prize winners <a class="ref" href="#ref-9">[9]</a>.</li>
+            <li><strong>Squares in Squares:</strong> 22.0771, in the top 10% of about 3,000 teams <a class="ref" href="#ref-10">[10]</a>.</li>
+            <li><strong>Santa 2026:</strong> 124,523, 1,019th of 5,695 teams, with the competition still open <a class="ref" href="#ref-8">[8]</a>.</li>
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="limits-title">
+          <h2 id="limits-title">What it has not proven yet</h2>
+                    <ul class="note-list">
+            <li><strong>Not faster yet.</strong> Rogue Scientist runs more experiments and uses compute that was idle. On the runs I have measured, the best score did not arrive sooner. Time to reach a score is the number I am working on now.</li>
+            <li><strong>Outside results.</strong> In the long Squares run, about 94% of the recorded gain came from three rows described as merges of published layouts, and I did not check that attribution independently. Results from outside now carry a label, but only where a row says so.</li>
+            <li><strong>Behind the best known.</strong> On every problem so far, its best score is behind the best published result.</li>
+            <li><strong>One platform.</strong> It runs on macOS in the Ghostty terminal, and restarting it ends the paths at work.</li>
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="why-title">
+          <h2 id="why-title">Why I think this matters</h2>
+          <p>Ilya Sutskever put it as a move from an age of scaling to an age of research <a class="ref" href="#ref-6">[6]</a>. If so, what matters is how many good ideas you can try in an hour, and noticing when you are stuck.</p>
+          <p>Large labs are building systems like this: The AI Scientist runs the cycle from idea to paper <a class="ref" href="#ref-2">[2]</a>, Google’s AI co-scientist uses several agents to propose hypotheses <a class="ref" href="#ref-3">[3]</a>, and AlphaEvolve evolves programs against an automatic score <a class="ref" href="#ref-4">[4]</a>. Rogue Scientist is the same idea at the scale of one person: the models you already pay for and the machines you already have, working as one lab, with all of it in plain sight. It grew from my earlier research workspace, Dexter’s Laboratory <a class="ref" href="#ref-7">[7]</a>.</p>
+        </section>
+
+        <section class="section" aria-labelledby="try-title">
+          <h2 id="try-title">Try it, and break it</h2>
+          <p>It is open source under the MIT licence. You need a Mac, the Ghostty terminal and a Codex or Claude Code sign-in.</p>
+          <pre><code>curl -fsSL https://venkat-rj.github.io/RogueScientist/install.sh | bash
+cd ~/path/to/your/project
+roguescientist</code></pre>
+          <p>If you run it on your own problem, I want to hear what failed. Issues, pull requests and plain feedback are all welcome on <a href="https://github.com/Venkat-RJ/RogueScientist">GitHub</a>.</p>
+          <p class="table-note">Claude (Anthropic) assisted with the implementation and with preparing this note. Run figures come from the project’s own records: job records, score files and the repository’s <code>docs/</code>.</p>
+        </section>
+        <section class="section" id="references" aria-labelledby="references-title">
+          <h2 id="references-title">References</h2>
+          <ol class="ref-list">
+            <li id="ref-1">Karpathy, A. <cite>autoresearch: AI agents running research on single-GPU nanochat training automatically.</cite> Software, March 2026. <a href="https://github.com/karpathy/autoresearch">github.com/karpathy/autoresearch</a></li>
+            <li id="ref-2">Lu, C., Lu, C., Lange, R. T., Foerster, J., Clune, J. and Ha, D. <cite>The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery.</cite> arXiv:2408.06292, 2024. <a href="https://arxiv.org/abs/2408.06292">arxiv.org/abs/2408.06292</a></li>
+            <li id="ref-3">Gottweis, J., Weng, W.-H., et al. <cite>Accelerating scientific discovery with Co-Scientist.</cite> arXiv:2502.18864, 2025. <a href="https://arxiv.org/abs/2502.18864">arxiv.org/abs/2502.18864</a></li>
+            <li id="ref-4">Novikov, A., Vũ, N., et al. <cite>AlphaEvolve: A coding agent for scientific and algorithmic discovery.</cite> arXiv:2506.13131, 2025. <a href="https://arxiv.org/abs/2506.13131">arxiv.org/abs/2506.13131</a></li>
+            <li id="ref-5">Du, Y., Li, S., Torralba, A., Tenenbaum, J. B. and Mordatch, I. <cite>Improving Factuality and Reasoning in Language Models through Multiagent Debate.</cite> arXiv:2305.14325, 2023. <a href="https://arxiv.org/abs/2305.14325">arxiv.org/abs/2305.14325</a></li>
+            <li id="ref-6">Patel, D. <cite>Ilya Sutskever: We’re moving from the age of scaling to the age of research.</cite> Dwarkesh Podcast, 25 November 2025. <a href="https://www.dwarkesh.com/p/ilya-sutskever-2">dwarkesh.com/p/ilya-sutskever-2</a></li>
+            <li id="ref-7">Jambula, V. R. <cite>Dexter’s Laboratory.</cite> Software, 2026. <a href="https://github.com/Venkat-RJ/dexters-laboratory-v1">github.com/Venkat-RJ/dexters-laboratory-v1</a></li>
+            <li id="ref-8">Kaggle. <cite>Santa 2026.</cite> Competition, 2026. <a href="https://www.kaggle.com/competitions/santa-2026">kaggle.com/competitions/santa-2026</a></li>
+            <li id="ref-9">Jambula, V. R. <cite>ShareChat: a row-only model that follows the rule.</cite> Kaggle notebook, 2026. <a href="https://www.kaggle.com/code/venkateshwarjambula/sharechat-row-only-model-follows-the-rule">kaggle.com/code/venkateshwarjambula/sharechat-row-only-model-follows-the-rule</a></li>
+            <li id="ref-10">Jambula, V. R. <cite>Squares in Squares, 22.0771.</cite> Kaggle notebook, 2026. <a href="https://www.kaggle.com/code/venkateshwarjambula/squares-in-squares-22-0771188">kaggle.com/code/venkateshwarjambula/squares-in-squares-22-0771188</a></li>
+          </ol>
+                  </section>
+
+        <section class="section" id="cite" aria-labelledby="cite-title">
+          <h2 id="cite-title">How to cite</h2>
+          <p>If you use Rogue Scientist or the ideas in this note, please cite it as:</p>
+          <p>Jambula, Venkateshwar Reddy. <cite>Building Rogue Scientist: a research lab from the AI and compute you already have.</cite> Engineering note, December 2026. <a href="https://venkat-rj.github.io/writing/roguescientist/">https://venkat-rj.github.io/writing/roguescientist/</a></p>
+          <pre><code>@misc{jambula2026roguescientist,
+  author       = {Jambula, Venkateshwar Reddy},
+  title        = {Building Rogue Scientist: a research lab from the AI and compute you already have},
+  year         = {2026},
+  month        = dec,
+  howpublished = {Engineering note},
+  url          = {https://venkat-rj.github.io/writing/roguescientist/},
+  note         = {Software: https://github.com/Venkat-RJ/RogueScientist}
+}</code></pre>
+          <p class="paper-citation"><a href="./citation.bib" download>Download BibTeX</a> · Source code and documentation: <a href="https://github.com/Venkat-RJ/RogueScientist">github.com/Venkat-RJ/RogueScientist</a> (MIT licence).</p>
+        </section>
+      </article>
+    </main>
+    <footer><span>Venkateshwar Reddy Jambula</span><a href="../../#writing">Back to writing</a></footer>
+  </div>
+</body>
+</html>
